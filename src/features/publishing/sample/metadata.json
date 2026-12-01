@@ -10,9 +10,11 @@
   "abstract": "A synthetic production note for comparing the print, web, and structured outputs from one accepted manuscript.",
   "journal": {
     "title": "Rhema Production Notes",
-    "id": "rhema-production-notes"
+    "publisher-id": "rhema-production-notes"
   },
-  "article-type": "research-article",
+  "article": {
+    "type": "research-article"
+  },
   "volume": "1",
   "issue": "1",
   "lang": "en"
