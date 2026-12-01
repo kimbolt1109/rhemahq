@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — SponsoredRadar</title>
+<meta name="description" content="How SponsoredRadar handles data in the Chrome extension.">
+<link rel="canonical" href="https://rhemahq.com/extension-privacy/sponsoredradar.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/page.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main class="container page-content" id="main">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">All extension privacy policies</a></nav>
+<h1 id="privacy-policy--sponsoredradar">Privacy Policy — SponsoredRadar</h1>
+<p>Last updated: 2026-12-01</p>
+<p>SponsoredRadar is a browser extension for identifying sponsor disclosures, affiliate tracking parameters, and promo codes on web pages and maintaining a local sponsor CRM. This privacy policy describes the extension’s actual data practices verified in its source code.</p>
+<h2 id="data-processed-locally">Data Processed Locally</h2>
+<p>While browsing pages where the content script runs (<code>&lt;all_urls&gt;</code>), the extension inspects visible text blocks, anchor (<code>&lt;a href&gt;</code>) links, URL query parameters (UTM and affiliate keys), promo code patterns, and public page metrics (such as view or subscriber counts) locally inside your browser tab to identify sponsorships and generate local deal-value estimates. It also handles any CRM notes, pipeline stages, outreach drafts, and creator settings you type into the side panel.</p>
+<h2 id="local-storage">Local Storage</h2>
+<p>Sponsor Vault entries (<code>sr_vault</code>), license state (<code>sr_license</code>), and creator settings (<code>sr_settings</code>) are stored locally in your browser using <code>chrome.storage.local</code>. The extension does not use <code>chrome.storage.sync</code>. Exporting the Vault generates a local CSV or JSON file directly in your browser. Data remains on your device until deleted or when you uninstall the extension.</p>
+<h2 id="data-transmission">Data Transmission</h2>
+<p>Based on full inspection of the extension source code, SponsoredRadar transmits <strong>no</strong> browsing data, detected sponsors, CRM entries, or user settings off your device. The codebase contains zero <code>fetch</code>, <code>XMLHttpRequest</code>, <code>WebSocket</code>, <code>sendBeacon</code>, <code>importScripts</code>, <code>eval</code>, <code>new Function</code>, analytics SDKs, or remote script loading calls. Placeholder creator profile values in default settings are local text defaults only.</p>
+<h2 id="contact">Contact</h2>
+<p>If you have questions about this privacy policy or data handling, contact: <a href="mailto:support@rhemahq.com">support@rhemahq.com</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — BlastRadius</title>
+<meta name="description" content="How BlastRadius handles data in the Chrome extension.">
+<link rel="canonical" href="https://rhemahq.com/extension-privacy/blastradius.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/page.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main class="container page-content" id="main">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">All extension privacy policies</a></nav>
+<h1 id="privacy-policy--blastradius">Privacy Policy — BlastRadius</h1>
+<p>Last updated: 2026-12-01</p>
+<p>BlastRadius analyzes GitHub Pull Request unified diffs locally in your browser to identify contract changes, infrastructure/migration risk, and missing test coverage.</p>
+<h2 id="data-handling--storage">Data Handling &amp; Storage</h2>
+<ul>
+<li><strong>Settings &amp; Optional Keys</strong>: <code>chrome.storage.sync</code> stores a single configuration object (<code>blastradius.settings.v1</code>) containing your chosen AI provider (<code>openai</code>, <code>anthropic</code>, or <code>gemini</code>), optional Bring-Your-Own-Key (BYOK) API key, optional <code>ENT1</code> Pro license token, custom team checklist entries, and weekly BYOK summary counter. When Chrome sync is enabled, Chrome may synchronize these settings, including an entered API key, through your Google account.</li>
+<li><strong>Deterministic Scans</strong>: Diff parsing, contract detection, infra alerts, missing-test checks, and scorecard generation execute entirely inside your browser. Diff contents are not persisted by the extension after analysis.</li>
+</ul>
+<h2 id="optional-network-connections">Optional Network Connections</h2>
+<ul>
+<li><strong>GitHub Diff Retrieval</strong>: When scanning a PR, the extension fetches <code>https://github.com/&lt;owner&gt;/&lt;repo&gt;/pull/&lt;pr&gt;.diff</code> directly from GitHub inside your authenticated browser session (or reads diffs from the PR DOM).</li>
+<li><strong>Optional BYOK AI Synthesis</strong>: Only if you explicitly enter an API key and click AI enhance, the extension sends up to 6,000 characters of the generated scorecard and up to 8,000 characters of the current diff directly to your selected provider (<code>https://api.openai.com/v1/chat/completions</code>, <code>https://api.anthropic.com/v1/messages</code>, or <code>https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent</code>). The provider receives the API key to authenticate the request. The Gemini request includes the key in its request URL.</li>
+<li><strong>No Developer Backend or Telemetry</strong>: BlastRadius operates no backend server, analytics tracker, or remote telemetry endpoint.</li>
+</ul>
+<h2 id="contact">Contact</h2>
+<p>For privacy or support inquiries: <a href="mailto:support@rhemahq.com">support@rhemahq.com</a></p>
+</main>
+</body>
+</html>

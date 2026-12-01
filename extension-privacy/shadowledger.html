@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — ShadowLedger</title>
+<meta name="description" content="How ShadowLedger handles data in the Chrome extension.">
+<link rel="canonical" href="https://rhemahq.com/extension-privacy/shadowledger.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/page.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main class="container page-content" id="main">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">All extension privacy policies</a></nav>
+<h1 id="privacy-policy--shadowledger">Privacy Policy — ShadowLedger</h1>
+<p>Last updated: 2026-12-01</p>
+<p>ShadowLedger is a local-first receipt harvester and recurring subscription tracker that stores all financial records exclusively inside your browser.</p>
+<h2 id="data-stored-locally">Data Stored Locally</h2>
+<ul>
+<li><strong>IndexedDB (<code>shadowledger</code> -&gt; <code>receipts</code>)</strong>: Extracted or manually entered receipt fields (vendor, amount, currency, tax, date, invoice number, IRS category, billing interval, source URL).</li>
+<li><strong><code>chrome.storage.local</code></strong>: Monthly free-tier scan counter &amp; optional locally verified <code>ENT1</code> license token (<code>sl.freemium.v1</code>), filename template &amp; vendor category overrides (<code>sl.settings.v1</code>), pending PDF rename state (<code>sl.rename.v1</code>), and IndexedDB fallback cache (<code>sl.ledger.fallback.v1</code>) if IndexedDB is unavailable.</li>
+</ul>
+<p><code>chrome.storage.sync</code> is not used. Clicking <code>Clear all storage</code> inside the side panel deletes both IndexedDB receipts and <code>chrome.storage.local</code> keys.</p>
+<h2 id="data-transmission">Data Transmission</h2>
+<p>ShadowLedger initiates zero outbound network connections. No receipt contents, URLs, or usage telemetry ever leave your browser (<code>0</code> <code>fetch</code>, <code>XMLHttpRequest</code>, <code>WebSocket</code>, or <code>sendBeacon</code> calls in <code>src/</code>).</p>
+<h2 id="contact">Contact</h2>
+<p>For privacy or support inquiries: <a href="mailto:support@rhemahq.com">support@rhemahq.com</a></p>
+</main>
+</body>
+</html>

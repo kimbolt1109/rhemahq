@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — ColdDM Warmup</title>
+<meta name="description" content="How ColdDM Warmup handles data in the Chrome extension.">
+<link rel="canonical" href="https://rhemahq.com/extension-privacy/colddm-warmup.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/page.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main class="container page-content" id="main">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">All extension privacy policies</a></nav>
+<h1 id="privacy-policy--colddm-warmup">Privacy Policy — ColdDM Warmup</h1>
+<p><strong>Effective Date:</strong> 2026-12-01 <strong>Contact:</strong> <a href="mailto:support@rhemahq.com">support@rhemahq.com</a></p>
+<h2 id="overview">Overview</h2>
+<p>ColdDM Warmup is a local-first Chrome and Edge side-panel extension for manual outreach preparation. We do not operate analytics servers, tracking pixels, or telemetry endpoints.</p>
+<h2 id="data-processed--stored-locally">Data Processed &amp; Stored Locally</h2>
+<ul>
+<li><strong>Profile &amp; Post Excerpts (On-Demand Only):</strong> When you click <strong>Analyze Open Profile</strong> on LinkedIn (<code>linkedin.com</code>) or X (<code>x.com</code>, <code>twitter.com</code>), the extension reads visible text snippets from that open tab to display a local digest and draft suggestions. Saved prospects and notes are stored locally in <code>chrome.storage.local</code>.</li>
+<li><strong>Optional Offer Context &amp; Entitlement Token:</strong> Your offer description and any signed <code>ENT1</code> license token you enter are stored locally in <code>chrome.storage.local</code> and verified offline via Ed25519 signature verification.</li>
+<li><strong>Optional BYOK LLM API Key:</strong> If you choose to paste your own OpenAI-compatible API key in Settings, it stays in <code>chrome.storage.local</code> on your device and is transmitted <strong>only</strong> to OpenAI when you explicitly click <strong>Tune voice with BYOK LLM</strong>.</li>
+</ul>
+<h2 id="data-sharing--transfers">Data Sharing &amp; Transfers</h2>
+<ul>
+<li>ColdDM Warmup sends <strong>zero</strong> data to developer-controlled servers.</li>
+<li>When you use the optional voice tuning, the extension sends the three generated drafts, your voice setting, and the selected model to OpenAI. Drafts can contain details from the profile or posts you analyzed and from the offer context you entered. OpenAI receives your API key to authenticate the request.</li>
+</ul>
+<h2 id="user-control--deletion">User Control &amp; Deletion</h2>
+<ul>
+<li>You can remove individual prospect cards from the Pipeline board or uninstall the extension to clear all local extension storage.</li>
+</ul>
+<h2 id="contact">Contact</h2>
+<p>Questions or privacy requests: <a href="mailto:support@rhemahq.com">support@rhemahq.com</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — BugCapsule — 30s Flight Recorder</title>
+<meta name="description" content="How BugCapsule — 30s Flight Recorder handles data in the Chrome extension.">
+<link rel="canonical" href="https://rhemahq.com/extension-privacy/bugcapsule.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/page.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main class="container page-content" id="main">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">All extension privacy policies</a></nav>
+<h1 id="privacy-policy--bugcapsule--30s-flight-recorder">Privacy Policy — BugCapsule — 30s Flight Recorder</h1>
+<p>Last updated: 2026-12-01</p>
+<p>BugCapsule — 30s Flight Recorder is a debugging extension designed to maintain a short rolling in-memory buffer of browser page events and export local replay bundles when triggered by the user. This policy describes data handling verified directly in the extension source code.</p>
+<h2 id="data-recorded-in-memory">Data Recorded in Memory</h2>
+<p>While active on web pages matching <code>&lt;all_urls&gt;</code>, the extension’s content scripts observe events locally inside your browser tab’s memory (capped to the configured rolling window, 30 seconds by default or up to 120 seconds when configured):</p>
+<ul>
+<li>Page URLs, viewport dimensions, periodic DOM tree summaries, and truncated <code>outerHTML</code> snippets.</li>
+<li>Click targets, coordinates, CSS selectors, and short element labels.</li>
+<li>Values typed into <code>&lt;input&gt;</code>, <code>&lt;textarea&gt;</code>, and <code>&lt;select&gt;</code> fields (fields identified as passwords, secrets, tokens, or card numbers by type/name/id or matching credit-card/Bearer/password patterns in <code>src/utils/scrub.ts</code> are replaced with <code>***</code>; general text, names, or emails are not automatically redacted).</li>
+<li>Console errors/warnings, uncaught page errors, unhandled promise rejections, and URL/status/duration/truncated response snippets from failed (<code>&gt;=400</code> or status <code>0</code>) or slow (<code>&gt;2500ms</code>) page <code>fetch</code> or <code>XMLHttpRequest</code> calls.</li>
+</ul>
+<p>Note: Rolling events in tab memory are overwritten as the buffer ages unless you explicitly trigger Save/Export.</p>
+<h2 id="local-storage-and-file-downloads">Local Storage and File Downloads</h2>
+<ul>
+<li>The extension stores only lightweight metadata (<code>bcQuota</code>, <code>bcWindowMs</code>, <code>bcLastClip</code>, and <code>bcLastError</code>) locally in <code>chrome.storage.local</code>. It does not use <code>chrome.storage.sync</code>.</li>
+<li>When you trigger a save (<code>Alt+Shift+B</code> or the popup export buttons), the extension creates a local <code>.html</code> replay, <code>.md</code> summary, or <code>.har.json</code> file from the in-memory buffer and saves it to your computer via <code>chrome.downloads.download</code>. Exported replay files stay under your local file control unless you choose to share them yourself.</li>
+</ul>
+<h2 id="data-transmission">Data Transmission</h2>
+<p>Based on full inspection of the extension source code, BugCapsule initiates <strong>no</strong> outbound network connections. The wrappers on <code>window.fetch</code> and <code>XMLHttpRequest.prototype</code> in <code>src/content/main-world-interceptor.ts</code> observe the page’s own requests in memory only. There are no developer servers, analytics, telemetry, <code>WebSocket</code>, <code>sendBeacon</code>, <code>importScripts</code>, <code>eval</code>, or remote script loads in <code>src/</code>.</p>
+<h2 id="contact">Contact</h2>
+<p>For privacy questions or support, contact: <a href="mailto:support@rhemahq.com">support@rhemahq.com</a></p>
+</main>
+</body>
+</html>

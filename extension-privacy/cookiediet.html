@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — CookieDiet</title>
+<meta name="description" content="How CookieDiet handles data in the Chrome extension.">
+<link rel="canonical" href="https://rhemahq.com/extension-privacy/cookiediet.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/page.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main class="container page-content" id="main">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">All extension privacy policies</a></nav>
+<h1 id="privacy-policy--cookiediet">Privacy Policy — CookieDiet</h1>
+<p><strong>Effective Date:</strong> 2026-12-01 <strong>Contact:</strong> <a href="mailto:support@rhemahq.com">support@rhemahq.com</a></p>
+<h2 id="overview">Overview</h2>
+<p>CookieDiet runs entirely locally inside your browser. It makes <strong>zero</strong> network requests, runs no analytics or telemetry, and uses no extension persistence (<code>chrome.storage</code> is not requested or used).</p>
+<h2 id="data-accessed-on-demand">Data Accessed On Demand</h2>
+<ul>
+<li><strong>Active Tab Cookies &amp; Client Signals:</strong> Only when you open a webpage and click <strong>Run Pre-Consent Audit</strong>, CookieDiet reads cookies for the active tab URL via <code>chrome.cookies.getAll</code>, resource URLs from <code>performance.getEntriesByType('resource')</code>, <code>localStorage</code> key names/short snippets matching tracker patterns, and consent banner button text in the open tab.</li>
+<li><strong>Report Generation:</strong> Copied Markdown or downloaded HTML audit reports are generated strictly in memory inside your browser; HTML fields are escaped before rendering.</li>
+</ul>
+<h2 id="data-sharing--retention">Data Sharing &amp; Retention</h2>
+<ul>
+<li>CookieDiet does <strong>not</strong> transmit, upload, sell, or retain any site data, cookie values, or browsing history. Audit results exist only in the open side panel until closed.</li>
+</ul>
+<h2 id="scope--disclaimer">Scope &amp; Disclaimer</h2>
+<ul>
+<li>CookieDiet is a client-side heuristic debugging tool and does <strong>not</strong> certify legal, GDPR, or ePrivacy compliance.</li>
+</ul>
+<h2 id="contact">Contact</h2>
+<p>Questions or privacy requests: <a href="mailto:support@rhemahq.com">support@rhemahq.com</a></p>
+</main>
+</body>
+</html>

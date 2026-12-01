@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — TypeStack X-Ray</title>
+<meta name="description" content="How TypeStack X-Ray handles data in the Chrome extension.">
+<link rel="canonical" href="https://rhemahq.com/extension-privacy/typestack-xray.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/page.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main class="container page-content" id="main">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">All extension privacy policies</a></nav>
+<h1 id="privacy-policy--typestack-x-ray">Privacy Policy — TypeStack X-Ray</h1>
+<p><strong>Last updated:</strong> 2026-12-01</p>
+<h2 id="overview">Overview</h2>
+<p>TypeStack X-Ray is a browser extension designed to inspect webpage typography styles and compare fonts against a local catalog of open-source alternatives. This privacy policy describes what information the extension accesses, stores, and transmits based on its source code.</p>
+<h2 id="information-processed">Information Processed</h2>
+<ul>
+<li><strong>Webpage Typography Data:</strong> When inspection code runs on the active browser tab, the extension inspects computed CSS typography properties (such as font families, sizes, weights, line heights, and letter spacing) of visible text elements on that page.</li>
+<li><strong>Extension State:</strong> The extension reads and writes local configuration and state keys (<code>tsx.license</code> and <code>tsx.swapState</code>) to track interface preferences and trial/tier status.</li>
+</ul>
+<h2 id="data-storage">Data Storage</h2>
+<ul>
+<li><strong>Local Browser Storage Only:</strong> Extension state (<code>tsx.license</code>, <code>tsx.swapState</code>) is stored locally in your browser using <code>chrome.storage.local</code>.</li>
+<li>The extension does <strong>not</strong> use <code>chrome.storage.sync</code>, external databases, or remote cloud storage.</li>
+</ul>
+<h2 id="data-transmission--third-party-sharing">Data Transmission &amp; Third-Party Sharing</h2>
+<ul>
+<li><strong>No External Transmission:</strong> In the current source code, nothing is transmitted off your device. The extension makes no <code>fetch</code>, <code>XMLHttpRequest</code>, <code>WebSocket</code>, or <code>sendBeacon</code> requests to external servers, loads no remote scripts, and includes no third-party analytics or telemetry SDKs.</li>
+<li><strong>Clipboard Actions:</strong> Copying a snippet triggers <code>navigator.clipboard.writeText()</code> locally in your browser only when initiated from a popup action.</li>
+</ul>
+<h2 id="permissions-used">Permissions Used</h2>
+<ul>
+<li><code>activeTab</code> and <code>scripting</code>: Used to inspect computed typography styles and inject/remove preview CSS into the currently active tab on user action.</li>
+<li><code>storage</code>: Used to save extension preferences, last scan snapshot, and Ed25519 license state in <code>chrome.storage.local</code>.</li>
+</ul>
+<h2 id="contact">Contact</h2>
+<p>For questions about this privacy policy or TypeStack X-Ray, contact: <strong><a href="mailto:support@rhemahq.com">support@rhemahq.com</a></strong></p>
+</main>
+</body>
+</html>

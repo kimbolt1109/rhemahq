@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — GhostDiff</title>
+<meta name="description" content="How GhostDiff handles data in the Chrome extension.">
+<link rel="canonical" href="https://rhemahq.com/extension-privacy/ghostdiff.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/page.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main class="container page-content" id="main">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">All extension privacy policies</a></nav>
+<h1 id="privacy-policy--ghostdiff">Privacy Policy — GhostDiff</h1>
+<p>Last updated: 2026-12-01</p>
+<p>GhostDiff is a client-side browser extension for overlaying reference mockups, inspecting CSS drift, redacting visible PII before screenshots, and capturing tab diffs.</p>
+<h2 id="data-handled-locally">Data Handled Locally</h2>
+<p>When you interact with the extension on a tab:</p>
+<ul>
+<li>Reference images you upload or paste remain inside browser memory / <code>chrome.storage.local</code> (<code>ghostdiff.overlay</code>).</li>
+<li>Visible-tab PNG captures created when you click capture (<code>chrome.tabs.captureVisibleTab</code>) are stored locally under <code>ghostdiff.lastCapture</code> in <code>chrome.storage.local</code>.</li>
+<li>Weekly free-tier capture counters are stored under <code>ghostdiff.usage</code> in <code>chrome.storage.local</code>.</li>
+<li>Design token settings (<code>designTokens</code>) and optional <code>ENT1</code> Pro license tokens (<code>licenseKey</code>) are saved in <code>chrome.storage.sync</code> (unless cleared by clicking Clear Key).</li>
+</ul>
+<h2 id="data-transmission">Data Transmission</h2>
+<p>GhostDiff makes no direct requests to developer or analytics servers. When you enable Chrome sync, Chrome may synchronize the design tokens and license settings through your Google account. Reference images and tab captures stay on your device.</p>
+<h2 id="contact">Contact</h2>
+<p>For privacy or support inquiries: <a href="mailto:support@rhemahq.com">support@rhemahq.com</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — CopyThief Guard</title>
+<meta name="description" content="How CopyThief Guard handles data in the Chrome extension.">
+<link rel="canonical" href="https://rhemahq.com/extension-privacy/copythief-guard.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/page.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main class="container page-content" id="main">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">All extension privacy policies</a></nav>
+<h1 id="privacy-policy--copythief-guard">Privacy Policy — CopyThief Guard</h1>
+<p><strong>Effective Date:</strong> 2026-12-01 <strong>Contact:</strong> <a href="mailto:support@rhemahq.com">support@rhemahq.com</a></p>
+<h2 id="overview">Overview</h2>
+<p>CopyThief Guard stores competitor snapshots, diffs, and watch lists locally in your browser (IndexedDB and <code>chrome.storage.local</code>). It uses no external backend, analytics service, or third-party favicon lookup service.</p>
+<h2 id="information-handled-locally">Information Handled Locally</h2>
+<ul>
+<li><strong>Watched Competitor URLs &amp; Page Snapshots:</strong> Only URLs you explicitly click to watch (<code>Track Page</code> or dashboard input) are stored in local IndexedDB (<code>copythief-guard</code>) along with extracted semantic text snapshots and change diffs.</li>
+<li><strong>Settings &amp; Entitlements:</strong> Your configured check cadence and any signed <code>ENT1</code> license token remain locally in <code>chrome.storage.local</code> and are verified offline via Ed25519.</li>
+</ul>
+<h2 id="network-requests">Network Requests</h2>
+<ul>
+<li>CopyThief Guard performs network requests <strong>only</strong> directly to the competitor <code>http(s)</code> URLs you explicitly add to your watch list when checks run (<code>credentials: "omit"</code>).</li>
+<li>No browsing history, telemetry, or watched domain names are shared with developer servers or third-party favicon services.</li>
+</ul>
+<h2 id="user-control--deletion">User Control &amp; Deletion</h2>
+<ul>
+<li>Delete individual watched URLs directly in the dashboard (<code>Delete</code>) to purge their snapshots and diffs from IndexedDB, or uninstall the extension to remove all stored data.</li>
+</ul>
+<h2 id="contact">Contact</h2>
+<p>Questions or privacy requests: <a href="mailto:support@rhemahq.com">support@rhemahq.com</a></p>
+</main>
+</body>
+</html>

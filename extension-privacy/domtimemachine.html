@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — DOMTimeMachine</title>
+<meta name="description" content="How DOMTimeMachine handles data in the Chrome extension.">
+<link rel="canonical" href="https://rhemahq.com/extension-privacy/domtimemachine.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/page.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main class="container page-content" id="main">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">All extension privacy policies</a></nav>
+<h1 id="privacy-policy--domtimemachine">Privacy Policy — DOMTimeMachine</h1>
+<p>Last updated: 2026-12-01</p>
+<p>DOMTimeMachine captures local UI snapshots and computed style trees on development and staging web pages.</p>
+<h2 id="data-processed-locally">Data Processed Locally</h2>
+<ul>
+<li>Only on default local/staging hosts (<code>localhost</code>, <code>127.0.0.1</code>, <code>*.vercel.app</code>, <code>*.netlify.app</code>) or custom origins you explicitly approve, DOMTimeMachine captures visible-tab images and computed DOM CSS properties locally.</li>
+<li>Exported showcase PNGs are rendered locally on an offscreen HTML canvas and downloaded directly to your computer.</li>
+</ul>
+<h2 id="local-storage">Local Storage</h2>
+<ul>
+<li><code>chrome.storage.local</code> stores your per-origin watch preferences (<code>watchOverrides</code>) and optional signed <code>ENT1</code> entitlement token (<code>license</code>).</li>
+<li>IndexedDB (<code>domtimemachine</code>) stores captured snapshots and computed DOM style records locally on your device. <code>chrome.storage.sync</code> is not used.</li>
+</ul>
+<h2 id="data-transmission">Data Transmission</h2>
+<p>DOMTimeMachine transmits <strong>no</strong> data to any remote server. Zero analytics, cloud storage, or external font/script requests exist in the bundle.</p>
+<h2 id="contact">Contact</h2>
+<p>Privacy or support inquiries: <a href="mailto:support@rhemahq.com">support@rhemahq.com</a></p>
+</main>
+</body>
+</html>

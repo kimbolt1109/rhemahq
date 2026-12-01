@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — ColdOpen</title>
+<meta name="description" content="How ColdOpen handles data in the Chrome extension.">
+<link rel="canonical" href="https://rhemahq.com/extension-privacy/coldopen.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/page.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main class="container page-content" id="main">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">All extension privacy policies</a></nav>
+<h1 id="privacy-policy--coldopen">Privacy Policy — ColdOpen</h1>
+<p>Last updated: 2026-12-01</p>
+<p>ColdOpen is a local browser extension for inspecting prospective client websites and drafting outreach pitches.</p>
+<h2 id="data-processed-locally">Data Processed Locally</h2>
+<p>Only when you explicitly run an audit or toggle X-Ray Highlights on a tab:</p>
+<ul>
+<li>Page DOM elements, headings, links, images, styles, and meta tags are analyzed locally inside your browser tab to compute UX/SEO findings.</li>
+<li>When you click Screenshot PNG, <code>chrome.tabs.captureVisibleTab</code> captures the visible viewport and initiates a local download on your computer.</li>
+<li>Any prospect leads, white-label branding strings, or <code>ENT1</code> license tokens you enter are kept locally on your device.</li>
+</ul>
+<h2 id="local-storage">Local Storage</h2>
+<ul>
+<li>All quota counters, saved prospect rows, white-label settings, and optional entitlement tokens are stored solely in <code>chrome.storage.local</code>.</li>
+<li><code>chrome.storage.sync</code> is not used. Uninstalling the extension removes stored extension data.</li>
+</ul>
+<h2 id="data-transmission">Data Transmission</h2>
+<p>When you run an audit, ColdOpen checks a sample of links by sending HTTP HEAD requests to their destinations. These requests follow redirects. Same-origin checks can use the browser’s credentials for that site. Cross-origin checks omit credentials.</p>
+<p>ColdOpen uses no analytics or crash-reporting SDKs and sends no audit reports or screenshots to developer-operated servers.</p>
+<h2 id="contact">Contact</h2>
+<p>Privacy or support inquiries: <a href="mailto:support@rhemahq.com">support@rhemahq.com</a></p>
+</main>
+</body>
+</html>

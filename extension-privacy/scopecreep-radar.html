@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — ScopeCreep Radar</title>
+<meta name="description" content="How ScopeCreep Radar handles data in the Chrome extension.">
+<link rel="canonical" href="https://rhemahq.com/extension-privacy/scopecreep-radar.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/page.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main class="container page-content" id="main">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">All extension privacy policies</a></nav>
+<h1 id="privacy-policy--scopecreep-radar">Privacy Policy — ScopeCreep Radar</h1>
+<p>Last updated: 2026-12-01</p>
+<p>ScopeCreep Radar analyzes client messages locally in your browser to highlight potential scope creep and generate change-order reply drafts.</p>
+<h2 id="data-processed-locally">Data Processed Locally</h2>
+<ul>
+<li>On explicitly scoped client messaging platforms (<code>mail.google.com</code>, <code>outlook.live.com</code>, <code>outlook.office.com</code>, <code>*.slack.com</code>, <code>discord.com</code>, <code>*.upwork.com</code>, <code>*.fiverr.com</code>, <code>*.notion.so</code>, <code>*.linkedin.com</code>), or when you right-click selected text on any tab and choose “Analyze selected text for scope creep”, text is scanned locally by deterministic keyword rules.</li>
+<li>Project scope, hourly rates, saved change-order history, optional <code>ENT1</code> entitlement tokens, and saved AI provider settings are stored on your device. The optional AI refinement uses some of these details only when you request it.</li>
+</ul>
+<h2 id="local-storage">Local Storage</h2>
+<ul>
+<li>Stored solely in <code>chrome.storage.local</code> on your device (<code>chrome.storage.sync</code> is not used).</li>
+</ul>
+<h2 id="optional-ai-refinement">Optional AI Refinement</h2>
+<p>The standard scope analysis runs locally. If you save your own API key and click <strong>Refine with my LLM key</strong>, ScopeCreep Radar sends the client message being analyzed, the active project’s name and hourly rate, included and excluded work, revision counts, and the local analysis summary to the provider. The endpoint defaults to OpenAI, and you can configure a compatible endpoint instead. The request uses your key to authenticate. The provider’s terms and privacy policy apply to that request.</p>
+<p>ScopeCreep Radar sends no client messages or usage metrics to developer-operated servers or analytics providers.</p>
+<h2 id="contact">Contact</h2>
+<p>Privacy or support inquiries: <a href="mailto:support@rhemahq.com">support@rhemahq.com</a></p>
+</main>
+</body>
+</html>

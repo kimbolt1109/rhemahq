@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — ProofOfWork</title>
+<meta name="description" content="How ProofOfWork handles data in the Chrome extension.">
+<link rel="canonical" href="https://rhemahq.com/extension-privacy/proofofwork.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/page.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main class="container page-content" id="main">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">All extension privacy policies</a></nav>
+<h1 id="privacy-policy--proofofwork">Privacy Policy — ProofOfWork</h1>
+<p>Last updated: 2026-12-01</p>
+<p>ProofOfWork is a local-first browser extension for organizing client tab workspaces, logging foreground billable intervals, and exporting SHA-256 verifiable activity receipts.</p>
+<h2 id="data-stored-locally">Data Stored Locally</h2>
+<p>All workspace snapshots, time intervals, and preferences remain inside <code>chrome.storage.local</code> on your device:</p>
+<ul>
+<li><code>workspaces</code>: Workspace names, hourly rates, and saved tab URLs/titles/group colors.</li>
+<li><code>intervals</code>: Timestamped foreground session intervals (<code>domain</code>, <code>title</code>, <code>startMs</code>, <code>endMs</code>, <code>activeMs</code>) recorded only while a workspace is active and the browser is not idle (<code>120s</code> detection threshold).</li>
+<li><code>scrollMap</code>: Per-URL scroll offsets captured when snapshotting or scrolling tabs.</li>
+<li><code>activeWorkspaceId</code> and <code>license</code>: Active client selection and optional locally verified <code>ENT1</code> Pro entitlement token.</li>
+</ul>
+<p><code>chrome.storage.sync</code> is not used.</p>
+<h2 id="data-transmission">Data Transmission</h2>
+<p>Restoring a workspace opens your saved URLs in Chrome. The extension sends no activity receipts or time logs to a developer-operated server. All SHA-256 receipt digests (<code>crypto.subtle.digest</code>), Markdown/HTML/JSON exports, and Ed25519 license validations execute 100% locally in your browser.</p>
+<h2 id="contact">Contact</h2>
+<p>For privacy or support inquiries: <a href="mailto:support@rhemahq.com">support@rhemahq.com</a></p>
+</main>
+</body>
+</html>

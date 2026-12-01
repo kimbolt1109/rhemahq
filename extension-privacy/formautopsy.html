@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — FormAutopsy</title>
+<meta name="description" content="How FormAutopsy handles data in the Chrome extension.">
+<link rel="canonical" href="https://rhemahq.com/extension-privacy/formautopsy.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/page.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main class="container page-content" id="main">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">All extension privacy policies</a></nav>
+<h1 id="privacy-policy--formautopsy">Privacy Policy — FormAutopsy</h1>
+<p><strong>Effective Date:</strong> 2026-12-01 <strong>Contact:</strong> <a href="mailto:support@rhemahq.com">support@rhemahq.com</a></p>
+<h2 id="overview">Overview</h2>
+<p>FormAutopsy runs 100% locally in your browser. It sends zero form markup, field values, URLs, or telemetry to any external server.</p>
+<h2 id="data-processed--stored-locally">Data Processed &amp; Stored Locally</h2>
+<ul>
+<li><strong>Page Form Structure (Transient):</strong> When you open the side panel and trigger a scan on an <code>http(s)</code> tab, FormAutopsy reads form field metadata (tag names, types, <code>autocomplete</code>/<code>inputmode</code>/<code>placeholder</code>/label attributes, and bounding geometry for Shadow DOM highlighting) in memory to score UX friction. Typed passwords or sensitive values inside inputs are never harvested or persisted.</li>
+<li><strong>Trial Counter &amp; License Key:</strong> Trial count and any signed <code>ENT1</code> entitlement token remain strictly in local browser storage (<code>chrome.storage.local</code> / <code>localStorage</code>) and are verified offline via Ed25519.</li>
+</ul>
+<h2 id="network-requests--third-party-sharing">Network Requests &amp; Third-Party Sharing</h2>
+<ul>
+<li>FormAutopsy makes <strong>zero</strong> network calls and shares no user or inspected-page data with third parties.</li>
+</ul>
+<h2 id="user-control--deletion">User Control &amp; Deletion</h2>
+<ul>
+<li>Uninstall the extension or clear extension storage in browser settings to remove all locally persisted state.</li>
+</ul>
+<h2 id="contact">Contact</h2>
+<p>Questions or privacy requests: <a href="mailto:support@rhemahq.com">support@rhemahq.com</a></p>
+</main>
+</body>
+</html>

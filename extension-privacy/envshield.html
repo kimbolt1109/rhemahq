@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — EnvShield</title>
+<meta name="description" content="How EnvShield handles data in the Chrome extension.">
+<link rel="canonical" href="https://rhemahq.com/extension-privacy/envshield.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/page.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main class="container page-content" id="main">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">All extension privacy policies</a></nav>
+<h1 id="privacy-policy--envshield">Privacy Policy — EnvShield</h1>
+<p><strong>Effective Date:</strong> 2026-12-01 <strong>Contact:</strong> <a href="mailto:support@rhemahq.com">support@rhemahq.com</a></p>
+<h2 id="overview">Overview</h2>
+<p>EnvShield operates exclusively inside your browser to scrub sensitive strings before insertion into supported AI chat and developer forum web pages. It makes <strong>zero</strong> network requests and transmits no secrets, prompts, URLs, or telemetry anywhere.</p>
+<h2 id="data-processed--ephemeral-session-storage">Data Processed &amp; Ephemeral Session Storage</h2>
+<ul>
+<li><strong>Clipboard Paste/Copy Inspection (In-Memory &amp; <code>chrome.storage.session</code> Only):</strong> On supported domains (<code>chatgpt.com</code>, <code>chat.openai.com</code>, <code>claude.ai</code>, <code>gemini.google.com</code>, <code>perplexity.ai</code>, <code>github.com</code>, <code>stackoverflow.com</code>, <code>*.slack.com</code>), trusted paste events are scanned locally across <code>text/plain</code> and <code>text/html</code>.</li>
+<li><strong>Per-Tab, Per-Origin Isolation:</strong> Placeholder-to-secret mappings exist solely in volatile memory and <code>chrome.storage.session</code> keyed strictly by <code>(tabId, origin)</code> with a 30-minute TTL.</li>
+<li><strong>Automatic &amp; Manual Purge:</strong> Mappings are wiped automatically on tab close, cross-origin navigation, BFCache <code>pagehide</code>, TTL expiration, browser shutdown, or immediately when you click <strong>Clear Session Vault</strong> in the popup. Zero secrets are written to disk (<code>chrome.storage.local</code>) or logs.</li>
+</ul>
+<h2 id="data-sharing--transfers">Data Sharing &amp; Transfers</h2>
+<ul>
+<li>EnvShield never uploads, shares, logs, or sells any clipboard content, secrets, or browsing metadata.</li>
+</ul>
+<h2 id="contact">Contact</h2>
+<p>Questions or privacy requests: <a href="mailto:support@rhemahq.com">support@rhemahq.com</a></p>
+</main>
+</body>
+</html>
