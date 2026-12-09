@@ -40,7 +40,8 @@ test("the privacy page opens with a summary that marks what is not collected", a
   const summary = privacy.indexOf('id="at-a-glance"');
   assert.ok(summary > 0 && summary < privacy.indexOf("<h2>The tools</h2>"));
   assert.match(privacy, /<td>Files you open in the tools<\/td><td class="state none">Not collected<\/td>/);
-  assert.ok(privacy.match(/class="state none">Not collected</g).length >= 4);
+  assert.ok(privacy.match(/class="state none">Not collected</g).length >= 3);
+  assert.match(privacy, /<td>Interaction events<\/td><td class="state">Counted, cookieless<\/td>/);
 });
 
 test("every published page declares a favicon", async () => {

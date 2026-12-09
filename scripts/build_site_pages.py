@@ -28,6 +28,17 @@ TPL = Template("""<!doctype html>
 <meta property="og:description" content="$desc">
 <meta property="og:url" content="$canonical">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://rhemahq.com/assets/archive-cover.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="$title">
+<meta name="twitter:description" content="$desc">
+<meta name="twitter:image" content="https://rhemahq.com/assets/archive-cover.webp">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-DQwO4r3loK1DPy8YgeXlG.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23214337'/><path d='M9,17l5,5l9,-11' stroke='%23DDE9CF' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <link rel="stylesheet" href="${root_href}assets/base.css">
 <link rel="stylesheet" href="${root_href}assets/page.css">
@@ -64,8 +75,34 @@ $breadcrumb$body
 
 EMITTED = []
 
+GUIDE_ABOUT = {
+    "moodle-merge-multiple-xml.html": "Assessment Release Pack",
+    "moodle-import-verification.html": "Assessment Release Pack",
+    "fulfyld-bdr-reconciliation.html": "Fulfillment Ledger",
+    "ojs-35-galley-production.html": "OJS Galley Studio",
+    "3pl-reconciliation-comparison.html": "Fulfillment Ledger",
+}
 
-def emit(rel: str, title: str, desc: str, body: str, *, indexable: bool = True):
+
+def article_jsonld(headline, desc, canonical, about):
+    data = {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": headline,
+        "description": desc,
+        "url": canonical,
+        "mainEntityOfPage": canonical,
+        "inLanguage": "en",
+        "image": f"{BASE}/assets/archive-cover.webp",
+        "about": about,
+        "author": {"@id": f"{BASE}/#organization"},
+        "publisher": {"@id": f"{BASE}/#organization"},
+        "isPartOf": {"@id": f"{BASE}/#website"},
+    }
+    return '<script type="application/ld+json">\n' + json.dumps(data, indent=2) + "\n</script>"
+
+
+def emit(rel: str, title: str, desc: str, body: str, *, indexable: bool = True, extra_head: str = ""):
     path = SITE / rel
     depth = rel.count("/")
     root_href = "../" * depth if depth else "./"
@@ -78,7 +115,7 @@ def emit(rel: str, title: str, desc: str, body: str, *, indexable: bool = True):
         title=escape(title), desc=escape(desc), canonical=BASE + "/" + canonical_path,
         root_href=root_href, guides_href=guides_href,
         guide_current=' aria-current="page"' if rel == "guides/index.html" else "",
-        extra_head="" if indexable else '<meta name="robots" content="noindex, follow">',
+        extra_head=("" if indexable else '<meta name="robots" content="noindex, follow">') + extra_head,
         breadcrumb=breadcrumb, body=body.strip(),
     )
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -128,7 +165,7 @@ emit("privacy.html", "Privacy — Sync Sanctuary", "What rhemahq.com and the Syn
 <tr><td>Files you open in the tools</td><td class="state none">Not collected</td><td>Read on your device by the browser tools or local scripts</td></tr>
 <tr><td>Account details</td><td class="state none">Not collected</td><td>No accounts are required</td></tr>
 <tr><td>Advertising or tracking cookies</td><td class="state none">Not collected</td><td>None are set</td></tr>
-<tr><td>Interaction events</td><td class="state none">Not collected</td><td>Kept in page memory; no analytics provider is configured</td></tr>
+<tr><td>Interaction events</td><td class="state">Counted, cookieless</td><td>Sent to Plausible Analytics (plausible.io) as page path, product and link only — never file names or file contents</td></tr>
 <tr><td>Request metadata (IP address, user agent)</td><td class="state">Logged by hosts</td><td>GitHub Pages serves the site; jsDelivr serves the homepage's optional 3D renderer</td></tr>
 <tr><td>Billing and payment details</td><td class="state">Collected by Polar</td><td>To process the order, calculate tax and issue receipts and invoices</td></tr>
 <tr><td>Order details and contact email</td><td class="state">Shared with us</td><td>We receive them from Polar for support and license delivery</td></tr>
@@ -145,7 +182,7 @@ emit("privacy.html", "Privacy — Sync Sanctuary", "What rhemahq.com and the Syn
 <ul>
 <li>Static pages served by GitHub Pages. GitHub logs standard request metadata (IP, user agent) under its own privacy statement.</li>
 <li>Fonts and the spreadsheet library are served with this site. The homepage can load its optional 3D renderer from jsDelivr, which receives standard request metadata.</li>
-<li>The homepage keeps interaction events in memory. It sends them to an analytics service only when one is configured. The site currently ships without an analytics provider or advertising scripts.</li>
+<li>Interaction events are counted with Plausible Analytics, a cookieless service that sets no advertising or tracking cookies. Events carry the page path, product name and link only — never file names or file contents.</li>
 </ul>
 <h2>Checkout</h2>
 <p>For purchases using <strong>Polar</strong> checkout, Polar collects billing and payment data to process the order, calculate tax and issue receipts and invoices under its privacy policy. We receive order details and the contact email you provide for support and license delivery.</p>
@@ -464,7 +501,9 @@ GUIDES = [
 ]
 
 for rel, title, desc, meta, body in GUIDES:
-    emit("guides/" + rel, title + " — Sync Sanctuary", meta, body)
+    emit("guides/" + rel, title + " — Sync Sanctuary", meta, body,
+         extra_head=article_jsonld(title, meta, f"{BASE}/guides/{rel}",
+                                   GUIDE_ABOUT.get(rel, "Sync Sanctuary")))
 
 emit("guides/index.html", "Guides — Sync Sanctuary",
      "Practical, source-cited guides for Moodle question-bank handoffs, OJS galley production and 3PL invoice reconciliation.", """
@@ -488,7 +527,21 @@ urls = "\n".join(f"  <url><loc>{BASE}/{path}</loc></url>" for path in pages)
 (SITE / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + urls + "\n</urlset>\n", encoding="utf-8", newline="\n")
-(SITE / "robots.txt").write_text(
-    f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8", newline="\n")
+ROBOTS = (
+    "User-agent: Googlebot\nAllow: /\n\n"
+    "User-agent: OAI-SearchBot\nAllow: /\n\n"
+    "User-agent: PerplexityBot\nAllow: /\n\n"
+    "User-agent: Claude-SearchBot\nAllow: /\n\n"
+    "User-agent: Bingbot\nAllow: /\n\n"
+    "# Training crawlers only (the search/answer bots above are separate tokens): opt out.\n"
+    "User-agent: GPTBot\nDisallow: /\n\n"
+    "User-agent: ClaudeBot\nDisallow: /\n\n"
+    "User-agent: CCBot\nDisallow: /\n\n"
+    "# Google-Extended omitted on purpose: it governs Gemini grounding/training access,\n"
+    "# not Google Search / AI Mode inclusion, so it falls through to the default below.\n"
+    "User-agent: *\nAllow: /\n\n"
+    f"Sitemap: {BASE}/sitemap.xml\n"
+)
+(SITE / "robots.txt").write_text(ROBOTS, encoding="utf-8", newline="\n")
 
 print(f"Emitted {len(EMITTED)} pages, sitemap.xml and robots.txt")

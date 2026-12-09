@@ -10,6 +10,17 @@
 <meta property="og:description" content="What rhemahq.com and the Sync Sanctuary tools collect: local file processing, no uploads, and checkout data.">
 <meta property="og:url" content="https://rhemahq.com/privacy.html">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://rhemahq.com/assets/archive-cover.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Privacy — Sync Sanctuary">
+<meta name="twitter:description" content="What rhemahq.com and the Sync Sanctuary tools collect: local file processing, no uploads, and checkout data.">
+<meta name="twitter:image" content="https://rhemahq.com/assets/archive-cover.webp">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-DQwO4r3loK1DPy8YgeXlG.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23214337'/><path d='M9,17l5,5l9,-11' stroke='%23DDE9CF' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <link rel="stylesheet" href="./assets/base.css">
 <link rel="stylesheet" href="./assets/page.css">
@@ -39,7 +50,7 @@
 <tr><td>Files you open in the tools</td><td class="state none">Not collected</td><td>Read on your device by the browser tools or local scripts</td></tr>
 <tr><td>Account details</td><td class="state none">Not collected</td><td>No accounts are required</td></tr>
 <tr><td>Advertising or tracking cookies</td><td class="state none">Not collected</td><td>None are set</td></tr>
-<tr><td>Interaction events</td><td class="state none">Not collected</td><td>Kept in page memory; no analytics provider is configured</td></tr>
+<tr><td>Interaction events</td><td class="state">Counted, cookieless</td><td>Sent to Plausible Analytics (plausible.io) as page path, product and link only — never file names or file contents</td></tr>
 <tr><td>Request metadata (IP address, user agent)</td><td class="state">Logged by hosts</td><td>GitHub Pages serves the site; jsDelivr serves the homepage's optional 3D renderer</td></tr>
 <tr><td>Billing and payment details</td><td class="state">Collected by Polar</td><td>To process the order, calculate tax and issue receipts and invoices</td></tr>
 <tr><td>Order details and contact email</td><td class="state">Shared with us</td><td>We receive them from Polar for support and license delivery</td></tr>
@@ -56,7 +67,7 @@
 <ul>
 <li>Static pages served by GitHub Pages. GitHub logs standard request metadata (IP, user agent) under its own privacy statement.</li>
 <li>Fonts and the spreadsheet library are served with this site. The homepage can load its optional 3D renderer from jsDelivr, which receives standard request metadata.</li>
-<li>The homepage keeps interaction events in memory. It sends them to an analytics service only when one is configured. The site currently ships without an analytics provider or advertising scripts.</li>
+<li>Interaction events are counted with Plausible Analytics, a cookieless service that sets no advertising or tracking cookies. Events carry the page path, product name and link only — never file names or file contents.</li>
 </ul>
 <h2>Checkout</h2>
 <p>For purchases using <strong>Polar</strong> checkout, Polar collects billing and payment data to process the order, calculate tax and issue receipts and invoices under its privacy policy. We receive order details and the contact email you provide for support and license delivery.</p>

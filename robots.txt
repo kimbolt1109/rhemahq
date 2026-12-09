@@ -1,3 +1,31 @@
+User-agent: Googlebot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# Training crawlers only (the search/answer bots above are separate tokens): opt out.
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+# Google-Extended omitted on purpose: it governs Gemini grounding/training access,
+# not Google Search / AI Mode inclusion, so it falls through to the default below.
 User-agent: *
 Allow: /
+
 Sitemap: https://rhemahq.com/sitemap.xml

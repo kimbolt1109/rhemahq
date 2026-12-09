@@ -1,0 +1,27 @@
+# Sync Sanctuary (Rhema HQ)
+
+> Local file tools that run on your device: Fulfillment Ledger reconciles 3PL CSV/Excel invoices into a fee workbook with per-row source evidence; Assessment Release Pack merges Moodle question-bank XML into one import file with a question receipt; OJS Galley Studio prepares PDF, HTML and JATS Publishing 1.2 galleys from a Word manuscript. Files are not uploaded.
+
+## Products
+
+- [Fulfillment Ledger](https://rhemahq.com/fulfillment-ledger/): Reconcile 3PL CSV and Excel invoices into a local workbook with fee totals and line-by-line source evidence. Standard license 49 USD/month via Polar; evaluate free with the browser tool or offline ZIP. Ledger Agency (249 USD/month, written quote) covers one named operator for up to four authorized client workflows.
+- [Assessment Release Pack](https://rhemahq.com/moodle-release-pack/): Merge Moodle question-bank XML, verify categories and question IDs, and download an import file with a source receipt. Annual license 499 USD/year via Polar; evaluate free on your device. Assessment Campus (1,499 USD/year, written quote) covers one campus with up to three named operators.
+- [OJS Galley Studio](https://rhemahq.com/ojs-galley-studio/): Prepare PDF, HTML and JATS Publishing 1.2 galleys from an accepted Word manuscript using a local production tool. Free GPLv3 download; production help by email.
+
+## Guides
+
+- [Import multiple XML files into a Moodle question bank](https://rhemahq.com/guides/moodle-merge-multiple-xml.html)
+- [Verify a Moodle question import: counts, categories, checksums](https://rhemahq.com/guides/moodle-import-verification.html)
+- [Reconcile Fulfyld Billing Detail Reports (BDR) in a workbook](https://rhemahq.com/guides/fulfyld-bdr-reconciliation.html)
+- [OJS 3.5 galley production: Word to PDF, HTML and JATS](https://rhemahq.com/guides/ojs-35-galley-production.html)
+- [3PL billing reconciliation options compared (2026)](https://rhemahq.com/guides/3pl-reconciliation-comparison.html)
+- [All guides](https://rhemahq.com/guides/)
+
+## Support and policies
+
+- Support: support@rhemahq.com
+- [Refund policy](https://rhemahq.com/refund.html)
+- [Privacy](https://rhemahq.com/privacy.html)
+- [Terms](https://rhemahq.com/terms.html)
+- [Institutional procurement](https://rhemahq.com/procurement.html)
+- [Production services](https://rhemahq.com/services.html)

@@ -22,6 +22,55 @@ DESCRIPTIONS = {
     "learning": "Merge Moodle question-bank XML, verify categories and question IDs, and download an import file with a source receipt.",
     "publishing": "Prepare PDF, HTML and JATS Publishing 1.2 galleys from an accepted Word manuscript using a local production tool.",
 }
+ANALYTICS = (
+    "<!-- Privacy-friendly analytics by Plausible -->\n"
+    '<script async src="https://plausible.io/js/pa-DQwO4r3loK1DPy8YgeXlG.js"></script>\n'
+    "<script>\n"
+    "  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};\n"
+    "  plausible.init()\n"
+    "</script>\n"
+)
+CATEGORIES = {"fulfillment": "BusinessApplication", "learning": "EducationalApplication",
+              "publishing": "UtilitiesApplication"}
+
+
+def product_jsonld(context, product):
+    data = {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "@id": f'{BASE}/{product["slug"]}/#software',
+        "name": product["name"],
+        "description": DESCRIPTIONS[context],
+        "url": f'{BASE}/{product["slug"]}/',
+        "applicationCategory": CATEGORIES[context],
+        "author": {"@id": f"{BASE}/#organization"},
+        "publisher": {"@id": f"{BASE}/#organization"},
+    }
+    if context in TOOLS:
+        data["operatingSystem"] = "Web browser"
+    if "checkout" in product:
+        offers = [{
+            "@type": "Offer",
+            "name": "Standard license" if context == "fulfillment" else "Annual license",
+            "url": product["checkout"].split("?")[0],
+            "price": product["price"].replace("$", "").replace(",", ""),
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "description": (f'{product["price"].replace("$", "")} USD / {product["period"]}. '
+                            "One non-transferable commercial seat. Polar handles payment, tax and receipts."),
+        }]
+        if "quote_name" in product:
+            offers.append({
+                "@type": "Offer",
+                "name": product["quote_name"],
+                "url": f'{BASE}/{product["slug"]}/#{product["quote_anchor"]}',
+                "price": product["quote_price"].replace("$", "").replace(",", ""),
+                "priceCurrency": "USD",
+                "description": (f'{product["quote_price"].replace("$", "")} USD / '
+                                f'{product["quote_period"]} by written quote. {product["quote_scope"]}.'),
+            })
+        data["offers"] = offers
+    return '<script type="application/ld+json">\n' + json.dumps(data, indent=2) + "\n</script>"
 
 
 def emit(relative, html):
@@ -110,6 +159,11 @@ def product_page(context, product, products):
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{BASE}/src/features/{context}/{COVERS[context]}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{description}">
+<meta name="twitter:image" content="{BASE}/src/features/{context}/{COVERS[context]}">
+{ANALYTICS}{product_jsonld(context, product)}
 <link rel="preload" href="../assets/fonts/{DISPLAY_FONTS[context]}-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/base.css">{bench_style}
 <link rel="stylesheet" href="../assets/product.css">
@@ -127,11 +181,20 @@ def product_page(context, product, products):
 
 def hub_offer(product):
     values = offer_links(product, "./")
+    if product.get("sku") in ("n27", "n31"):
+        values["name"] += ' <span class="plan-badge">Polar checkout</span>'
     if "checkout" in product:
-        availability = Template('<p class="price">$price <span>USD / $period</span></p>').substitute(values)
+        note = ("Prices and billing terms shown at checkout; Polar may grant discretionary "
+                "refunds up to 60 days — see Refund policy" if product["period"] == "year"
+                else "Cancellation stops future billing at the end of the paid period; "
+                     "Polar may grant discretionary refunds up to 60 days — see Refund policy")
+        availability = Template(
+            '<p class="price">$price <span>USD / $period</span></p>'
+            f'<p class="tier-note">Free evaluation first · Secure checkout by Polar · {note}</p>'
+        ).substitute(values)
         action = Template(
             '<a class="button primary" href="$checkout" data-track="checkout_click" data-product="$sku" '
-            'aria-label="Buy $name license">Buy license <span aria-hidden="true">↗</span></a>'
+            'aria-label="Get $name license — $price/$period">Get $name license — $price/$period <span aria-hidden="true">↗</span></a>'
         ).substitute(values)
     else:
         availability = Template("<p>$availability</p>").substitute(values)
