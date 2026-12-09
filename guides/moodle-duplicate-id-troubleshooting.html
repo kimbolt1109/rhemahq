@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix duplicate question IDs when merging Moodle XML banks — Sync Sanctuary</title>
+<meta name="description" content="Fix duplicate (category, id) pairs before merging Moodle XML banks: locate them by source line, resolve collisions, re-emit categories, and prove counts with a receipt.">
+<link rel="canonical" href="https://rhemahq.com/guides/moodle-duplicate-id-troubleshooting.html">
+<meta property="og:title" content="Fix duplicate question IDs when merging Moodle XML banks — Sync Sanctuary">
+<meta property="og:description" content="Fix duplicate (category, id) pairs before merging Moodle XML banks: locate them by source line, resolve collisions, re-emit categories, and prove counts with a receipt.">
+<meta property="og:url" content="https://rhemahq.com/guides/moodle-duplicate-id-troubleshooting.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://rhemahq.com/assets/archive-cover.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fix duplicate question IDs when merging Moodle XML banks — Sync Sanctuary">
+<meta name="twitter:description" content="Fix duplicate (category, id) pairs before merging Moodle XML banks: locate them by source line, resolve collisions, re-emit categories, and prove counts with a receipt.">
+<meta name="twitter:image" content="https://rhemahq.com/assets/archive-cover.webp">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-DQwO4r3loK1DPy8YgeXlG.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23214337'/><path d='M9,17l5,5l9,-11' stroke='%23DDE9CF' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/page.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Fix duplicate question IDs when merging Moodle XML banks",
+  "description": "Fix duplicate (category, id) pairs before merging Moodle XML banks: locate them by source line, resolve collisions, re-emit categories, and prove counts with a receipt.",
+  "url": "https://rhemahq.com/guides/moodle-duplicate-id-troubleshooting.html",
+  "mainEntityOfPage": "https://rhemahq.com/guides/moodle-duplicate-id-troubleshooting.html",
+  "inLanguage": "en",
+  "image": "https://rhemahq.com/assets/archive-cover.webp",
+  "about": "Assessment Release Pack",
+  "author": {
+    "@id": "https://rhemahq.com/#organization"
+  },
+  "publisher": {
+    "@id": "https://rhemahq.com/#organization"
+  },
+  "isPartOf": {
+    "@id": "https://rhemahq.com/#website"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is the same question ID in two different categories a duplicate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Duplicates are judged on the (category, id) pair, so the same id in different categories merges cleanly; the same id twice in one category is rejected before import."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will the merge renumber my questions automatically?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It rejects a duplicate (category, id) pair rather than silently renumbering, and the receipt gives you the id, category, source file, and source line so you can fix the source export."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Moodle versions was this verified on?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Native import and round-trip on Moodle 4.5.16 LTS, 5.2.5 and 5.3.1, including cloze subquestions, embedded files, and teacher/student import permissions."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>Sync Sanctuary</a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="../#tools">Tools</a>
+      <a href="../#demos">Demos</a>
+      <a href="../guides/">Guides</a>
+    </nav>
+    <a class="button header-action" href="../#get">Get the tools <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main class="container page-content" id="main">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">← All guides</a></nav>
+<p class="kicker">Guide · Moodle question banks</p>
+<h1>Fix duplicate question IDs when merging Moodle XML banks</h1>
+<p class="lede">A duplicate question ID is the same (category, id) pair appearing twice: the same id in two different categories is not a duplicate, but the same id twice in one category must be resolved before import, because a merge must reject it rather than silently overwrite a question.</p>
+<p>Moodle's import screen takes one file at a time, and question names act as identifiers within a category, so two banks that both use the same idnumber in the same category collide. The fix is to find every collision by source line before you build the merged file, decide which question is canonical, and only then import once with “Get category from file” enabled.</p>
+<h2>What counts as a duplicate</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Duplicate cases"><table>
+<tr><th>Case</th><th>Duplicate?</th><th>Why</th></tr>
+<tr><td>Same idnumber, same category, two source files</td><td>Yes — reject</td><td>The merge key is (category path, id); an identical key is a collision</td></tr>
+<tr><td>Same idnumber, different categories</td><td>No</td><td>Category is part of the key</td></tr>
+<tr><td>No idnumber, same question name in one category</td><td>Treat as collision risk</td><td>Names act as identifiers within a category</td></tr>
+<tr><td>Cloze parent and its subquestions</td><td>Count parents separately</td><td>Cloze children can share the parent name in naive counts</td></tr>
+</table></div>
+<h2>The five-step checklist</h2>
+<ol>
+<li><strong>Export per category, one file at a time</strong> — in the source course: Question bank → Export → Moodle XML format.</li>
+<li><strong>Inventory before you concatenate</strong> — one receipt row per question: source file, category, id, type, source line, SHA-256 of the question element. Group by (category, id); any key occurring twice is your collision list, each row pointing at an exact source line and file.</li>
+<li><strong>Resolve each collision explicitly</strong> — keep one question canonical; for the other, re-export from its source course with a distinct idnumber. Do not hand-edit and guess. The merge step does not auto-renumber — it rejects duplicates, by design.</li>
+<li><strong>Build one merged file</strong> — re-emit a category marker whenever the category changes, preserve each question element unchanged, and preserve embedded references byte-for-byte.</li>
+<li><strong>Import once, then re-export and compare</strong> — import with “Get category from file” enabled; export the target bank; compare counts per category (totals can match while two categories swapped) and sample at least five questions across types in preview.</li>
+</ol>
+<h2>Inputs, outputs, limits, and versions tested</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Inputs and versions"><table>
+<tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Input</td><td>Multiple well-formed Moodle XML exports, one question element per question, with category markers</td></tr>
+<tr><td>Output</td><td>One import file plus a CSV receipt: Source, Category, ID, Type, Line, SHA-256</td></tr>
+<tr><td>Versions tested</td><td>Moodle 4.5.16 LTS, 5.2.5, 5.3.1 — native import and round-trip, teacher import permitted / student import denied; fixture: seven questions, six types, category split, cloze fields, four embedded attachments (verification guide, 2026-11-21)</td></tr>
+<tr><td>Question types in scope</td><td>Multichoice, truefalse, shortanswer, numerical, essay, cloze; embedded files preserved</td></tr>
+<tr><td>Limits</td><td>Rejects duplicate (category, id) instead of renumbering; does not author, regrade, or approve questions; import still requires an editing-teacher-or-above role</td></tr>
+</table></div>
+<h2>When the import goes wrong</h2>
+<ul>
+<li><strong>Everything lands in one category</strong> → “Get category from file” was off, or category markers were stripped during a manual concatenation.</li>
+<li><strong>Import “succeeds” but a question is missing</strong> → name/id collision inside one category; check the receipt's collision list.</li>
+<li><strong>Cloze questions undercounted</strong> → subquestions counted as top-level questions; count cloze parents separately.</li>
+<li><strong>Images render broken after import</strong> → the embedded-file payload was rewritten or stripped; it must survive unchanged.</li>
+</ul>
+<h2>FAQ</h2>
+<h3>Is the same question ID in two different categories a duplicate?</h3>
+<p>No. Duplicates are judged on the (category, id) pair, so the same id in different categories merges cleanly; the same id twice in one category is rejected before import.</p>
+<h3>Will the merge renumber my questions automatically?</h3>
+<p>No. It rejects a duplicate (category, id) pair rather than silently renumbering, and the receipt gives you the id, category, source file, and source line so you can fix the source export.</p>
+<h3>Which Moodle versions was this verified on?</h3>
+<p>Native import and round-trip on Moodle 4.5.16 LTS, 5.2.5 and 5.3.1, including cloze subquestions, embedded files, and teacher/student import permissions.</p>
+<p><strong>Honest limits:</strong> this rejects duplicate (category, id) pairs rather than renumbering them for you, and it does not judge whether a question is correct, well-keyed, or approved for release — those decisions stay with the institution.</p>
+<div class="card">
+<h3>Run the checker free</h3>
+<p>Assessment Release Pack merges exported banks on your device and emits the per-question receipt used above. Evaluate free before buying.</p>
+<p class="page-actions"><a class="cta solid" href="../moodle-release-pack/">Explore Assessment Release Pack</a><a class="cta" href="../tools/moodle/index.html">Open the tool</a><a class="cta" href="./moodle-merge-multiple-xml.html">Merge guide</a></p>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>Sync Sanctuary</a>
+    <nav aria-label="Footer">
+      <a href="../guides/">Guides</a><a href="../refund.html">Refunds</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+    </nav>
+    <p>© 2026 Sync Sanctuary</p>
+  </div>
+</footer>
+</body>
+</html>

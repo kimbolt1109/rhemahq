@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word to PDF + HTML + JATS for OJS 3.5: validation checklist — Sync Sanctuary</title>
+<meta name="description" content="Validate Word-to-PDF, HTML and JATS galleys for OJS 3.5 before registration: cross-format metadata and section checks, JATS Publishing 1.2 DTD validation, and SHA-256 verification.">
+<link rel="canonical" href="https://rhemahq.com/guides/ojs-35-galley-validation-checklist.html">
+<meta property="og:title" content="Word to PDF + HTML + JATS for OJS 3.5: validation checklist — Sync Sanctuary">
+<meta property="og:description" content="Validate Word-to-PDF, HTML and JATS galleys for OJS 3.5 before registration: cross-format metadata and section checks, JATS Publishing 1.2 DTD validation, and SHA-256 verification.">
+<meta property="og:url" content="https://rhemahq.com/guides/ojs-35-galley-validation-checklist.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://rhemahq.com/assets/archive-cover.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Word to PDF + HTML + JATS for OJS 3.5: validation checklist — Sync Sanctuary">
+<meta name="twitter:description" content="Validate Word-to-PDF, HTML and JATS galleys for OJS 3.5 before registration: cross-format metadata and section checks, JATS Publishing 1.2 DTD validation, and SHA-256 verification.">
+<meta name="twitter:image" content="https://rhemahq.com/assets/archive-cover.webp">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-DQwO4r3loK1DPy8YgeXlG.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23214337'/><path d='M9,17l5,5l9,-11' stroke='%23DDE9CF' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/page.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Word to PDF + HTML + JATS for OJS 3.5: validation checklist",
+  "description": "Validate Word-to-PDF, HTML and JATS galleys for OJS 3.5 before registration: cross-format metadata and section checks, JATS Publishing 1.2 DTD validation, and SHA-256 verification.",
+  "url": "https://rhemahq.com/guides/ojs-35-galley-validation-checklist.html",
+  "mainEntityOfPage": "https://rhemahq.com/guides/ojs-35-galley-validation-checklist.html",
+  "inLanguage": "en",
+  "image": "https://rhemahq.com/assets/archive-cover.webp",
+  "about": "OJS Galley Studio",
+  "author": {
+    "@id": "https://rhemahq.com/#organization"
+  },
+  "publisher": {
+    "@id": "https://rhemahq.com/#organization"
+  },
+  "isPartOf": {
+    "@id": "https://rhemahq.com/#website"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does OJS 3.5 convert a Word manuscript into galleys itself?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The production stage expects you to supply PDF, HTML, and JATS galleys; the conversion is a local step before registration, and PKP's planned built-in production for OJS 3.6 should be tested against your house style when available on your installation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "If the JATS validates, will it display correctly inside OJS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not necessarily. Valid JATS XML and a working in-OJS viewer are separate problems \u2014 plan for viewer maintenance risk (the Lens/eLens family has known maintenance problems, per PKP forum discussion)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which OJS version was this workflow verified on?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On a disposable OJS 3.5.0.4 installation; the live guide records 3.5.0-6 as the current 3.5 line (released 2026-11-01), so re-run the sample fixture on your exact version before relying on it."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>Sync Sanctuary</a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="../#tools">Tools</a>
+      <a href="../#demos">Demos</a>
+      <a href="../guides/">Guides</a>
+    </nav>
+    <a class="button header-action" href="../#get">Get the tools <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main class="container page-content" id="main">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">← All guides</a></nav>
+<p class="kicker">Guide · Journal production</p>
+<h1>Word to PDF, HTML and JATS for OJS 3.5: a validation checklist</h1>
+<p class="lede">A valid OJS 3.5 galley pack is one accepted DOCX plus its metadata record producing three files — a print PDF, standalone HTML, and JATS Publishing 1.2 XML — whose article title, author, sections, and journal metadata agree across all three formats, whose JATS passes the official Publishing 1.2 DTD, and whose SHA-256 checksums still match the registered files in OJS.</p>
+<p>OJS 3.5's production stage expects you to supply galleys; it does not typeset your Word manuscript. That makes the handoff to your production editor a validation problem: run the checks below on the three outputs before registering them, so a mismatch is caught against the accepted manuscript — not after publication.</p>
+<h2>Freeze the expected values first</h2>
+<p>Worked example expectations from the synthetic sample (presented as example expected values, never as values for a real manuscript):</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Sample expected values"><table>
+<tr><th>Field</th><th>Sample expected value</th><th>Check</th></tr>
+<tr><td>Article title</td><td>“A repeatable editorial handoff”</td><td>Identical in PDF title, HTML title/H1, JATS article-title</td></tr>
+<tr><td>Author</td><td>Sample Editor (given names “Sample”, surname “Editor”)</td><td>Same in all three formats</td></tr>
+<tr><td>Date</td><td>2026-11-23</td><td>Same date in JATS pub-date; consistent in PDF/HTML</td></tr>
+<tr><td>Abstract</td><td>“A synthetic production note for comparing the print, web, and structured outputs from one accepted manuscript.”</td><td>Present and identical in all three</td></tr>
+<tr><td>Journal</td><td>“Rhema Production Notes”, publisher-id rhema-production-notes</td><td>JATS journal-title and journal-id match your journal record</td></tr>
+<tr><td>Sections, in order</td><td>Introduction → Methods → Results → Conclusion</td><td>Same order and headings in PDF, HTML, and JATS body</td></tr>
+</table></div>
+<h2>Produce the three formats from the one source</h2>
+<ol>
+<li><strong>DOCX → HTML</strong> with pandoc, preserving abstract, headings, tables, figures, and references as a standalone file.</li>
+<li><strong>DOCX → JATS</strong> with pandoc's jats_publishing writer, then insert your journal's volume/issue metadata; confirm the DOCTYPE declares JATS Publishing DTD v1.2.</li>
+<li><strong>HTML → PDF</strong> with a paged-media renderer: two-column layout, running heads, figure placement.</li>
+<li><strong>Replace every placeholder before submission</strong> — the synthetic sample deliberately ships empty ISSN, publisher-name, permissions, and back matter: substitute your journal's real ISSN, publisher, and permissions statement, or the pack is a proof, not a submission.</li>
+</ol>
+<h2>Cross-format proofread</h2>
+<ul>
+<li>Title, author, date, and abstract agree across PDF, HTML, and JATS front matter.</li>
+<li>Section order and headings agree in all three bodies.</li>
+<li>Every figure/table in the DOCX appears in the formats meant to carry it, with HTML dependent files (images, CSS) identified for upload.</li>
+</ul>
+<h2>Validate the JATS</h2>
+<ul>
+<li>Validate against the official JATS Publishing 1.2 MathML2 DTD; check the receiving indexer's requirements as part of submission review.</li>
+<li>Confirm front/back separation: journal-meta and article-meta in front matter, article body sections in the body, references (when present) in back matter — the sample's back matter is intentionally empty and must not be copied into a real article with references.</li>
+</ul>
+<h2>Register in OJS, then verify storage</h2>
+<ol>
+<li>Publication → Galleys → Add galley: label (PDF/HTML/XML), upload, language, rights; upload HTML images/CSS as dependent files.</li>
+<li>Assign galleys to the issue; set volume/issue metadata; publish only after verification.</li>
+<li><strong>Verify:</strong> MIME types match the uploaded files and each registered file's SHA-256 still equals the checksum you computed before upload.</li>
+</ol>
+<p>This pipeline was executed end-to-end on a disposable <strong>OJS 3.5.0.4</strong> installation: a generated DOCX produced PDF, HTML and JATS; the JATS passed the official Publishing 1.2 MathML2 DTD; all three galleys registered natively on one draft with the PNG associated as a dependent file; MIME types matched and all four files matched their original SHA-256 in OJS private storage.</p>
+<h2>FAQ</h2>
+<h3>Does OJS 3.5 convert a Word manuscript into galleys itself?</h3>
+<p>No. The production stage expects you to supply PDF, HTML, and JATS galleys; the conversion is a local step before registration, and PKP's planned built-in production for OJS 3.6 should be tested against your house style when available on your installation.</p>
+<h3>If the JATS validates, will it display correctly inside OJS?</h3>
+<p>Not necessarily. Valid JATS XML and a working in-OJS viewer are separate problems — plan for viewer maintenance risk (the Lens/eLens family has known maintenance problems, per PKP forum discussion).</p>
+<h3>Which OJS version was this workflow verified on?</h3>
+<p>On a disposable OJS 3.5.0.4 installation; the live guide records 3.5.0-6 as the current 3.5 line (released 2026-11-01), so re-run the sample fixture on your exact version before relying on it.</p>
+<p><strong>Honest limits:</strong> Free DOCX→JATS converters, including the OJS docxConverter plugin, handle simple articles — complex multi-column layouts, custom floats, and heavy math still need an editor's review, and valid JATS does not by itself give you a working in-OJS viewer.</p>
+<div class="card">
+<h3>Download the free release</h3>
+<p>OJS Galley Studio is a free GPLv3 download that processes files locally. Production help is available by written scope.</p>
+<p class="page-actions"><a class="cta solid" href="../tools/ojs-galley-studio.zip">Download the GPLv3 release</a><a class="cta" href="../ojs-galley-studio/">Explore Galley Studio</a><a class="cta" href="./ojs-35-galley-production.html">Production guide</a></p>
+</div>
+<p class="note">Sources: <a href="https://docs.pkp.sfu.ca/learning-ojs/en/production">PKP production guide</a>, <a href="https://public.nlm.nih.gov/projects/jats/publishing/1.2/">JATS Publishing 1.2 DTD</a>, <a href="https://pkp.sfu.ca/2026/05/26/ojs-3-6-bringing-manuscript-editing-and-production-under-one-roof/">PKP’s OJS 3.6 production plan</a>, and <a href="https://pkp.sfu.ca/software/ojs/download/">OJS download page</a>.</p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>Sync Sanctuary</a>
+    <nav aria-label="Footer">
+      <a href="../guides/">Guides</a><a href="../refund.html">Refunds</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+    </nav>
+    <p>© 2026 Sync Sanctuary</p>
+  </div>
+</footer>
+</body>
+</html>
