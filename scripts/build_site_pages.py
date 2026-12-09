@@ -78,9 +78,31 @@ EMITTED = []
 GUIDE_ABOUT = {
     "moodle-merge-multiple-xml.html": "Assessment Release Pack",
     "moodle-import-verification.html": "Assessment Release Pack",
+    "moodle-duplicate-id-troubleshooting.html": "Assessment Release Pack",
     "fulfyld-bdr-reconciliation.html": "Fulfillment Ledger",
     "ojs-35-galley-production.html": "OJS Galley Studio",
+    "ojs-35-galley-validation-checklist.html": "OJS Galley Studio",
     "3pl-reconciliation-comparison.html": "Fulfillment Ledger",
+}
+
+# Visible FAQ text per guide (must match page body verbatim; schema mirrors it).
+GUIDE_FAQ = {
+    "moodle-duplicate-id-troubleshooting.html": [
+        ("Is the same question ID in two different categories a duplicate?",
+         "No. Duplicates are judged on the (category, id) pair, so the same id in different categories merges cleanly; the same id twice in one category is rejected before import."),
+        ("Will the merge renumber my questions automatically?",
+         "No. It rejects a duplicate (category, id) pair rather than silently renumbering, and the receipt gives you the id, category, source file, and source line so you can fix the source export."),
+        ("Which Moodle versions was this verified on?",
+         "Native import and round-trip on Moodle 4.5.16 LTS, 5.2.5 and 5.3.1, including cloze subquestions, embedded files, and teacher/student import permissions."),
+    ],
+    "ojs-35-galley-validation-checklist.html": [
+        ("Does OJS 3.5 convert a Word manuscript into galleys itself?",
+         "No. The production stage expects you to supply PDF, HTML, and JATS galleys; the conversion is a local step before registration, and PKP's planned built-in production for OJS 3.6 should be tested against your house style when available on your installation."),
+        ("If the JATS validates, will it display correctly inside OJS?",
+         "Not necessarily. Valid JATS XML and a working in-OJS viewer are separate problems — plan for viewer maintenance risk (the Lens/eLens family has known maintenance problems, per PKP forum discussion)."),
+        ("Which OJS version was this workflow verified on?",
+         "On a disposable OJS 3.5.0.4 installation; the live guide records 3.5.0-6 as the current 3.5 line (released 2026-11-01), so re-run the sample fixture on your exact version before relying on it."),
+    ],
 }
 
 
@@ -98,6 +120,19 @@ def article_jsonld(headline, desc, canonical, about):
         "author": {"@id": f"{BASE}/#organization"},
         "publisher": {"@id": f"{BASE}/#organization"},
         "isPartOf": {"@id": f"{BASE}/#website"},
+    }
+    return '<script type="application/ld+json">\n' + json.dumps(data, indent=2) + "\n</script>"
+
+
+def faq_jsonld(pairs):
+    data = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q,
+             "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in pairs
+        ],
     }
     return '<script type="application/ld+json">\n' + json.dumps(data, indent=2) + "\n</script>"
 
@@ -498,12 +533,126 @@ GUIDES = [
 </div>
 <p class="note">Sources opened 2026-11-22: <a href="https://www.cartwrightlabs.com/shipbob-billing-audit/">cartwrightlabs.com</a>, <a href="https://wareaudit.com/">wareaudit.com</a>, <a href="https://www.sku.io/pricing/">sku.io/pricing</a>. Cartwright was in private pilot at reading time. </p>
 """),
+    ("moodle-duplicate-id-troubleshooting.html", "Fix duplicate question IDs when merging Moodle XML banks",
+     "Troubleshooting checklist: find duplicate (category, id) pairs across exported Moodle XML banks by source line and SHA-256 receipt, resolve them before one import, and prove per-category counts.",
+     "Fix duplicate (category, id) pairs before merging Moodle XML banks: locate them by source line, resolve collisions, re-emit categories, and prove counts with a receipt.", """
+<p class="kicker">Guide · Moodle question banks</p>
+<h1>Fix duplicate question IDs when merging Moodle XML banks</h1>
+<p class="lede">A duplicate question ID is the same (category, id) pair appearing twice: the same id in two different categories is not a duplicate, but the same id twice in one category must be resolved before import, because a merge must reject it rather than silently overwrite a question.</p>
+<p>Moodle's import screen takes one file at a time, and question names act as identifiers within a category, so two banks that both use the same idnumber in the same category collide. The fix is to find every collision by source line before you build the merged file, decide which question is canonical, and only then import once with “Get category from file” enabled.</p>
+<h2>What counts as a duplicate</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Duplicate cases"><table>
+<tr><th>Case</th><th>Duplicate?</th><th>Why</th></tr>
+<tr><td>Same idnumber, same category, two source files</td><td>Yes — reject</td><td>The merge key is (category path, id); an identical key is a collision</td></tr>
+<tr><td>Same idnumber, different categories</td><td>No</td><td>Category is part of the key</td></tr>
+<tr><td>No idnumber, same question name in one category</td><td>Treat as collision risk</td><td>Names act as identifiers within a category</td></tr>
+<tr><td>Cloze parent and its subquestions</td><td>Count parents separately</td><td>Cloze children can share the parent name in naive counts</td></tr>
+</table></div>
+<h2>The five-step checklist</h2>
+<ol>
+<li><strong>Export per category, one file at a time</strong> — in the source course: Question bank → Export → Moodle XML format.</li>
+<li><strong>Inventory before you concatenate</strong> — one receipt row per question: source file, category, id, type, source line, SHA-256 of the question element. Group by (category, id); any key occurring twice is your collision list, each row pointing at an exact source line and file.</li>
+<li><strong>Resolve each collision explicitly</strong> — keep one question canonical; for the other, re-export from its source course with a distinct idnumber. Do not hand-edit and guess. The merge step does not auto-renumber — it rejects duplicates, by design.</li>
+<li><strong>Build one merged file</strong> — re-emit a category marker whenever the category changes, preserve each question element unchanged, and preserve embedded references byte-for-byte.</li>
+<li><strong>Import once, then re-export and compare</strong> — import with “Get category from file” enabled; export the target bank; compare counts per category (totals can match while two categories swapped) and sample at least five questions across types in preview.</li>
+</ol>
+<h2>Inputs, outputs, limits, and versions tested</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Inputs and versions"><table>
+<tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Input</td><td>Multiple well-formed Moodle XML exports, one question element per question, with category markers</td></tr>
+<tr><td>Output</td><td>One import file plus a CSV receipt: Source, Category, ID, Type, Line, SHA-256</td></tr>
+<tr><td>Versions tested</td><td>Moodle 4.5.16 LTS, 5.2.5, 5.3.1 — native import and round-trip, teacher import permitted / student import denied; fixture: seven questions, six types, category split, cloze fields, four embedded attachments (verification guide, 2026-11-21)</td></tr>
+<tr><td>Question types in scope</td><td>Multichoice, truefalse, shortanswer, numerical, essay, cloze; embedded files preserved</td></tr>
+<tr><td>Limits</td><td>Rejects duplicate (category, id) instead of renumbering; does not author, regrade, or approve questions; import still requires an editing-teacher-or-above role</td></tr>
+</table></div>
+<h2>When the import goes wrong</h2>
+<ul>
+<li><strong>Everything lands in one category</strong> → “Get category from file” was off, or category markers were stripped during a manual concatenation.</li>
+<li><strong>Import “succeeds” but a question is missing</strong> → name/id collision inside one category; check the receipt's collision list.</li>
+<li><strong>Cloze questions undercounted</strong> → subquestions counted as top-level questions; count cloze parents separately.</li>
+<li><strong>Images render broken after import</strong> → the embedded-file payload was rewritten or stripped; it must survive unchanged.</li>
+</ul>
+<h2>FAQ</h2>
+<h3>Is the same question ID in two different categories a duplicate?</h3>
+<p>No. Duplicates are judged on the (category, id) pair, so the same id in different categories merges cleanly; the same id twice in one category is rejected before import.</p>
+<h3>Will the merge renumber my questions automatically?</h3>
+<p>No. It rejects a duplicate (category, id) pair rather than silently renumbering, and the receipt gives you the id, category, source file, and source line so you can fix the source export.</p>
+<h3>Which Moodle versions was this verified on?</h3>
+<p>Native import and round-trip on Moodle 4.5.16 LTS, 5.2.5 and 5.3.1, including cloze subquestions, embedded files, and teacher/student import permissions.</p>
+<p><strong>Honest limits:</strong> this rejects duplicate (category, id) pairs rather than renumbering them for you, and it does not judge whether a question is correct, well-keyed, or approved for release — those decisions stay with the institution.</p>
+<div class="card">
+<h3>Run the checker free</h3>
+<p>Assessment Release Pack merges exported banks on your device and emits the per-question receipt used above. Evaluate free before buying.</p>
+<p class="page-actions"><a class="cta solid" href="../moodle-release-pack/">Explore Assessment Release Pack</a><a class="cta" href="../tools/moodle/index.html">Open the tool</a><a class="cta" href="./moodle-merge-multiple-xml.html">Merge guide</a></p>
+</div>
+"""),
+    ("ojs-35-galley-validation-checklist.html", "Word to PDF + HTML + JATS for OJS 3.5: validation checklist",
+     "Pass/fail checks before registering galleys in OJS 3.5: title, author, date, abstract, journal and volume/issue agree across PDF, HTML and JATS Publishing 1.2; the JATS passes the official DTD; MIME types and SHA-256 still match after registration — worked on the synthetic sample.",
+     "Validate Word-to-PDF, HTML and JATS galleys for OJS 3.5 before registration: cross-format metadata and section checks, JATS Publishing 1.2 DTD validation, and SHA-256 verification.", """
+<p class="kicker">Guide · Journal production</p>
+<h1>Word to PDF, HTML and JATS for OJS 3.5: a validation checklist</h1>
+<p class="lede">A valid OJS 3.5 galley pack is one accepted DOCX plus its metadata record producing three files — a print PDF, standalone HTML, and JATS Publishing 1.2 XML — whose article title, author, sections, and journal metadata agree across all three formats, whose JATS passes the official Publishing 1.2 DTD, and whose SHA-256 checksums still match the registered files in OJS.</p>
+<p>OJS 3.5's production stage expects you to supply galleys; it does not typeset your Word manuscript. That makes the handoff to your production editor a validation problem: run the checks below on the three outputs before registering them, so a mismatch is caught against the accepted manuscript — not after publication.</p>
+<h2>Freeze the expected values first</h2>
+<p>Worked example expectations from the synthetic sample (presented as example expected values, never as values for a real manuscript):</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Sample expected values"><table>
+<tr><th>Field</th><th>Sample expected value</th><th>Check</th></tr>
+<tr><td>Article title</td><td>“A repeatable editorial handoff”</td><td>Identical in PDF title, HTML title/H1, JATS article-title</td></tr>
+<tr><td>Author</td><td>Sample Editor (given names “Sample”, surname “Editor”)</td><td>Same in all three formats</td></tr>
+<tr><td>Date</td><td>2026-11-23</td><td>Same date in JATS pub-date; consistent in PDF/HTML</td></tr>
+<tr><td>Abstract</td><td>“A synthetic production note for comparing the print, web, and structured outputs from one accepted manuscript.”</td><td>Present and identical in all three</td></tr>
+<tr><td>Journal</td><td>“Rhema Production Notes”, publisher-id rhema-production-notes</td><td>JATS journal-title and journal-id match your journal record</td></tr>
+<tr><td>Sections, in order</td><td>Introduction → Methods → Results → Conclusion</td><td>Same order and headings in PDF, HTML, and JATS body</td></tr>
+</table></div>
+<h2>Produce the three formats from the one source</h2>
+<ol>
+<li><strong>DOCX → HTML</strong> with pandoc, preserving abstract, headings, tables, figures, and references as a standalone file.</li>
+<li><strong>DOCX → JATS</strong> with pandoc's jats_publishing writer, then insert your journal's volume/issue metadata; confirm the DOCTYPE declares JATS Publishing DTD v1.2.</li>
+<li><strong>HTML → PDF</strong> with a paged-media renderer: two-column layout, running heads, figure placement.</li>
+<li><strong>Replace every placeholder before submission</strong> — the synthetic sample deliberately ships empty ISSN, publisher-name, permissions, and back matter: substitute your journal's real ISSN, publisher, and permissions statement, or the pack is a proof, not a submission.</li>
+</ol>
+<h2>Cross-format proofread</h2>
+<ul>
+<li>Title, author, date, and abstract agree across PDF, HTML, and JATS front matter.</li>
+<li>Section order and headings agree in all three bodies.</li>
+<li>Every figure/table in the DOCX appears in the formats meant to carry it, with HTML dependent files (images, CSS) identified for upload.</li>
+</ul>
+<h2>Validate the JATS</h2>
+<ul>
+<li>Validate against the official JATS Publishing 1.2 MathML2 DTD; check the receiving indexer's requirements as part of submission review.</li>
+<li>Confirm front/back separation: journal-meta and article-meta in front matter, article body sections in the body, references (when present) in back matter — the sample's back matter is intentionally empty and must not be copied into a real article with references.</li>
+</ul>
+<h2>Register in OJS, then verify storage</h2>
+<ol>
+<li>Publication → Galleys → Add galley: label (PDF/HTML/XML), upload, language, rights; upload HTML images/CSS as dependent files.</li>
+<li>Assign galleys to the issue; set volume/issue metadata; publish only after verification.</li>
+<li><strong>Verify:</strong> MIME types match the uploaded files and each registered file's SHA-256 still equals the checksum you computed before upload.</li>
+</ol>
+<p>This pipeline was executed end-to-end on a disposable <strong>OJS 3.5.0.4</strong> installation: a generated DOCX produced PDF, HTML and JATS; the JATS passed the official Publishing 1.2 MathML2 DTD; all three galleys registered natively on one draft with the PNG associated as a dependent file; MIME types matched and all four files matched their original SHA-256 in OJS private storage.</p>
+<h2>FAQ</h2>
+<h3>Does OJS 3.5 convert a Word manuscript into galleys itself?</h3>
+<p>No. The production stage expects you to supply PDF, HTML, and JATS galleys; the conversion is a local step before registration, and PKP's planned built-in production for OJS 3.6 should be tested against your house style when available on your installation.</p>
+<h3>If the JATS validates, will it display correctly inside OJS?</h3>
+<p>Not necessarily. Valid JATS XML and a working in-OJS viewer are separate problems — plan for viewer maintenance risk (the Lens/eLens family has known maintenance problems, per PKP forum discussion).</p>
+<h3>Which OJS version was this workflow verified on?</h3>
+<p>On a disposable OJS 3.5.0.4 installation; the live guide records 3.5.0-6 as the current 3.5 line (released 2026-11-01), so re-run the sample fixture on your exact version before relying on it.</p>
+<p><strong>Honest limits:</strong> Free DOCX→JATS converters, including the OJS docxConverter plugin, handle simple articles — complex multi-column layouts, custom floats, and heavy math still need an editor's review, and valid JATS does not by itself give you a working in-OJS viewer.</p>
+<div class="card">
+<h3>Download the free release</h3>
+<p>OJS Galley Studio is a free GPLv3 download that processes files locally. Production help is available by written scope.</p>
+<p class="page-actions"><a class="cta solid" href="../tools/ojs-galley-studio.zip">Download the GPLv3 release</a><a class="cta" href="../ojs-galley-studio/">Explore Galley Studio</a><a class="cta" href="./ojs-35-galley-production.html">Production guide</a></p>
+</div>
+<p class="note">Sources: <a href="https://docs.pkp.sfu.ca/learning-ojs/en/production">PKP production guide</a>, <a href="https://public.nlm.nih.gov/projects/jats/publishing/1.2/">JATS Publishing 1.2 DTD</a>, <a href="https://pkp.sfu.ca/2026/05/26/ojs-3-6-bringing-manuscript-editing-and-production-under-one-roof/">PKP’s OJS 3.6 production plan</a>, and <a href="https://pkp.sfu.ca/software/ojs/download/">OJS download page</a>.</p>
+"""),
 ]
 
 for rel, title, desc, meta, body in GUIDES:
+    head_extra = article_jsonld(title, meta, f"{BASE}/guides/{rel}",
+                                GUIDE_ABOUT.get(rel, "Sync Sanctuary"))
+    if rel in GUIDE_FAQ:
+        head_extra += "\n" + faq_jsonld(GUIDE_FAQ[rel])
     emit("guides/" + rel, title + " — Sync Sanctuary", meta, body,
-         extra_head=article_jsonld(title, meta, f"{BASE}/guides/{rel}",
-                                   GUIDE_ABOUT.get(rel, "Sync Sanctuary")))
+         extra_head=head_extra)
 
 emit("guides/index.html", "Guides — Sync Sanctuary",
      "Practical, source-cited guides for Moodle question-bank handoffs, OJS galley production and 3PL invoice reconciliation.", """
@@ -516,6 +665,8 @@ emit("guides/index.html", "Guides — Sync Sanctuary",
 <li><a href="./fulfyld-bdr-reconciliation.html">Reconcile Fulfyld Billing Detail Reports</a><p>The BDR CSV field by field, and a tie-out that keeps every row's original address.</p></li>
 <li><a href="./ojs-35-galley-production.html">OJS 3.5 galley production: Word → PDF + HTML + JATS</a><p>The native add-galley workflow, DTD validation, and the 3.6 roadmap watch.</p></li>
 <li><a href="./3pl-reconciliation-comparison.html">3PL billing reconciliation: four options compared</a><p>Cartwright, WareAudit, SKU.io and the offline workbook — prices, inputs, evidence, limits.</p></li>
+<li><a href="./moodle-duplicate-id-troubleshooting.html">Fix duplicate question IDs when merging Moodle XML banks</a><p>Find (category, id) collisions by source line, resolve them, and prove counts with a receipt.</p></li>
+<li><a href="./ojs-35-galley-validation-checklist.html">Word to PDF + HTML + JATS for OJS 3.5: validation checklist</a><p>Cross-format metadata checks, JATS DTD validation, and SHA-256 verification before registration.</p></li>
 </ul>
 """ + cta_row("../"))
 
