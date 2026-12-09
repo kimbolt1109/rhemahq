@@ -682,10 +682,38 @@ emit("guides/index.html", "Guides — Sync Sanctuary",
 """ + cta_row("../"))
 
 # ---------------------------------------------------------------- sitemap / robots
+# Frozen last-significant-change date (YYYY-MM-DD) per canonical path.
+# Never derive these from the build date/time, TODAY, or file mtimes:
+# both search engines disregard sitemap-generation stamps. Omit any
+# path not listed. Bump a value only in the same commit that makes a
+# significant change (main content, structured data, or links) to
+# that page - not for template/head-only rebuilds.
+LASTMOD = {
+    "": "2026-12-09",
+    "fulfillment-ledger/": "2026-12-09",
+    "moodle-release-pack/": "2026-12-09",
+    "ojs-galley-studio/": "2026-12-09",
+    "guides/moodle-merge-multiple-xml.html": "2026-12-09",
+    "guides/moodle-import-verification.html": "2026-12-09",
+    "guides/fulfyld-bdr-reconciliation.html": "2026-12-09",
+    "guides/ojs-35-galley-production.html": "2026-12-09",
+    "guides/3pl-reconciliation-comparison.html": "2026-12-09",
+    "guides/moodle-duplicate-id-troubleshooting.html": "2026-12-09",
+    "guides/ojs-35-galley-validation-checklist.html": "2026-12-09",
+}
 product_pages = [json.loads(offer.read_text(encoding="utf-8"))["slug"] + "/"
                  for offer in sorted((SITE / "src/domain").glob("*/offer.json"))]
 pages = ["", *product_pages, *(canonical for _, canonical, indexable in EMITTED if indexable)]
-urls = "\n".join(f"  <url><loc>{BASE}/{path}</loc></url>" for path in pages)
+assert set(LASTMOD) <= set(pages), f"LASTMOD keys not in sitemap paths: {set(LASTMOD) - set(pages)}"
+
+
+def _sitemap_url(path: str) -> str:
+    lastmod = LASTMOD.get(path)
+    tag = f"<lastmod>{lastmod}</lastmod>" if lastmod else ""
+    return f"  <url><loc>{BASE}/{path}</loc>{tag}</url>"
+
+
+urls = "\n".join(_sitemap_url(path) for path in pages)
 (SITE / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + urls + "\n</urlset>\n", encoding="utf-8", newline="\n")
