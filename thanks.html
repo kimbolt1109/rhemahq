@@ -50,6 +50,13 @@
 <li>Use the customer portal link in your receipt to manage billing, invoices or subscriptions.</li>
 <li>For help finding an order, email <a href="mailto:support@rhemahq.com">support@rhemahq.com</a> with your checkout reference.</li>
 </ol>
+<h2>Can't find your key or receipt?</h2>
+<p>Your license key and receipts live in the Polar customer portal. This page can't confirm payment, and your key is not shown here.</p>
+<ol>
+<li>Check your inbox and spam folder for the Polar receipt email. Its portal link signs you in to the portal: enter your purchase email and Polar sends a 6-digit code valid for 30 minutes.</li>
+<li>In the portal, <strong>Overview</strong> shows your license key and <strong>Orders</strong> shows your receipts and invoices. Copying the key into a tool is optional — the tools work offline without it.</li>
+<li>Still stuck? Email <a id="support-mail" href="mailto:support@rhemahq.com?subject=Help%20finding%20my%20license%20key&body=Purchase%20email%3A%20%0A%0ACheckout%20reference%3A%20">support@rhemahq.com</a> with your purchase email and the checkout reference below.</li>
+</ol>
 <p class="note" id="ref-note" hidden>Checkout reference <code id="ref"></code></p>
 </div>
 <h2>Downloads</h2>
@@ -62,8 +69,11 @@
 <script>
 const reference = new URLSearchParams(location.search).get("checkout_id");
 if (reference) {
-  document.getElementById("ref").textContent = reference.slice(0, 128);
+  const clean = reference.slice(0, 128);
+  document.getElementById("ref").textContent = clean;
   document.getElementById("ref-note").hidden = false;
+  const supportMail = document.getElementById("support-mail");
+  if (supportMail) supportMail.href += encodeURIComponent(clean);
 }
 </script>
 </main>
