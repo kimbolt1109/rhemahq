@@ -181,8 +181,7 @@ def product_page(context, product, products):
 
 def hub_offer(product):
     values = offer_links(product, "./")
-    if product.get("sku") in ("n27", "n31"):
-        values["name"] += ' <span class="plan-badge">Polar checkout</span>'
+    badge = ' <span class="plan-badge">Polar checkout</span>' if product.get("sku") in ("n27", "n31") else ""
     if "checkout" in product:
         note = ("Prices and billing terms shown at checkout; Polar may grant discretionary "
                 "refunds up to 60 days — see Refund policy" if product["period"] == "year"
@@ -209,13 +208,13 @@ def hub_offer(product):
             '<span>$quote_price USD / $quote_period by written quote</span></p>'
         ).substitute(values)
     return Template("""        <article class="purchase-row">
-          <div><h3><a href="./$slug/">$name</a></h3>$availability_line$quote_link</div>
+          <div><h3><a href="./$slug/">$name</a>$badge</h3>$availability_line$quote_link</div>
           <div class="actions">
             <a class="button" href="$download" download data-track="eval_download" data-product="$sku">$download_label <span aria-hidden="true">↓</span></a>
             $offer_action
           </div>
         </article>""").substitute(values, availability_line=availability, offer_action=action,
-                                  quote_link=quote_link)
+                                  quote_link=quote_link, badge=badge)
 
 
 if __name__ == "__main__":
