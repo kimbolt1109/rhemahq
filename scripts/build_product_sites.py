@@ -32,6 +32,28 @@ ANALYTICS = (
 )
 CATEGORIES = {"fulfillment": "BusinessApplication", "learning": "EducationalApplication",
               "publishing": "UtilitiesApplication"}
+# Reviewer sample packets stay owner-sent after written synthetic confirmation
+# (research-goal-3000/sample-packets/SEND-INSTRUCTIONS.md) — no public download
+# URL is invented here. CTAs point at the in-page sample and the existing
+# support address only.
+SAMPLE_PACKET_CTA = {
+    "fulfillment": """<section id="sample-packet" class="product-section container" aria-labelledby="sample-packet-title">
+  <div class="plans-head" data-product-reveal>
+    <h2 id="sample-packet-title">Try the sample packet.</h2>
+    <p>Load the sample in the workbook above to see a rollup with source references, or request the synthetic reviewer packet by email — two synthetic CSVs and a reviewer checklist, sent after you confirm in writing that they will be run as synthetic files only. Please do not send real ledgers by email.</p>
+  </div>
+  <p class="plan-links"><a class="text-link" href="#workbook">Load the sample above</a><a class="text-link" href="../guides/3pl-reconciliation-comparison.html">Compare reconciliation options</a><a class="text-link" href="mailto:support@rhemahq.com?subject=Synthetic%20sample%20packet%20request%20%E2%80%94%20Fulfillment%20Ledger">Request the synthetic sample packet</a></p>
+</section>
+""",
+    "learning": """<section id="sample-packet" class="product-section container" aria-labelledby="sample-packet-title">
+  <div class="plans-head" data-product-reveal>
+    <h2 id="sample-packet-title">Try the sample packet.</h2>
+    <p>Load the sample in the release builder above, or request the synthetic campus reviewer packet by email — an expected and destination XML pair for your staging version, plus a reviewer checklist — sent after you confirm in writing that it will be run on staging with synthetic files only.</p>
+  </div>
+  <p class="plan-links"><a class="text-link" href="#release">Load the sample above</a><a class="text-link" href="../guides/moodle-merge-multiple-xml.html">Merge guide</a><a class="text-link" href="mailto:support@rhemahq.com?subject=Synthetic%20sample%20packet%20request%20%E2%80%94%20Assessment%20Release%20Pack">Request the synthetic sample packet</a></p>
+</section>
+""",
+}
 
 
 def product_jsonld(context, product):
@@ -126,7 +148,7 @@ def footer(context, products):
     return f"""<footer class="product-footer">
   <div class="container">
     <a class="product-hub" href="../"><span aria-hidden="true">←</span> Rhema HQ</a>
-    <nav aria-label="Rhema HQ network">{links}<a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></nav>
+    <nav aria-label="Rhema HQ network">{links}<a href="../refund.html">Refunds</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></nav>
   </div>
 </footer>"""
 
@@ -141,6 +163,31 @@ def product_page(context, product, products):
               if context in TOOLS else proof_view())
     body = render(feature / "site.html", **offer_links(product, "../"), **extras,
                   art=f"{path}/{COVERS[context]}", footer=footer(context, products))
+    if context in SAMPLE_PACKET_CTA:
+        assert body.count('<section id="license"') == 1, context
+        body = body.replace('<section id="license"',
+                            SAMPLE_PACKET_CTA[context] + '<section id="license"', 1)
+    if context in TOOLS:
+        # Secondary hero CTA beside the template's primary hero button (both
+        # point at the in-page workbench/sample section), the refund-policy
+        # mention linkified at the point of sale, and — learning only — a
+        # hero price line mirroring the Ledger hero-foot format
+        # ("49 USD/month"). Asserted single replacements; templates untouched.
+        hero = {
+            "fulfillment": ('<a class="button primary" href="#workbook">Build a workbook <span aria-hidden="true">↓</span></a>',
+                            '<a class="button" href="#workbook">Try the free sample <span aria-hidden="true">↓</span></a>'),
+            "learning": ('<a class="button primary" href="#release">Build a release <span aria-hidden="true">↓</span></a>',
+                         '<a class="button" href="#release">Try the free sample <span aria-hidden="true">↓</span></a>'),
+        }[context]
+        assert body.count(hero[0]) == 1, context
+        replacement = hero[0] + " " + hero[1]
+        if context == "learning":
+            replacement += (f'\n        <p>Moodle XML → import file + receipt · Annual license '
+                            f'{product["price"].replace("$", "")} USD/{product["period"]}</p>')
+        body = body.replace(hero[0], replacement, 1)
+        assert body.count("(see Refund policy)") == 1, context
+        body = body.replace("(see Refund policy)",
+                            '(see <a class="text-link" href="../refund.html">Refund policy</a>)', 1)
     bench_style = '\n<link rel="stylesheet" href="../assets/workbench.css">' if context in TOOLS else ""
     if context == "fulfillment":
         bench_style += '\n<link rel="stylesheet" href="../assets/invoice-mapping.css">'

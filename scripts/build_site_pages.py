@@ -324,6 +324,7 @@ emit("procurement.html", f"Institutional procurement — {LEARNING_OFFER['name']
 <li><strong>Requirements:</strong> tell us before ordering if your institution needs purchase-order payment or specific vendor, tax or security documents. We can confirm what is available for your purchase.</li>
 <li><strong>Online purchase:</strong> the current checkout accepts card payment through Polar. Review the billing details and price before paying. For invoices and license details after payment, use your Polar receipt and customer portal.</li>
 </ol>
+<p class="page-actions"><a class="cta solid" href="{escape(LEARNING_OFFER["checkout"])}" data-track="checkout_click" data-product="{escape(LEARNING_OFFER["sku"])}">Buy Annual license — {escape(LEARNING_OFFER["price"])}/{escape(LEARNING_OFFER["period"])} via Polar</a></p>
 <section aria-labelledby="campus-purchasing">
 <h2 id="campus-purchasing">{escape(LEARNING_OFFER["quote_name"])}</h2>
 <p>{escape(LEARNING_OFFER["quote_price"])} USD per {escape(LEARNING_OFFER["quote_period"])} by written software quote. {escape(LEARNING_OFFER["quote_scope"])}.</p>
@@ -399,7 +400,7 @@ GUIDES = [
 <div class="card">
 <h3>Do it with the tool</h3>
 <p>The <strong>{LEARNING_NAME}</strong> does the merge, the duplicate rejection and the receipt in your browser — nothing uploaded. Free evaluation; commercial use via a Polar license key. Verified by native import and round-trip on Moodle 4.5.16 LTS, 5.2.5 and 5.3.1, including cloze subquestions, embedded files and teacher/student import permissions.</p>
-<p class="page-actions"><a class="cta solid" href="../#demos">Run the free demo</a><a class="cta" href="../tools/moodle/index.html">Open the tool</a><a class="cta" href="../procurement.html">Procurement one-pager</a></p>
+<p class="page-actions"><a class="cta solid" href="../#demos">Run the free demo</a><a class="cta" href="../moodle-release-pack/">Explore Assessment Release Pack</a><a class="cta" href="../tools/moodle/index.html">Open the tool</a><a class="cta" href="../procurement.html">Procurement one-pager</a><a class="cta" href="mailto:{SUPPORT}?subject=Synthetic%20sample%20packet%20request%20%E2%80%94%20Assessment%20Release%20Pack">Request the synthetic sample packet</a></p>
 </div>
 <h2>Limits</h2>
 <p>The merge preserves what you supplied; it does not author, regrade or approve questions. Import capability still depends on your role (editing teacher or above). The free WordTable plugin covers Word-table input but its published support stops at Moodle 5.0; native XML merge is a different job.</p>
@@ -432,7 +433,7 @@ GUIDES = [
 <div class="card">
 <h3>Do it with the tool</h3>
 <p>The <strong>{LEARNING_NAME}</strong> emits the merged import file and this receipt together, rejects duplicate <code>(category, id)</code> pairs, and preserves embedded files. The identical contract was verified natively on Moodle 4.5.16 LTS, 5.2.5 and 5.3.1: seven questions, six types, category split, cloze fields, four embedded attachments, teacher import and student denial.</p>
-<p class="page-actions"><a class="cta solid" href="../#demos">Run the free demo</a><a class="cta" href="../tools/moodle/index.html">Open the tool</a></p>
+<p class="page-actions"><a class="cta solid" href="../#demos">Run the free demo</a><a class="cta" href="../moodle-release-pack/">Explore Assessment Release Pack</a><a class="cta" href="../tools/moodle/index.html">Open the tool</a><a class="cta" href="mailto:{SUPPORT}?subject=Synthetic%20sample%20packet%20request%20%E2%80%94%20Assessment%20Release%20Pack">Request the synthetic sample packet</a></p>
 </div>
 <h2>Limits</h2>
 <p>Verification proves the bytes and settings you supplied survived. It does not prove the questions are pedagogically sound, correctly keyed, or approved for release — those remain the institution's decisions.</p>
@@ -470,7 +471,7 @@ GUIDES = [
 <div class="card">
 <h3>Do it with the tool</h3>
 <p>Open the original export in <strong>Fulfillment Ledger</strong>. If the headers differ from its standard columns, use the column-matching dialog. Check which source columns represent the date, service type and signed total. Set a provider or currency for the sheet only after checking the invoice. The workbook records the selected file's original checksum and source positions.</p>
-<p class="page-actions"><a class="cta solid" href="../#demos">Run the free demo</a><a class="cta" href="../tools/ledger/index.html">Open the tool</a><a class="cta" href="./3pl-reconciliation-comparison.html">Compare the options</a></p>
+<p class="page-actions"><a class="cta solid" href="../#demos">Run the free demo</a><a class="cta" href="../fulfillment-ledger/">Explore Fulfillment Ledger</a><a class="cta" href="../tools/ledger/index.html">Open the tool</a><a class="cta" href="./3pl-reconciliation-comparison.html">Compare the options</a><a class="cta" href="mailto:support@rhemahq.com?subject=Synthetic%20sample%20packet%20request%20%E2%80%94%20Fulfillment%20Ledger">Request the synthetic sample packet</a></p>
 </div>
 <p class="note">Source: <a href="https://www.fulfyld.com/docs/download-review-excel-billing-detail-reports/">Fulfyld — download &amp; review Excel billing detail reports</a> (opened 2026-11-22). Exact fee-label column to be confirmed against a customer-authorized export. </p>
 """),
@@ -540,7 +541,7 @@ GUIDES = [
 <div class="card">
 <h3>Try before you buy</h3>
 <p>Free evaluation download and a live browser demo with a synthetic sample — run your own export through it, nothing uploaded.</p>
-<p class="page-actions"><a class="cta solid" href="../#demos">Run the free demo</a><a class="cta" href="../tools/ledger/index.html">Open the tool</a><a class="cta" href="./fulfyld-bdr-reconciliation.html">Fulfyld BDR guide</a></p>
+<p class="page-actions"><a class="cta solid" href="../#demos">Run the free demo</a><a class="cta" href="../fulfillment-ledger/">Explore Fulfillment Ledger</a><a class="cta" href="../tools/ledger/index.html">Open the tool</a><a class="cta" href="./fulfyld-bdr-reconciliation.html">Fulfyld BDR guide</a><a class="cta" href="mailto:support@rhemahq.com?subject=Synthetic%20sample%20packet%20request%20%E2%80%94%20Fulfillment%20Ledger">Request the synthetic sample packet</a></p>
 </div>
 <p class="note">Sources opened 2026-11-22: <a href="https://www.cartwrightlabs.com/shipbob-billing-audit/">cartwrightlabs.com</a>, <a href="https://wareaudit.com/">wareaudit.com</a>, <a href="https://www.sku.io/pricing/">sku.io/pricing</a>. Cartwright was in private pilot at reading time. Update 2026-12-09: Cartwright terms now state pilot continuation is arranged directly, not billed through Shopify; two newer Shopify apps (FeeCatch free, WarehouseAudit $75/mo, both 0 reviews at check) are not evaluated in this comparison. </p>
 """),
@@ -594,7 +595,7 @@ GUIDES = [
 <div class="card">
 <h3>Run the checker free</h3>
 <p>Assessment Release Pack merges exported banks on your device and emits the per-question receipt used above. Evaluate free before buying.</p>
-<p class="page-actions"><a class="cta solid" href="../moodle-release-pack/">Explore Assessment Release Pack</a><a class="cta" href="../tools/moodle/index.html">Open the tool</a><a class="cta" href="./moodle-merge-multiple-xml.html">Merge guide</a></p>
+<p class="page-actions"><a class="cta solid" href="../moodle-release-pack/">Explore Assessment Release Pack</a><a class="cta" href="../tools/moodle/index.html">Open the tool</a><a class="cta" href="./moodle-merge-multiple-xml.html">Merge guide</a><a class="cta" href="mailto:support@rhemahq.com?subject=Synthetic%20sample%20packet%20request%20%E2%80%94%20Assessment%20Release%20Pack">Request the synthetic sample packet</a></p>
 </div>
 """),
     ("ojs-35-galley-validation-checklist.html", "Word to PDF + HTML + JATS for OJS 3.5: validation checklist",
@@ -690,15 +691,15 @@ emit("guides/index.html", "Guides — Sync Sanctuary",
 # that page - not for template/head-only rebuilds.
 LASTMOD = {
     "": "2026-12-09",
-    "fulfillment-ledger/": "2026-12-09",
-    "moodle-release-pack/": "2026-12-09",
+    "fulfillment-ledger/": "2026-12-10",
+    "moodle-release-pack/": "2026-12-10",
     "ojs-galley-studio/": "2026-12-09",
-    "guides/moodle-merge-multiple-xml.html": "2026-12-09",
-    "guides/moodle-import-verification.html": "2026-12-09",
-    "guides/fulfyld-bdr-reconciliation.html": "2026-12-09",
+    "guides/moodle-merge-multiple-xml.html": "2026-12-10",
+    "guides/moodle-import-verification.html": "2026-12-10",
+    "guides/fulfyld-bdr-reconciliation.html": "2026-12-10",
     "guides/ojs-35-galley-production.html": "2026-12-09",
-    "guides/3pl-reconciliation-comparison.html": "2026-12-09",
-    "guides/moodle-duplicate-id-troubleshooting.html": "2026-12-09",
+    "guides/3pl-reconciliation-comparison.html": "2026-12-10",
+    "guides/moodle-duplicate-id-troubleshooting.html": "2026-12-10",
     "guides/ojs-35-galley-validation-checklist.html": "2026-12-09",
 }
 product_pages = [json.loads(offer.read_text(encoding="utf-8"))["slug"] + "/"
