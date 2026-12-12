@@ -307,7 +307,7 @@
     nowSeconds = Math.floor(Date.now() / 1e3),
     storage = localStore()
   } = {}) {
-    const key = String(input ?? "").trim();
+    const key = String(input ?? "").trim().toUpperCase();
     if (!key) return { status: "empty", licensed: false };
     if (!looksLikeKey(key)) return { status: "malformed", licensed: false };
     let digest;

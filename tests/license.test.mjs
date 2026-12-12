@@ -9,7 +9,7 @@ import { workbookSheets } from "../src/features/fulfillment/workbook.js";
 import { releaseFiles, reviewReceiptFile } from "../src/features/learning/release-files.js";
 
 const benefitId = "5168fa6d-1c82-4af4-a916-34246d5d670c";
-const key = "7f2c4f0e-1b9d-4c11-9a51-3d0f6b2e8a47";
+const key = "7F2C4F0E-1B9D-4C11-9A51-3D0F6B2E8A47";
 const now = 1_800_000_000;
 const link = "https://buy.polar.sh/polar_cl_x?utm_source=rhemahq&utm_medium=tool&utm_campaign=n27_ledger";
 const licensed = { licensed: true, product: "Fulfillment Ledger", link };
@@ -88,9 +88,18 @@ test("input that does not look like a key makes no network call", async () => {
   }
   assert.equal(calls.length, 0);
   assert.equal(storage.items.size, 0);
-  const prefixed = await checkLicense("SYNC-" + key.toUpperCase(), { benefitId, fetchImpl, nowSeconds: now, storage });
+  const prefixed = await checkLicense("SYNC-" + key, { benefitId, fetchImpl, nowSeconds: now, storage });
   assert.equal(prefixed.status, "licensed");
   assert.equal(calls.length, 1);
+});
+
+test("a key pasted in lower case is sent in upper case, because Polar matches case exactly", async () => {
+  const storage = fakeStorage();
+  const { calls, fetchImpl } = fakeFetch(granted);
+  const result = await checkLicense(key.toLowerCase(), { benefitId, fetchImpl, nowSeconds: now, storage });
+  assert.equal(result.licensed, true);
+  assert.equal(JSON.parse(calls[0].init.body).key, key);
+  assert.equal(storedKey(benefitId, storage), key);
 });
 
 test("offline uses the last good result for up to seven days", async () => {
@@ -121,7 +130,7 @@ test("a licensed key is re-checked at most once a day", async () => {
   const nextDay = await checkLicense(key, { benefitId, fetchImpl, nowSeconds: now + RECHECK_SECONDS, storage });
   assert.deepEqual(nextDay, { status: "licensed", licensed: true, checkedAt: now + RECHECK_SECONDS, cached: false });
   assert.equal(calls.length, 2);
-  const otherKey = await checkLicense(key.replace("7f2c", "8f2c"), { benefitId, fetchImpl: fakeFetch(missing).fetchImpl, nowSeconds: now + RECHECK_SECONDS, storage });
+  const otherKey = await checkLicense(key.replace("7F2C", "8F2C"), { benefitId, fetchImpl: fakeFetch(missing).fetchImpl, nowSeconds: now + RECHECK_SECONDS, storage });
   assert.equal(otherKey.status, "invalid");
 });
 
