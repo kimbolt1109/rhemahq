@@ -2,18 +2,28 @@
 
 Fetches each sitemap URL and verifies: HTTP 200, exactly one Plausible
 pa- snippet, JSON-LD present where expected, canonical present, and no
-legacy "Buy license" CTA. Also checks robots.txt bot groups and llms.txt.
+legacy "Buy license" CTA. Also checks robots.txt bot groups and llms.txt,
+and for the apps in src/domain/apps/apps.json: each page is in the sitemap,
+each hosted app's index.html is served without analytics or root-relative
+links, and each .vsix matches the size and SHA-256 in apps.json.
 
 Usage: python scripts/check_live.py [base_url]   (default https://rhemahq.com)
 Exit code = number of FAILs (0 = all pass).
 """
+import hashlib
+import json
+import re
 import sys
 import urllib.request
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 BASE = sys.argv[1].rstrip("/") if len(sys.argv) > 1 else "https://rhemahq.com"
 PA = "pa-DQwO4r3loK1DPy8YgeXlG.js"
 SCHEMA_PAGES = {"/", "/fulfillment-ledger/", "/moodle-release-pack/", "/ojs-galley-studio/"}
+APPS = json.loads((Path(__file__).resolve().parent.parent / "src/domain/apps/apps.json").read_text(encoding="utf-8"))
+APP_PAGES = ["/apps/", *(f"/apps/{app['slug']}/" for app in APPS)]
+ROOT_RELATIVE = re.compile(r"""\b(?:src|href)\s*=\s*["']?/""", re.I)
 DUAL_SCHEMA_PAGES = {
     "/guides/moodle-duplicate-id-troubleshooting.html",
     "/guides/ojs-35-galley-validation-checklist.html",
@@ -49,9 +59,11 @@ try:
     urls = [e.text for e in root.findall(".//sm:loc", ns)]
 except Exception as e:  # noqa: BLE001
     check("sitemap.xml fetch/parse", False, f"({e})")
-    urls = ["/", "/fulfillment-ledger/", "/moodle-release-pack/", "/ojs-galley-studio/"]
+    urls = ["/", "/fulfillment-ledger/", "/moodle-release-pack/", "/ojs-galley-studio/", *APP_PAGES]
 
 check("sitemap url count >= 18", len(urls) >= 18, f"({len(urls)} urls)")
+for page in APP_PAGES:
+    check(f"sitemap lists {page}", any(url.endswith(page) for url in urls))
 
 for url in urls:
     path = url.removeprefix(BASE)
@@ -64,7 +76,7 @@ for url in urls:
     if path.endswith("/") or path.endswith(".html"):
         check(f"{path} plausible x1", html.count(PA) == 1, f"(count={html.count(PA)})")
         check(f"{path} canonical", 'rel="canonical"' in html)
-        if path in SCHEMA_PAGES or "/guides/" in path and path != "/guides/":
+        if path in SCHEMA_PAGES or "/guides/" in path and path != "/guides/" or path.startswith("/apps/"):
             check(f"{path} json-ld", "application/ld+json" in html)
         if path in DUAL_SCHEMA_PAGES:
             n_ld = html.count("application/ld+json")
@@ -74,6 +86,25 @@ for url in urls:
                 f"(count={n_ld})",
             )
         check(f"{path} no Buy license", "Buy license" not in html)
+
+for app in APPS:
+    page = f"/apps/{app['slug']}/"
+    if app["kind"] == "web-app":
+        try:
+            status, html = fetch(page + "app/index.html")
+            check(f"{page}app/index.html 200", status == 200)
+            check(f"{page}app/ no analytics", PA not in html and "plausible" not in html.lower())
+            check(f"{page}app/ no root-relative src/href", not ROOT_RELATIVE.search(html))
+        except Exception as e:  # noqa: BLE001
+            check(f"{page}app/index.html fetch", False, f"({e})")
+    if "vsix" in app:
+        try:
+            status, data = fetch(page + app["vsix"], binary=True)
+            check(f"{page}{app['vsix']} 200", status == 200)
+            check(f"{page}{app['vsix']} size", len(data) == app["vsix_size"], f"({len(data)} bytes)")
+            check(f"{page}{app['vsix']} sha256", hashlib.sha256(data).hexdigest() == app["vsix_sha256"])
+        except Exception as e:  # noqa: BLE001
+            check(f"{page}{app['vsix']} fetch", False, f"({e})")
 
 try:
     _, robots = fetch("/robots.txt")

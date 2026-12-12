@@ -15,22 +15,29 @@
 <main class="container page-content" id="main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">All extension privacy policies</a></nav>
 <h1 id="privacy-policy--coldopen">Privacy Policy — ColdOpen</h1>
-<p>Last updated: 2026-12-01</p>
+<p>Last updated: 2026-12-12</p>
 <p>ColdOpen is a local browser extension for inspecting prospective client websites and drafting outreach pitches.</p>
 <h2 id="data-processed-locally">Data Processed Locally</h2>
 <p>Only when you explicitly run an audit or toggle X-Ray Highlights on a tab:</p>
 <ul>
 <li>Page DOM elements, headings, links, images, styles, and meta tags are analyzed locally inside your browser tab to compute UX/SEO findings.</li>
 <li>When you click Screenshot PNG, <code>chrome.tabs.captureVisibleTab</code> captures the visible viewport and initiates a local download on your computer.</li>
-<li>Any prospect leads, white-label branding strings, or <code>ENT1</code> license tokens you enter are kept locally on your device.</li>
+<li>Any prospect leads, white-label branding strings, or Pro license keys you enter are kept locally on your device.</li>
 </ul>
 <h2 id="local-storage">Local Storage</h2>
+<p>Everything below is stored in <code>chrome.storage.local</code>. <code>chrome.storage.sync</code> is not used, and uninstalling the extension removes stored extension data.</p>
 <ul>
-<li>All quota counters, saved prospect rows, white-label settings, and optional entitlement tokens are stored solely in <code>chrome.storage.local</code>.</li>
-<li><code>chrome.storage.sync</code> is not used. Uninstalling the extension removes stored extension data.</li>
+<li><code>coldopen.quota</code>: Today's audit counter and its date, and the optional Sync Sanctuary Pro license key (a Polar <code>SSPRO-</code> key or an <code>ENT1</code> token).</li>
+<li><code>coldopen.prospects</code>: With Pro, each audit report is saved automatically (the 200 most recent): the page URL and domain, the time, the score and grade, and the findings with their evidence (selectors, link and resource URLs, sizes, status codes).</li>
+<li><code>coldopen.sender</code> and <code>coldopen.business</code>: The sender name and business name you type into the side panel.</li>
+<li>A record of the last license check: a SHA-256 digest of the key and the time of the last successful check (plus the time of the last failed attempt, if any). The key itself and Polar's reply are not part of it.</li>
 </ul>
 <h2 id="data-transmission">Data Transmission</h2>
-<p>When you run an audit, ColdOpen checks a sample of links by sending HTTP HEAD requests to their destinations. These requests follow redirects. Same-origin checks can use the browser’s credentials for that site. Cross-origin checks omit credentials.</p>
+<ul>
+<li><strong>Link checks:</strong> When you run an audit, ColdOpen sends HTTP HEAD requests from the audited tab to up to 30 links on the same site and up to 8 links to other sites (one per site), four at a time with a 4-second timeout. These requests follow redirects. Same-site checks can use the browser's credentials for that site. Checks of other sites omit credentials. The sites that receive these requests can see your IP address.</li>
+<li><strong>License check:</strong> If you enter a Sync Sanctuary Pro license key, the side panel sends it to Polar (<code>api.polar.sh</code>), our payment provider, to confirm it is valid. The request contains the key and Sync Sanctuary's public Polar product ids (an organization id and a license-benefit id) and, like any web request, shows your IP address to Polar. Text that does not have the shape of a license key is never sent. The key is checked again about once a day. If Polar cannot be reached, Pro keeps working for up to 7 days. While Polar cannot be reached, the extension may try again the next time it needs to know whether Pro is on. Polar's reply is not stored. Signed <code>ENT1</code> tokens are verified on your device and are never sent anywhere.</li>
+<li><strong>Upgrade button:</strong> The upgrade button opens Polar's checkout page (<code>buy.polar.sh</code>) in a new tab, only when you click it. The extension adds three marketing tags to that link (<code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>), which name this extension.</li>
+</ul>
 <p>ColdOpen uses no analytics or crash-reporting SDKs and sends no audit reports or screenshots to developer-operated servers.</p>
 <h2 id="contact">Contact</h2>
 <p>Privacy or support inquiries: <a href="mailto:support@rhemahq.com">support@rhemahq.com</a></p>

@@ -15,21 +15,25 @@
 <main class="container page-content" id="main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">All extension privacy policies</a></nav>
 <h1 id="privacy-policy--formautopsy">Privacy Policy — FormAutopsy</h1>
-<p><strong>Effective Date:</strong> 2026-12-01 <strong>Contact:</strong> <a href="mailto:support@rhemahq.com">support@rhemahq.com</a></p>
+<p><strong>Effective Date:</strong> <time datetime="2026-12-12">12 December 2026</time> <strong>Contact:</strong> <a href="mailto:support@rhemahq.com">support@rhemahq.com</a></p>
 <h2 id="overview">Overview</h2>
-<p>FormAutopsy runs 100% locally in your browser. It sends zero form markup, field values, URLs, or telemetry to any external server.</p>
+<p>FormAutopsy audits the forms on the page you are viewing, inside your browser. It sends no form markup, field contents, page addresses or telemetry to any server. The only network request it makes is the Pro license check, and only after you have entered a license key.</p>
 <h2 id="data-processed--stored-locally">Data Processed &amp; Stored Locally</h2>
 <ul>
-<li><strong>Page Form Structure (Transient):</strong> When you open the side panel and trigger a scan on an <code>http(s)</code> tab, FormAutopsy reads form field metadata (tag names, types, <code>autocomplete</code>/<code>inputmode</code>/<code>placeholder</code>/label attributes, and bounding geometry for Shadow DOM highlighting) in memory to score UX friction. Typed passwords or sensitive values inside inputs are never harvested or persisted.</li>
-<li><strong>Trial Counter &amp; License Key:</strong> Trial count and any signed <code>ENT1</code> entitlement token remain strictly in local browser storage (<code>chrome.storage.local</code> / <code>localStorage</code>) and are verified offline via Ed25519.</li>
+<li><strong>Page Forms (in memory only):</strong> When the side panel scans a tab (when it opens, when you press re-scan or run the stress test, and after you activate Pro), FormAutopsy reads the page's form controls in memory: their markup and attributes, label and button text, and their size and position for the on-page highlights. The results are shown in the side panel and are not saved.</li>
+<li><strong>What You Typed:</strong> The scan can see what is in a field, but the suggested "Fixed HTML" never contains what was typed into a field, and never any value for a password field, so it does not reach the side panel, the exports or the clipboard. The "Current HTML" shown next to it is the field's markup as the page has it. Some sites copy typed text into that markup, and then it appears there too.</li>
+<li><strong>License Key:</strong> The Pro license key you enter (a Sync Sanctuary Pro key, or a signed <code>ENT1</code> token) is stored in <code>chrome.storage.local</code> with its activation and expiry dates. <code>ENT1</code> tokens are verified on your device with Ed25519 and are never sent anywhere. For a Sync Sanctuary Pro key, FormAutopsy also stores a one-way hash (SHA-256) of the key and the time of the last check. The script that runs on web pages never receives the key; it is told only whether Pro is on.</li>
+<li><strong>Exports:</strong> The Markdown, printable HTML and JSON reports are created in your browser, only when you ask for one.</li>
 </ul>
 <h2 id="network-requests--third-party-sharing">Network Requests &amp; Third-Party Sharing</h2>
 <ul>
-<li>FormAutopsy makes <strong>zero</strong> network calls and shares no user or inspected-page data with third parties.</li>
+<li><strong>License check:</strong> Only when you have entered a Sync Sanctuary Pro key, FormAutopsy sends that key, together with Sync Sanctuary's public Polar organization and product IDs, to Polar, our payment provider, at <code>https://api.polar.sh/v1/customer-portal/license-keys/validate</code>. This happens when you activate the key, and when the side panel opens or scans a page. The key is checked again about once a day. If Polar cannot be reached, Pro keeps working for up to 7 days. Polar handles the request under its own privacy policy.</li>
+<li><strong>Checkout:</strong> The Buy button opens Polar's checkout page in a new browser tab.</li>
+<li>FormAutopsy makes no other network requests and shares no user or page data with third parties.</li>
 </ul>
 <h2 id="user-control--deletion">User Control &amp; Deletion</h2>
 <ul>
-<li>Uninstall the extension or clear extension storage in browser settings to remove all locally persisted state.</li>
+<li>Uninstall the extension to remove the stored license key and the record of the last check.</li>
 </ul>
 <h2 id="contact">Contact</h2>
 <p>Questions or privacy requests: <a href="mailto:support@rhemahq.com">support@rhemahq.com</a></p>

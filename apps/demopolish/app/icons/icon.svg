@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="DemoPolish">
+  <defs>
+    <linearGradient id="dp-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#151924" />
+      <stop offset="1" stop-color="#07080c" />
+    </linearGradient>
+    <linearGradient id="dp-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38bdf8" />
+      <stop offset="1" stop-color="#a855f7" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#dp-bg)" />
+  <rect x="10" y="14" width="44" height="30" rx="6" fill="#0b0d13" stroke="#2a3040" stroke-width="1.5" />
+  <circle cx="16" cy="20" r="1.6" fill="#f87171" />
+  <circle cx="21" cy="20" r="1.6" fill="#fbbf24" />
+  <circle cx="26" cy="20" r="1.6" fill="#34d399" />
+  <circle cx="32" cy="29" r="7" fill="none" stroke="url(#dp-accent)" stroke-width="2.5" />
+  <path d="M32 24.5v9M27.5 29h9" stroke="url(#dp-accent)" stroke-width="2.5" stroke-linecap="round" />
+  <rect x="14" y="48" width="36" height="4" rx="2" fill="#1d2230" />
+  <rect x="14" y="48" width="14" height="4" rx="2" fill="url(#dp-accent)" />
+</svg>

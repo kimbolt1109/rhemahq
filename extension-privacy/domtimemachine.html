@@ -15,20 +15,25 @@
 <main class="container page-content" id="main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">All extension privacy policies</a></nav>
 <h1 id="privacy-policy--domtimemachine">Privacy Policy — DOMTimeMachine</h1>
-<p>Last updated: 2026-12-01</p>
+<p>Last updated: 2026-12-12</p>
 <p>DOMTimeMachine captures local UI snapshots and computed style trees on development and staging web pages.</p>
 <h2 id="data-processed-locally">Data Processed Locally</h2>
 <ul>
 <li>Only on default local/staging hosts (<code>localhost</code>, <code>127.0.0.1</code>, <code>*.vercel.app</code>, <code>*.netlify.app</code>) or custom origins you explicitly approve, DOMTimeMachine captures visible-tab images and computed DOM CSS properties locally.</li>
-<li>Exported showcase PNGs are rendered locally on an offscreen HTML canvas and downloaded directly to your computer.</li>
+<li>Exported showcase PNGs are rendered locally on an HTML canvas and downloaded directly to your computer.</li>
 </ul>
 <h2 id="local-storage">Local Storage</h2>
 <ul>
-<li><code>chrome.storage.local</code> stores your per-origin watch preferences (<code>watchOverrides</code>) and optional signed <code>ENT1</code> entitlement token (<code>license</code>).</li>
-<li>IndexedDB (<code>domtimemachine</code>) stores captured snapshots and computed DOM style records locally on your device. <code>chrome.storage.sync</code> is not used.</li>
+<li><code>chrome.storage.local</code> stores your per-origin watch preferences (<code>watchOverrides</code>), the optional Sync Sanctuary Pro license key (a Polar <code>SSPRO-</code> key or an <code>ENT1</code> token) inside <code>license</code>, and a record of the last license check: a SHA-256 digest of the key and the time of the last successful check (plus the time of the last failed attempt, if any). Polar's reply is not stored.</li>
+<li>IndexedDB (<code>domtimemachine</code>) stores captured snapshots on your device. Each one holds the page URL, the time, the viewport size and scroll position, a compressed image of the visible area with a small thumbnail, and, for the elements captured, a selector, position, size and six computed style values (color, background color, font size, padding, border radius, box shadow). The newest 5 snapshots per page route are kept (50 with Pro); older ones are deleted automatically.</li>
+<li><code>chrome.storage.sync</code> is not used.</li>
 </ul>
 <h2 id="data-transmission">Data Transmission</h2>
-<p>DOMTimeMachine transmits <strong>no</strong> data to any remote server. Zero analytics, cloud storage, or external font/script requests exist in the bundle.</p>
+<p>DOMTimeMachine sends your snapshots, page content and settings to no remote server, and the bundle makes no analytics, cloud storage, or external font or script requests. The one request it makes is the license check.</p>
+<ul>
+<li><strong>License check:</strong> If you enter a Sync Sanctuary Pro license key, the extension's service worker sends it to Polar (<code>api.polar.sh</code>), our payment provider, to confirm it is valid. The request contains the key and Sync Sanctuary's public Polar product ids (an organization id and a license-benefit id) and, like any web request, shows your IP address to Polar. Text that does not have the shape of a license key is never sent. The key is checked again about once a day. If Polar cannot be reached, Pro keeps working for up to 7 days. While Polar cannot be reached, the extension may try again the next time it needs to know whether Pro is on. Signed <code>ENT1</code> tokens are verified on your device and are never sent anywhere.</li>
+<li><strong>Upgrade button:</strong> The upgrade button opens Polar's checkout page (<code>buy.polar.sh</code>) in a new tab, only when you click it. The extension adds three marketing tags to that link (<code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>), which name this extension.</li>
+</ul>
 <h2 id="contact">Contact</h2>
 <p>Privacy or support inquiries: <a href="mailto:support@rhemahq.com">support@rhemahq.com</a></p>
 </main>

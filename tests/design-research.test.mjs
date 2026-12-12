@@ -55,5 +55,8 @@ test("every published page declares a favicon", async () => {
   };
   await walk("");
   assert.ok(pages.length >= 15, String(pages.length));
-  for (const page of pages) assert.match(await read(page), /<link rel="icon" href="data:image\/svg\+xml,/, page);
+  for (const page of pages) {
+    const hostedApp = /^apps\/[^/]+\/app\//.test(page);
+    assert.match(await read(page), hostedApp ? /<link rel="icon"[^>]* href="[^"]+"/ : /<link rel="icon" href="data:image\/svg\+xml,/, page);
+  }
 });

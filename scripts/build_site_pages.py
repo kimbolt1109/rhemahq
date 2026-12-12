@@ -1,4 +1,4 @@
-"""Emit the static trust, guide, procurement, service and post-checkout pages for rhemahq.com.
+"""Emit the static trust, guide, procurement, service, post-checkout and apps pages for rhemahq.com.
 
 Run:  python -X utf8 scripts/build_site_pages.py
 Writes pages and search metadata into the site root. The sitemap also includes
@@ -8,6 +8,7 @@ import json
 from html import escape
 from pathlib import Path
 from string import Template
+from urllib.parse import quote
 
 SITE = Path(__file__).resolve().parents[1]
 BASE = "https://rhemahq.com"
@@ -28,11 +29,11 @@ TPL = Template("""<!doctype html>
 <meta property="og:description" content="$desc">
 <meta property="og:url" content="$canonical">
 <meta property="og:type" content="$og_type">
-<meta property="og:image" content="https://rhemahq.com/assets/archive-cover.webp">
+<meta property="og:image" content="$og_image">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="$title">
 <meta name="twitter:description" content="$desc">
-<meta name="twitter:image" content="https://rhemahq.com/assets/archive-cover.webp">
+<meta name="twitter:image" content="$og_image">
 <!-- Privacy-friendly analytics by Plausible -->
 <script async src="https://plausible.io/js/pa-DQwO4r3loK1DPy8YgeXlG.js"></script>
 <script>
@@ -53,6 +54,7 @@ $extra_head
       <a href="$root_href#tools">Tools</a>
       <a href="$root_href#demos">Demos</a>
       <a href="$guides_href"$guide_current>Guides</a>
+      <a href="${root_href}apps/"$apps_current>Apps</a>
     </nav>
     <a class="button header-action" href="$root_href#get">Get the tools <span aria-hidden="true">↗</span></a>
   </div>
@@ -191,24 +193,30 @@ def faq_jsonld(pairs):
     return '<script type="application/ld+json">\n' + json.dumps(data, indent=2) + "\n</script>"
 
 
-def emit(rel: str, title: str, desc: str, body: str, *, indexable: bool = True, extra_head: str = "", track: bool = False, og_type: str = "website"):
+SECTIONS = {"guides": "Guides", "apps": "Apps"}
+
+
+def emit(rel: str, title: str, desc: str, body: str, *, indexable: bool = True, extra_head: str = "", track: bool = False, og_type: str = "website", og_image: str = f"{BASE}/assets/archive-cover.webp"):
     path = SITE / rel
     depth = rel.count("/")
     root_href = "../" * depth if depth else "./"
     guides_href = root_href + "guides/"
-    canonical_path = "guides/" if rel == "guides/index.html" else rel
+    section = rel.split("/")[0] if depth else ""
+    section_index = rel == f"{section}/index.html"
+    canonical_path = rel.removesuffix("index.html")
     breadcrumb = ""
-    if depth and rel != "guides/index.html":
+    if depth and not section_index:
         label = escape(title.split(" — ")[0])
         breadcrumb = (f'<nav class="breadcrumb" aria-label="Breadcrumb">'
-                      f'<a href="{root_href}">Home</a> / <a href="./">Guides</a> / '
+                      f'<a href="{root_href}">Home</a> / <a href="{"../" * (depth - 1) or "./"}">{SECTIONS[section]}</a> / '
                       f'<span aria-current="page">{label}</span></nav>\n')
     html = TPL.substitute(
         title=escape(title), desc=escape(desc), canonical=BASE + "/" + canonical_path,
-        og_type=og_type,
+        og_type=og_type, og_image=og_image,
         root_href=root_href, guides_href=guides_href,
         track_script=(f'<script type="module" src="{root_href}src/track.js"></script>\n' if track else ""),
         guide_current=' aria-current="page"' if rel == "guides/index.html" else "",
+        apps_current=' aria-current="page"' if rel == "apps/index.html" else "",
         extra_head=("" if indexable else '<meta name="robots" content="noindex, follow">') + extra_head,
         breadcrumb=breadcrumb, body=body.strip(),
     )
@@ -229,7 +237,7 @@ def cta_row(root="./"):
 emit("refund.html", "Refunds — Sync Sanctuary", "How refunds work for Sync Sanctuary tools purchased through Polar as merchant of record.", f"""
 <p class="kicker">Policies</p>
 <h1>Refunds</h1>
-<p class="lede">For browser-tool licenses purchased through <strong>Polar</strong>, Polar handles payments, tax and refunds as merchant of record. We handle the product and your license.</p>
+<p class="lede">For browser-tool licenses and Sync Sanctuary Pro purchased through <strong>Polar</strong>, Polar handles payments, tax and refunds as merchant of record. We handle the product and your license.</p>
 <h2>How to request a refund</h2>
 <ol>
 <li>Reply to your Polar receipt email, or use the customer portal link in that email, and request a refund from Polar.</li>
@@ -300,6 +308,7 @@ emit("terms.html", "Terms — Sync Sanctuary", "Browser-tool licenses, Galley St
 <li><strong>Fulfillment Ledger and {LEARNING_NAME}.</strong> Internal, non-commercial evaluation is free. A valid standard license key grants one non-transferable commercial seat.</li>
 <li><strong>Agency and Campus software quotes.</strong> A separately accepted agreement covers the licensee, each named operator, authorized client workflows or the named campus, the billing term and payment method. The licensee runs the software locally with authorized files. Sync Sanctuary's production services follow their own written scope.</li>
 <li><strong>OJS Galley Studio.</strong> The included <code>LICENSE.txt</code> sets out the GNU GPL version 3 terms for the covered files. Any production or support engagement has its own written scope.</li>
+<li><strong>Sync Sanctuary Pro.</strong> One key unlocks Pro in every <a href="./apps/">Sync Sanctuary app</a> that has Pro. The support, warranty and liability terms below apply to these apps as they do to the tools.</li>
 </ul>
 <h2>What the tools do and do not do</h2>
 <ul>
@@ -315,7 +324,7 @@ emit("terms.html", "Terms — Sync Sanctuary", "Browser-tool licenses, Galley St
 </ul>
 <h2>Warranty and liability</h2>
 <p>The tools are provided "as is" without warranty of any kind, to the maximum extent permitted by law. Our aggregate liability arising from the tools is limited to the amount you paid for the license in the twelve months preceding the claim. Nothing here limits rights you have under mandatory consumer law or Polar's buyer terms.</p>
-<div class="note">Last updated {TODAY}. The license file inside each download controls over this summary where they differ.</div>
+<div class="note">Last updated 2026-12-12. The license file inside each download controls over this summary where they differ.</div>
 {cta_row()}
 """)
 
@@ -324,6 +333,16 @@ emit("thanks.html", "After checkout — Sync Sanctuary", "Find your Polar receip
 <p class="kicker">After checkout</p>
 <h1>Your receipt and license</h1>
 <p class="lede">After paying for a browser-tool license through Polar, check your order email for the receipt and license details.</p>
+<div class="card" id="pro">
+<h2>Bought Sync Sanctuary Pro?</h2>
+<p>Your license key is on your Polar receipt page and in the receipt email from Polar.</p>
+<ol>
+<li>Open any Sync Sanctuary app.</li>
+<li>Open its upgrade or license panel. In Workbook Inspector for XLSX, run the command <strong>Workbook Inspector: Enter License Key</strong>.</li>
+<li>Paste the key. The same key unlocks Pro in every Sync Sanctuary app that has Pro.</li>
+</ol>
+<p class="page-actions"><a class="cta" href="./apps/" data-track="apps_click">See the apps</a></p>
+</div>
 <div class="card">
 <h2>Find your order</h2>
 <ol>
@@ -800,7 +819,7 @@ GUIDES = [
 # Defined here (not at the sitemap) so guide article dateModified
 # values come from the same source as sitemap <lastmod>.
 LASTMOD = {
-    "": "2026-12-09",
+    "": "2026-12-12",
     "fulfillment-ledger/": "2026-12-11",
     "moodle-release-pack/": "2026-12-11",
     "ojs-galley-studio/": "2026-12-11",
@@ -812,6 +831,19 @@ LASTMOD = {
     "guides/moodle-duplicate-id-troubleshooting.html": "2026-12-10",
     "guides/ojs-35-galley-validation-checklist.html": "2026-12-09",
     "guides/ledger-sample-packet.html": "2026-12-10",
+    "apps/": "2026-12-12",
+    "apps/algorithmshield/": "2026-12-12",
+    "apps/chaosmonkey-csv/": "2026-12-12",
+    "apps/talktrack-hud/": "2026-12-12",
+    "apps/paywallarchitect/": "2026-12-12",
+    "apps/contractredline/": "2026-12-12",
+    "apps/demopolish/": "2026-12-12",
+    "apps/promptvault-git/": "2026-12-12",
+    "apps/scopecreep-radar/": "2026-12-12",
+    "apps/envshield/": "2026-12-12",
+    "apps/jenkinsfile-pipeline-syntax/": "2026-12-12",
+    "apps/safe-format-nginx-conf/": "2026-12-12",
+    "apps/xlsx-inspector/": "2026-12-12",
 }
 
 for rel, title, desc, meta, body in GUIDES:
@@ -846,6 +878,302 @@ emit("guides/index.html", "Guides — Sync Sanctuary",
 """ + cta_row("../"), track=True,
      extra_head=itemlist_jsonld(GUIDES) + "\n" + breadcrumb_jsonld(
          [("Home", f"{BASE}/"), ("Guides", f"{BASE}/guides/")]))
+
+# ---------------------------------------------------------------- apps
+# Product copy comes from src/domain/apps/apps.json, which scripts/sync_apps.py
+# writes from each app's site kit. The Pro offer is edited once in pro.json.
+APPS = json.loads((SITE / "src/domain/apps/apps.json").read_text(encoding="utf-8"))
+PRO = json.loads((SITE / "src/domain/apps/pro.json").read_text(encoding="utf-8"))
+PRO_LABEL = f'Get Pro — {PRO["price"]} {PRO["currency"]} {PRO["period"]}'
+PRO_SUMMARY = (f'One {PRO["name"]} key, {PRO["price"]} {PRO["currency"]} {PRO["period"]}, '
+               "unlocks Pro in every Sync Sanctuary app that has Pro.")
+# The shared sentence about the key that kits put before or after what Pro adds.
+PRO_KIT_SUFFIX = " The same Sync Sanctuary Pro key (19 USD once) unlocks Pro in every Sync Sanctuary app."
+PRO_KIT_PREFIX = "Sync Sanctuary Pro ($19 once, one key for every Sync Sanctuary app) "
+KINDS = {
+    "web-app": ("web app", "web apps", "They open in your browser from this site. There is nothing to install."),
+    "chrome-extension": ("Chrome extension", "Chrome extensions", "Install them from the Chrome Web Store."),
+    "vscode-extension": ("VS Code extension", "VS Code extensions",
+                         "They are not on the Visual Studio Marketplace yet. Each page has the .vsix file and the install steps."),
+}
+APP_CATEGORIES = {"web-app": "BrowserApplication", "chrome-extension": "BrowserApplication",
+                  "vscode-extension": "DeveloperApplication"}
+APP_PLATFORMS = {"web-app": "Web browser", "chrome-extension": "Google Chrome", "vscode-extension": "Visual Studio Code"}
+NUMBERS = ("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve")
+# Alt text for shot-1 and shot-2 of each kit, written from the 2026-12-12 screenshots.
+# Rewrite a line when its kit screenshot is retaken.
+SHOT_ALT = {
+    "algorithmshield": ("AlgorithmShield audit of a sample photo: white perimeter 100%, frame fill 81% and mobile pop score 100.",
+                        "AlgorithmShield mobile search grid with the photo shown as a thumbnail beside sample listings."),
+    "chaosmonkey-csv": ("ChaosMonkey CSV with a messy sample file loaded: one-click repairs and the anomaly grid of inferred column types.",
+                        "ChaosMonkey CSV code generator showing a TypeScript interface built from the inferred schema."),
+    "talktrack-hud": ("TalkTrack HUD playbook editor with a script split into breath-phrases, the license box and a battlecard.",
+                      "TalkTrack HUD battlecard answers and the session panel with the Launch Webcam HUD button."),
+    "paywallarchitect": ("PaywallArchitect audit with a score of 95 out of 100 and the list of pricing checks.",
+                         "PaywallArchitect MRR simulator with traffic and funnel sliders and a table of payback milestones."),
+    "contractredline": ("ContractRedline after scanning the sample contract: grade F with 4 critical flags, 8 warnings and a fix card.",
+                        "ContractRedline filtered to critical flags, with the fix card for pre-payment IP assignment."),
+    "demopolish": ("DemoPolish studio with the sample clip on the canvas stage, framing controls and zoom keyframes.",
+                   "DemoPolish background, framing and export settings beside the video preview."),
+    "promptvault-git": ("PromptVault Git commit history and a word-level diff between two prompt versions.",
+                        "PromptVault Git cost estimator comparing one prompt across 12 models."),
+    "scopecreep-radar": ("ScopeCreep Radar scan of a sample client message: scope creep verdict, risk 93 out of 100 and the flagged phrases.",
+                         "ScopeCreep Radar estimate of 7 extra hours at 75 dollars an hour, with a reply draft to copy."),
+    "envshield": ("EnvShield on a test page: a pasted .env file with its secrets replaced by placeholders.",
+                  "EnvShield popup showing the protection mode, the active site and 5 redacted keys."),
+    "jenkinsfile-pipeline-syntax": ("A Jenkinsfile in VS Code with its stages in the Outline view and hover help for withCredentials.",
+                                    "A Jenkinsfile with two structure problems listed in the VS Code Problems panel."),
+    "safe-format-nginx-conf": ("An nginx config in VS Code with five lint problems in the Problems panel.",
+                               "A messy nginx config beside the same file after Format Document."),
+    "xlsx-inspector": ("A sales workbook in Workbook Inspector, with the formula and number format of cell F3 in the side panel.",
+                       "Workbook Inspector with Show formulas on and a range of formula cells selected."),
+}
+
+
+def capitalized(text):
+    return text[:1].upper() + text[1:]
+
+
+def counted(number, kind):
+    singular, plural, _ = KINDS[kind]
+    words = NUMBERS[number] if number < len(NUMBERS) else str(number)
+    return f"{words} {singular if number == 1 else plural}"
+
+
+def has_pro(app):
+    return bool(app["pro_unlocks"])
+
+
+def version_key(text):
+    return tuple(int(part) for part in text.split("."))
+
+
+def key_works(app):
+    """False while the store still has a version that cannot take a license key."""
+    since = app.get("pro_from_version")
+    return not (since and "live_version" in app and version_key(app["live_version"]) < version_key(since))
+
+
+def sells_pro(app):
+    return has_pro(app) and key_works(app)
+
+
+def pro_adds(app):
+    text = app["pro_unlocks"]
+    if text.endswith(PRO_KIT_SUFFIX):
+        return text.removesuffix(PRO_KIT_SUFFIX)
+    if text.startswith(PRO_KIT_PREFIX):
+        return capitalized(text.removeprefix(PRO_KIT_PREFIX))
+    return text
+
+
+def pro_button(campaign, product, solid=False):
+    href = f'{PRO["checkout"]}?utm_source=site&utm_medium=apps&utm_campaign={campaign}'
+    return (f'<a class="cta{" solid" if solid else ""}" href="{escape(href)}" data-track="checkout_click" '
+            f'data-product="{escape(product)}">{PRO_LABEL}</a>')
+
+
+def shot_alt(app, index):
+    alts = SHOT_ALT.get(app["slug"])
+    return alts[index] if alts else f'{app["name"]} screenshot {index + 1}'
+
+
+def app_image(src, image, alt):
+    return (f'<img src="{escape(src)}" width="{image["width"]}" height="{image["height"]}" '
+            f'alt="{escape(alt)}" loading="lazy" decoding="async">')
+
+
+def primary_action(app):
+    slug = escape(app["slug"])
+    if app["kind"] == "web-app":
+        return f'<a class="cta solid" href="./app/" data-track="app_open" data-product="{slug}">Open the app</a>'
+    if app["kind"] == "chrome-extension":
+        return (f'<a class="cta solid" href="{escape(app["store_url"])}" data-track="store_click" '
+                f'data-product="{slug}">Add to Chrome</a>')
+    return (f'<a class="cta solid" href="./{escape(app["vsix"])}" download data-track="vsix_download" '
+            f'data-product="{slug}">Download the .vsix ({round(app["vsix_size"] / 1024)} KB)</a>')
+
+
+def app_plans(app):
+    free = escape(app["free_tier"])
+    if not has_pro(app):
+        return f"<h2>Free</h2>\n<p>{free}</p>"
+    if key_works(app):
+        buy = f'<p class="page-actions">{pro_button(app["slug"], app["slug"], solid=True)}</p>'
+    else:
+        buy = f'<p class="note">{escape(app.get("note") or "Pro arrives with version " + app["pro_from_version"] + ".")}</p>'
+    return f"""<h2>Free and Pro</h2>
+<div class="app-plans">
+<div class="card"><h3>Free</h3><p>{free}</p></div>
+<div class="card"><h3>Pro</h3><p>{escape(pro_adds(app))}</p><p>{escape(PRO_SUMMARY)}</p>
+{buy}</div>
+</div>"""
+
+
+def app_setup(app):
+    name, slug = escape(app["name"]), escape(app["slug"])
+    if app["kind"] == "web-app":
+        return ("<h2>How to open it</h2>\n"
+                f'<p><a href="./app/">Open {name}</a> in your browser. It runs from this site at '
+                f"<code>rhemahq.com/apps/{slug}/app/</code>, so there is nothing to install.</p>")
+    if app["kind"] == "chrome-extension":
+        return ("<h2>How to install it</h2>\n"
+                f'<p>Open its page in the <a href="{escape(app["store_url"])}">Chrome Web Store</a> '
+                "and click <strong>Add to Chrome</strong>.</p>")
+    vsix = escape(app["vsix"])
+    steps = "\n".join(f"<li>{escape(step)}</li>" for step in app["install_steps"])
+    return f"""<h2>How to install it</h2>
+<p>{name} is not on the Visual Studio Marketplace yet. Install it from the .vsix file.</p>
+<div class="scroll app-file" tabindex="0" role="region" aria-label="Download details"><table>
+<tr><th scope="row">File</th><td><a href="./{vsix}" download>{vsix}</a></td></tr>
+<tr><th scope="row">Size</th><td class="num">{app["vsix_size"]:,} bytes ({round(app["vsix_size"] / 1024)} KB)</td></tr>
+<tr><th scope="row">SHA-256</th><td><code>{escape(app["vsix_sha256"])}</code></td></tr>
+<tr><th scope="row">Requires</th><td>{escape(app["requires"])}</td></tr>
+</table></div>
+<ol>
+{steps}
+</ol>"""
+
+
+def app_version(app):
+    if app["kind"] == "chrome-extension":
+        return f'The Chrome Web Store has version {escape(app["live_version"])}.'
+    return f'Version {escape(app["version"])}.'
+
+
+def app_page(app):
+    actions = primary_action(app) + (pro_button(app["slug"], app["slug"]) if sells_pro(app) else "")
+    note = f'\n<p class="note">{escape(app["note"])}</p>' if app.get("note") else ""
+    bullets = "\n".join(f"<li>{escape(bullet)}</li>" for bullet in app["bullets"])
+    figures = [f'<figure class="app-shot">{app_image("./" + shot["file"], shot, shot_alt(app, i))}</figure>'
+               for i, shot in enumerate(app["shots"])]
+    question = quote(f'{app["name"]} question')
+    return f"""
+<p class="kicker">{capitalized(KINDS[app["kind"]][0])}</p>
+<h1 class="app-title">{escape(app["name"])}</h1>
+<p class="lede">{escape(app["one_line"])}</p>
+<p class="page-actions">{actions}</p>{note}
+{figures[0]}
+<h2>What it does</h2>
+<ul>
+{bullets}
+</ul>
+{figures[1]}
+{app_plans(app)}
+<h2>Privacy</h2>
+<p>{escape(app["privacy"])}</p>
+{app_setup(app)}
+<h2>Version</h2>
+<p>{app_version(app)}</p>
+<p class="page-actions"><a class="cta" href="../">All apps</a><a class="cta" href="mailto:{SUPPORT}?subject={question}">Ask a question</a></p>
+"""
+
+
+def app_jsonld(app, canonical):
+    offers = [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": PRO["currency"]}]
+    if sells_pro(app):
+        offers.append({"@type": "Offer", "name": PRO["name"], "price": PRO["price"],
+                       "priceCurrency": PRO["currency"], "url": PRO["checkout"]})
+    data = {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "@id": canonical + "#software",
+        "name": app["name"],
+        "description": app["one_line"],
+        "url": canonical,
+        "image": canonical + app["shots"][0]["file"],
+        "applicationCategory": APP_CATEGORIES[app["kind"]],
+        "operatingSystem": APP_PLATFORMS[app["kind"]],
+        "softwareVersion": app.get("live_version", app["version"]),
+        "author": {"@id": f"{BASE}/#organization"},
+        "publisher": {"@id": f"{BASE}/#organization"},
+        "offers": offers,
+    }
+    if "requires" in app:
+        data["softwareRequirements"] = app["requires"]
+    return '<script type="application/ld+json">\n' + json.dumps(data, indent=2, ensure_ascii=False) + "\n</script>"
+
+
+def apps_itemlist_jsonld():
+    data = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "numberOfItems": len(APPS),
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": app["name"], "url": f'{BASE}/apps/{app["slug"]}/'}
+            for i, app in enumerate(APPS)
+        ],
+    }
+    return '<script type="application/ld+json">\n' + json.dumps(data, indent=2, ensure_ascii=False) + "\n</script>"
+
+
+def app_card(app):
+    tags = "<span>Free</span>" + ("<span>Pro</span>" if has_pro(app) else "")
+    thumb = app_image("./" + app["slug"] + "/" + app["thumb"]["file"], app["thumb"], shot_alt(app, 0))
+    return f"""<li>
+{thumb}
+<h3><a href="./{escape(app["slug"])}/">{escape(app["name"])}</a></h3>
+<p>{escape(app["one_line"])}</p>
+<p class="app-tags">{tags}</p>
+</li>"""
+
+
+def apps_index():
+    groups = []
+    for kind, (_, plural, blurb) in KINDS.items():
+        members = [app for app in APPS if app["kind"] == kind]
+        if not members:
+            continue
+        anchor = plural.lower().replace(" ", "-")
+        cards = "\n".join(map(app_card, members))
+        groups.append(f"""<section aria-labelledby="{anchor}">
+<h2 id="{anchor}">{capitalized(plural)}</h2>
+<p>{blurb}</p>
+<ul class="app-list">
+{cards}
+</ul>
+</section>""")
+    sections = "\n".join(groups)
+    counts = [counted(sum(app["kind"] == kind for app in APPS), kind) for kind in KINDS]
+    summary = capitalized(", ".join(counts[:-1]) + " and " + counts[-1])
+    pro_count = NUMBERS[sum(map(has_pro, APPS))]
+    adds = "\n".join(f'<div><dt><a href="./{escape(app["slug"])}/">{escape(app["name"])}</a></dt>'
+                     f"<dd>{escape(pro_adds(app))}</dd>"
+                     + (f'<dd class="note">{escape(app["note"])}</dd>' if app.get("note") else "")
+                     + "</div>" for app in APPS if has_pro(app))
+    body = f"""
+<p class="kicker">Apps</p>
+<h1>Sync Sanctuary <em>apps</em>.</h1>
+<p class="lede">{summary}. Every app has a free plan, and the {pro_count} that have Pro share one key.</p>
+<div class="card">
+<h2>{escape(PRO["name"])}</h2>
+<p>{escape(PRO_SUMMARY)} Polar handles payments, tax and refunds as merchant of record. Your key is on your Polar receipt page and in the receipt email.</p>
+<p class="page-actions">{pro_button("apps-index", "sync-sanctuary-pro", solid=True)}<a class="cta" href="#pro">What Pro adds in each app</a></p>
+</div>
+{sections}
+<h2 id="pro">What Pro adds</h2>
+<p>{escape(PRO_SUMMARY)}</p>
+<dl class="app-pro">
+{adds}
+</dl>
+<p class="page-actions">{pro_button("apps-index", "sync-sanctuary-pro", solid=True)}</p>
+<p class="note">Before you buy, read the <a href="../refund.html">refund policy</a> and the <a href="../terms.html">terms</a>.</p>
+"""
+    return summary, body
+
+
+APPS_STYLE = '<link rel="stylesheet" href="{root}assets/apps.css">'
+apps_summary, apps_body = apps_index()
+emit("apps/index.html", "Apps — Sync Sanctuary",
+     f"{apps_summary} from Sync Sanctuary. {PRO_SUMMARY}", apps_body, track=True,
+     extra_head=APPS_STYLE.format(root="../") + "\n" + apps_itemlist_jsonld() + "\n" + breadcrumb_jsonld(
+         [("Home", f"{BASE}/"), ("Apps", f"{BASE}/apps/")]))
+for app in APPS:
+    canonical = f'{BASE}/apps/{app["slug"]}/'
+    emit(f'apps/{app["slug"]}/index.html', f'{app["name"]} — Sync Sanctuary', app["one_line"], app_page(app),
+         track=True, og_image=canonical + app["shots"][0]["file"],
+         extra_head=APPS_STYLE.format(root="../../") + "\n" + app_jsonld(app, canonical) + "\n" + breadcrumb_jsonld(
+             [("Home", f"{BASE}/"), ("Apps", f"{BASE}/apps/"), (app["name"], canonical)]))
 
 # ---------------------------------------------------------------- sitemap / robots
 # LASTMOD is defined above the guide-emission loop so guide article

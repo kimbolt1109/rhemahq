@@ -15,21 +15,24 @@
 <main class="container page-content" id="main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">All extension privacy policies</a></nav>
 <h1 id="privacy-policy--decktodoc">Privacy Policy — DeckToDoc</h1>
-<p><strong>Effective Date:</strong> 2026-12-01 <strong>Contact:</strong> <a href="mailto:support@rhemahq.com">support@rhemahq.com</a></p>
+<p><strong>Effective Date:</strong> <time datetime="2026-12-12">12 December 2026</time> <strong>Contact:</strong> <a href="mailto:support@rhemahq.com">support@rhemahq.com</a></p>
 <h2 id="overview">Overview</h2>
-<p>DeckToDoc is an offline-first browser side-panel extension for building study guides from lecture videos. It uses no remote APIs, telemetry, or analytics.</p>
+<p>DeckToDoc is a browser side-panel extension that builds study guides from lecture videos. It has no analytics or telemetry. The only network request it makes is the Pro license check, and only after you have entered a license key.</p>
 <h2 id="data-processed--stored-locally">Data Processed &amp; Stored Locally</h2>
 <ul>
-<li><strong>Captured Slide Frames &amp; Notes:</strong> When you view a video on supported domains (YouTube, Coursera, Udemy, Zoom, Webex, Microsoft Teams), DeckToDoc captures frame thumbnails, timestamps, and optional notes you type directly into <code>chrome.storage.local</code>.</li>
-<li><strong>Entitlement Token:</strong> Any signed <code>ENT1</code> license token you paste is stored locally in <code>chrome.storage.local</code> and verified offline with Ed25519 cryptography.</li>
+<li><strong>Captured Slides &amp; Notes:</strong> On the supported sites (YouTube, Coursera, Udemy, Zoom, Webex, Microsoft Teams), DeckToDoc compares video frames on your device and saves each captured slide in <code>chrome.storage.local</code>: the frame image, its video time, the video title, the page address with a timestamped link, and the notes you type.</li>
+<li><strong>Captions &amp; Chapters:</strong> On Pro, DeckToDoc reads the caption or transcript text and the chapter titles shown on the page and saves the nearby caption text and the chapter title with each slide. On the free plan it saves no caption or chapter text, only a note that the page had some, so the side panel can show the upgrade prompt.</li>
+<li><strong>License Key:</strong> The Pro license key you enter (a Sync Sanctuary Pro key, or a signed <code>ENT1</code> token) is stored in <code>chrome.storage.local</code> with its plan and activation date. <code>ENT1</code> tokens are verified on your device with Ed25519 and are never sent anywhere. For a Sync Sanctuary Pro key, DeckToDoc also stores a one-way hash (SHA-256) of the key and the time of the last check. The part of DeckToDoc that runs on the video page never receives the key; it is told only whether Pro is on.</li>
 </ul>
 <h2 id="data-sharing--network-activity">Data Sharing &amp; Network Activity</h2>
 <ul>
-<li>DeckToDoc transmits <strong>zero</strong> video frames, URLs, transcripts, or notes to developer or third-party servers. All exports (<code>Markdown</code>, <code>HTML</code>) are generated locally in the browser.</li>
+<li><strong>License check:</strong> Only when you have entered a Sync Sanctuary Pro key, DeckToDoc sends that key, together with Sync Sanctuary's public Polar organization and product IDs, to Polar, our payment provider, at <code>https://api.polar.sh/v1/customer-portal/license-keys/validate</code>. This happens when you activate the key, and when the side panel or a supported video page needs to know your plan. The key is checked again about once a day. If Polar cannot be reached, Pro keeps working for up to 7 days. Polar handles the request under its own privacy policy.</li>
+<li><strong>Checkout:</strong> The Buy button opens Polar's checkout page in a new browser tab.</li>
+<li>Nothing else leaves your device: DeckToDoc sends no video frames, page addresses, captions, transcripts or notes to the developer or to anyone else. Markdown and HTML exports are created in your browser and saved as downloads.</li>
 </ul>
 <h2 id="user-control--deletion">User Control &amp; Deletion</h2>
 <ul>
-<li>Delete individual slides, click <strong>Clear all</strong> inside the side panel for the active lecture, or uninstall the extension to erase all locally stored slide decks.</li>
+<li>Delete individual slides, click <strong>Clear all</strong> in the side panel for the current lecture, or uninstall the extension to erase all stored slides, notes and the license key.</li>
 </ul>
 <h2 id="contact">Contact</h2>
 <p>Questions or privacy requests: <a href="mailto:support@rhemahq.com">support@rhemahq.com</a></p>

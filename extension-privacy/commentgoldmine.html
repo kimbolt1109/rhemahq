@@ -15,20 +15,25 @@
 <main class="container page-content" id="main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">All extension privacy policies</a></nav>
 <h1 id="privacy-policy--commentgoldmine">Privacy Policy — CommentGoldmine</h1>
-<p>Last updated: 2026-12-01</p>
+<p>Last updated: 2026-12-12</p>
 <p>CommentGoldmine extracts and analyzes comments and product reviews locally inside your browser.</p>
 <h2 id="data-processed-locally">Data Processed Locally</h2>
 <ul>
-<li>When you click “Scan this page” in the Side Panel, the content script extracts visible comment/review text, author handles, star ratings, and scores on supported sites (<code>youtube.com</code>, <code>reddit.com</code>, <code>g2.com</code>, <code>trustpilot.com</code>, <code>producthunt.com</code>, <code>apps.shopify.com</code>, <code>apps.apple.com</code>, <code>play.google.com</code>, <code>chromewebstore.google.com</code>, <code>microsoftedge.microsoft.com</code>, <code>amazon.com</code>) or custom sites for which you explicitly grant permission.</li>
+<li>When you click "Scan this page" in the Side Panel, the content script extracts visible comment/review text, author handles, star ratings, and scores on supported sites (<code>youtube.com</code>, <code>reddit.com</code>, <code>g2.com</code>, <code>trustpilot.com</code>, <code>producthunt.com</code>, <code>apps.shopify.com</code>, <code>apps.apple.com</code>, <code>play.google.com</code>, <code>chromewebstore.google.com</code>, <code>microsoftedge.microsoft.com</code>, <code>amazon.com</code>) or custom sites for which you explicitly grant permission. If you tick Deep-scroll, it also scrolls the page and clicks "show more" and reply-expansion controls, so the site itself loads more comments, as it would if you did this yourself.</li>
 <li>Sentiment scoring, keyword intent classification, and n-gram clustering run purely in-browser using deterministic local rules.</li>
+<li>Scan results stay in the side panel's memory. They are not saved, except in the Markdown or CSV files you export.</li>
 </ul>
 <h2 id="local-storage">Local Storage</h2>
 <ul>
-<li><code>chrome.storage.local</code> stores starred quote IDs, local settings, and your optional signed <code>ENT1</code> entitlement token (<code>cgm.license</code>).</li>
+<li><code>chrome.storage.local</code> stores the IDs of the quotes you star (<code>cgm.starred</code>), your optional Sync Sanctuary Pro license key (a Polar <code>SSPRO-</code> key or an <code>ENT1</code> token) with its plan details (<code>cgm.license</code>), and a record of the last license check: a SHA-256 digest of the key and the time of the last successful check (plus the time of the last failed attempt, if any). Polar's reply is not stored.</li>
 <li><code>chrome.storage.sync</code> is not used.</li>
 </ul>
 <h2 id="data-transmission">Data Transmission</h2>
-<p>CommentGoldmine never transmits page text, extracted comments, license keys, or usage telemetry over the network.</p>
+<p>CommentGoldmine never transmits page text, extracted comments or usage telemetry over the network. Its only network request is the license check.</p>
+<ul>
+<li><strong>License check:</strong> If you enter a Sync Sanctuary Pro license key (<code>SSPRO-...</code>), the side panel or the service worker sends it to Polar (<code>api.polar.sh</code>), our payment provider, to confirm it is valid. The request contains the key and Sync Sanctuary's public Polar product ids (an organization id and a license-benefit id) and, like any web request, shows your IP address to Polar. Text that does not have the shape of a license key is never sent. The key is checked again about once a day. If Polar cannot be reached, Pro keeps working for up to 7 days. While Polar cannot be reached, the extension may try again the next time it needs to know whether Pro is on. Signed <code>ENT1</code> tokens are verified on your device and are never sent anywhere.</li>
+<li><strong>Upgrade button:</strong> The upgrade button opens Polar's checkout page (<code>buy.polar.sh</code>) in a new tab, only when you click it. The extension adds three marketing tags to that link (<code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>), which name this extension.</li>
+</ul>
 <h2 id="contact">Contact</h2>
 <p>Privacy or support inquiries: <a href="mailto:support@rhemahq.com">support@rhemahq.com</a></p>
 </main>

@@ -1,0 +1,27 @@
+{
+  "name": "PromptVault Git",
+  "short_name": "PromptVault",
+  "description": "Local-first Git-style version control for LLM system prompts: commits, inline word diffs, token cost estimation, deterministic prompt unit tests and SDK export.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070b16",
+  "theme_color": "#070b16",
+  "orientation": "any",
+  "categories": ["developer", "productivity", "utilities"],
+  "lang": "en",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

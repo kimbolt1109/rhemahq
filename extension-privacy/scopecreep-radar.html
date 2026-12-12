@@ -15,20 +15,24 @@
 <main class="container page-content" id="main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">All extension privacy policies</a></nav>
 <h1 id="privacy-policy--scopecreep-radar">Privacy Policy — ScopeCreep Radar</h1>
-<p>Last updated: 2026-12-01</p>
+<p>Last updated: 12 December 2026</p>
 <p>ScopeCreep Radar analyzes client messages locally in your browser to highlight potential scope creep and generate change-order reply drafts.</p>
 <h2 id="data-processed-locally">Data Processed Locally</h2>
 <ul>
-<li>On explicitly scoped client messaging platforms (<code>mail.google.com</code>, <code>outlook.live.com</code>, <code>outlook.office.com</code>, <code>*.slack.com</code>, <code>discord.com</code>, <code>*.upwork.com</code>, <code>*.fiverr.com</code>, <code>*.notion.so</code>, <code>*.linkedin.com</code>), or when you right-click selected text on any tab and choose “Analyze selected text for scope creep”, text is scanned locally by deterministic keyword rules.</li>
-<li>Project scope, hourly rates, saved change-order history, optional <code>ENT1</code> entitlement tokens, and saved AI provider settings are stored on your device. The optional AI refinement uses some of these details only when you request it.</li>
+<li>On these client messaging sites (<code>mail.google.com</code>, <code>outlook.live.com</code>, <code>outlook.office.com</code>, <code>*.slack.com</code>, <code>discord.com</code>, <code>*.upwork.com</code>, <code>*.fiverr.com</code>, <code>*.notion.so</code>, <code>*.linkedin.com</code>), a small “Scope creep scan” badge appears next to text you select. When you click the badge, or when you right-click selected text on any tab and choose “Check Message for Scope Creep”, the selected text is scanned locally by deterministic keyword rules. Nothing is scanned before you do one of these.</li>
+<li>Project scope, hourly rates, saved change-order history and its running total, the optional Pro license key, and saved AI provider settings (API key, endpoint and model) are stored on your device. The text of the most recent message you scan is also stored on your device, with the address and title of the page it came from (see Local Storage). The optional AI refinement uses some of these details only when you request it.</li>
 </ul>
 <h2 id="local-storage">Local Storage</h2>
 <ul>
 <li>Stored solely in <code>chrome.storage.local</code> on your device (<code>chrome.storage.sync</code> is not used).</li>
+<li>The most recent scanned message is kept in <code>chrome.storage.local</code> until you scan another message; uninstalling the extension or clearing its data deletes it. Scan text is never sent to our servers.</li>
 </ul>
 <h2 id="optional-ai-refinement">Optional AI Refinement</h2>
-<p>The standard scope analysis runs locally. If you save your own API key and click <strong>Refine with my LLM key</strong>, ScopeCreep Radar sends the client message being analyzed, the active project’s name and hourly rate, included and excluded work, revision counts, and the local analysis summary to the provider. The endpoint defaults to OpenAI, and you can configure a compatible endpoint instead. The request uses your key to authenticate. The provider’s terms and privacy policy apply to that request.</p>
-<p>ScopeCreep Radar sends no client messages or usage metrics to developer-operated servers or analytics providers.</p>
+<p>The standard scope analysis runs locally. If you save your own API key and click <strong>Refine with my LLM key</strong>, ScopeCreep Radar sends the client message being analyzed, the active project’s name and hourly rate, included and excluded work, revision counts, and the local verdict, risk score and summary to the provider, with the model name you chose. The endpoint defaults to OpenAI (<code>api.openai.com</code>), and you can configure a compatible endpoint instead. The request uses your key to authenticate. Nothing is sent to the provider until you click the button. The provider’s terms and privacy policy apply to that request.</p>
+<h2 id="license-key-check">License Key Check</h2>
+<p>From version 1.0.3: if you enter a Sync Sanctuary Pro license key, ScopeCreep Radar sends that key and Sync Sanctuary’s public product ids to Polar (<code>api.polar.sh</code>), our payment provider, to check that it is valid. No request is made unless a key has been entered. The key is checked again about once a day. If Polar cannot be reached, Pro keeps working for up to 7 days. Polar sees the key and your IP address like any web request. Nothing else is sent to Polar, and Polar’s reply is not stored. On your device the extension keeps the key, plus a SHA-256 hash of it and the times of recent checks. Buying Sync Sanctuary Pro ($19 once) happens on Polar’s checkout page, which opens in a new tab and is governed by Polar’s own privacy policy.</p>
+<p>Signed license tokens that start with <code>ENT1.</code> are checked on your device without any request.</p>
+<p>Apart from the AI request you start and the license check, ScopeCreep Radar makes no network requests. It sends no client messages or usage metrics to developer-operated servers or analytics providers.</p>
 <h2 id="contact">Contact</h2>
 <p>Privacy or support inquiries: <a href="mailto:support@rhemahq.com">support@rhemahq.com</a></p>
 </main>

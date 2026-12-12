@@ -1,0 +1,455 @@
+[
+  {
+    "folder": "04-algorithmshield",
+    "name": "AlgorithmShield",
+    "slug": "algorithmshield",
+    "one_line": "Audit product photos for marketplace suppression triggers, then repair and export them.",
+    "bullets": [
+      "Scores each photo on pure-white border, frame fill (85% target) and mobile thumbnail pop",
+      "Snaps near-white backgrounds to pure #FFFFFF in one click",
+      "Previews your photo in a mobile search grid next to sample competitor listings, in light and dark",
+      "Exports a ZIP of the images named from your SKU (such as ceramic-vase-main-01.jpg) with an audit report, and removes EXIF metadata",
+      "Amazon, Etsy and Shopify export presets"
+    ],
+    "free_tier": "Audit scores, near-white snapping, the mobile grid simulator and ZIP export all work free. Batch ZIP export is limited to 5 images; with more than 5 loaded, export is disabled until you start a smaller batch or activate Pro.",
+    "pro_unlocks": "Auto-crop and pad to 86% frame fill, and batch ZIP export of up to 1000 images. The same Sync Sanctuary Pro key (19 USD once) unlocks Pro in every Sync Sanctuary app.",
+    "privacy": "Images are processed on your device and never uploaded; the only network request is the Polar license check when you enter a key.",
+    "version": "1.0.1",
+    "kind": "web-app",
+    "shots": [
+      {
+        "file": "shot-1.webp",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "file": "shot-2.webp",
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "thumb": {
+      "file": "thumb.webp",
+      "width": 640,
+      "height": 400
+    }
+  },
+  {
+    "folder": "05-chaosmonkey-csv",
+    "name": "ChaosMonkey CSV",
+    "slug": "chaosmonkey-csv",
+    "one_line": "Audit messy CSV and JSON, generate schemas, and torture-test your importer.",
+    "bullets": [
+      "Reads .csv, .json and .ndjson files and infers each column's type",
+      "Flags cells that break a column's majority type in an anomaly grid",
+      "One-click repairs: trim whitespace, standardize nulls, strip currency, normalize dates and headers",
+      "Generates TypeScript, Zod, Pydantic v2 and PostgreSQL code from the inferred schema",
+      "Fuzzer builds hostile test datasets of up to 5000 rows, with a 12-row preview"
+    ],
+    "free_tier": "Everything above works free on the first 500 rows of a file: audit, repairs, cleaned .csv/.json export of those rows, all four code generators, and generating and previewing chaos datasets.",
+    "pro_unlocks": "Unlimited rows (parsed in a Web Worker), chaos-dataset .csv and .json export, and saved schema templates. The same Sync Sanctuary Pro key (19 USD once) unlocks Pro in every Sync Sanctuary app.",
+    "privacy": "Files are parsed in a Web Worker on your device and never uploaded; the only network request is the Polar license check when you enter a key.",
+    "version": "1.0.1",
+    "kind": "web-app",
+    "shots": [
+      {
+        "file": "shot-1.webp",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "file": "shot-2.webp",
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "thumb": {
+      "file": "thumb.webp",
+      "width": 640,
+      "height": 400
+    }
+  },
+  {
+    "folder": "09-talktrack-hud",
+    "name": "TalkTrack HUD",
+    "slug": "talktrack-hud",
+    "one_line": "A webcam-notch teleprompter with voice-synced scrolling and objection battlecards.",
+    "bullets": [
+      "Floating always-on-top teleprompter window you can park under your webcam (Picture-in-Picture, popup fallback)",
+      "Scripts are written one breath-phrase per line, with an auto-split for long lines",
+      "Optional voice sync follows what you say; manual next and previous controls work without it",
+      "Battlecards flash a 3-bullet answer when you say a trigger word or press a number key",
+      "Exports a session summary as Markdown or JSON"
+    ],
+    "free_tier": "1 playbook, 3 battlecards per playbook, and HUD sessions of up to 10 minutes. Session export works free; the full post-call analytics breakdown shows a teaser only.",
+    "pro_unlocks": "Unlimited playbooks, unlimited battlecards, HUD sessions with no time limit, and the full post-call analytics. The same Sync Sanctuary Pro key (19 USD once) unlocks Pro in every Sync Sanctuary app.",
+    "privacy": "Playbooks, scripts and session stats stay in your browser's local storage and the app's only request is the Polar license check when you enter a key, though optional voice sync uses your browser's speech service, which may send audio to the browser vendor.",
+    "version": "1.0.1",
+    "kind": "web-app",
+    "shots": [
+      {
+        "file": "shot-1.webp",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "file": "shot-2.webp",
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "thumb": {
+      "file": "thumb.webp",
+      "width": 640,
+      "height": 400
+    }
+  },
+  {
+    "folder": "12-paywallarchitect",
+    "name": "PaywallArchitect",
+    "slug": "paywallarchitect",
+    "one_line": "Simulate SaaS pricing, audit it for conversion psychology, export pricing tables.",
+    "bullets": [
+      "Edit 2 to 4 pricing tiers with monthly, annual and lifetime prices, features and checkout links",
+      "Live 20-point pricing psychology audit with a score out of 100",
+      "MRR simulator showing customers and months needed to reach $10, $100, $1,000 and $5,000 per month",
+      "Live preview of the pricing cards in monthly, annual and lifetime billing, light or dark",
+      "Exports a Tailwind HTML or React TSX pricing table, plus a purchasing-power price list by country"
+    ],
+    "free_tier": "Tier editing, the live 20-point audit and score, the annual-framing recommendation, the MRR simulator and the pricing preview all work free. Code export and the country price list are shown blurred, and the one-click audit fixes ask for a key.",
+    "pro_unlocks": "One-click audit fixes, Tailwind HTML and React TSX export (copy and download), and the purchasing-power price generator. The same Sync Sanctuary Pro key (19 USD once) unlocks Pro in every Sync Sanctuary app.",
+    "privacy": "Your tiers and settings stay in this browser's local storage, and the only request the app makes is the Polar license check when you enter a key.",
+    "version": "1.0.1",
+    "kind": "web-app",
+    "shots": [
+      {
+        "file": "shot-1.webp",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "file": "shot-2.webp",
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "thumb": {
+      "file": "thumb.webp",
+      "width": 640,
+      "height": 400
+    }
+  },
+  {
+    "folder": "16-contractredline",
+    "name": "ContractRedline",
+    "slug": "contractredline",
+    "one_line": "Scans freelancer contracts for 15 kinds of trap clauses in your browser.",
+    "bullets": [
+      "Checks pasted text or an uploaded .txt or .md contract against 15 trap-clause rules.",
+      "Grades every flag Critical, Warning or Friendly and highlights the sentence in the contract.",
+      "Gives a fairness score out of 100 with a letter grade.",
+      "Shows a plain-English explanation and a suggested balanced clause for each flag.",
+      "Includes a sample contract so you can try it without pasting anything."
+    ],
+    "free_tier": "Unlimited scans with all 15 rules, the fairness score, the highlighted contract view, explanations and the suggested balanced clause text for every flag. An optional deep review works with your own OpenAI-compatible API key.",
+    "pro_unlocks": "Sync Sanctuary Pro ($19 once, one key for every Sync Sanctuary app) adds one-click replacement of a flagged clause with the balanced version, redlined .md and .html export, and the negotiation email builder.",
+    "privacy": "Contract text is scanned on your device and never uploaded; the only request the app makes on its own is the license key check with Polar when you enter a key (the optional deep review sends the text to the provider you choose, only when you run it).",
+    "version": "1.0.1",
+    "kind": "web-app",
+    "shots": [
+      {
+        "file": "shot-1.webp",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "file": "shot-2.webp",
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "thumb": {
+      "file": "thumb.webp",
+      "width": 640,
+      "height": 400
+    }
+  },
+  {
+    "folder": "17-demopolish",
+    "name": "DemoPolish",
+    "slug": "demopolish",
+    "one_line": "Records product demos in your browser and adds automatic click zoom.",
+    "bullets": [
+      "Records a screen, window or tab, or a built-in sample product screen.",
+      "Turns your clicks into spring-physics zoom keyframes that you can edit.",
+      "Frames the video in 16:9, 1:1 or 9:16 with backgrounds, padding, corner radius and shadow.",
+      "Exports WebM or MP4 (depending on what your browser supports) with no upload step.",
+      "Imports an existing video instead of recording one."
+    ],
+    "free_tier": "Recordings stop at 45 seconds and exports are capped at 45 seconds (the studio can trim a longer clip to 45 seconds); export resolution is 720p. Framing, backgrounds, auto-zoom keyframes and WebM or MP4 export are all available.",
+    "pro_unlocks": "Sync Sanctuary Pro ($19 once, one key for every Sync Sanctuary app) removes the 45-second recording and export caps and unlocks 1080p and 4K export.",
+    "privacy": "Recordings and exports are processed on your device and never uploaded; the only request the app makes is the license key check with Polar when you enter a key.",
+    "version": "1.0.1",
+    "kind": "web-app",
+    "shots": [
+      {
+        "file": "shot-1.webp",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "file": "shot-2.webp",
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "thumb": {
+      "file": "thumb.webp",
+      "width": 640,
+      "height": 400
+    }
+  },
+  {
+    "folder": "18-promptvault-git",
+    "name": "PromptVault Git",
+    "slug": "promptvault-git",
+    "one_line": "Git-style version control, diffs and tests for your LLM prompts.",
+    "bullets": [
+      "Commits numbered versions of a system prompt with a message for each change.",
+      "Shows word-level diffs between any two versions.",
+      "Estimates token counts and compares the cost of the prompt across 12 models.",
+      "Runs prompt tests with JSON, key, regex and word-count assertions against an offline mock model or your own API key.",
+      "Exports a prompt as TypeScript or Python code."
+    ],
+    "free_tier": "Up to 3 prompt repos and 5 test cases per prompt, with unlimited commits, diffs, the token and cost estimator and the offline mock test runner. The export tab shows the generated code but copying and downloading it needs Pro.",
+    "pro_unlocks": "Sync Sanctuary Pro ($19 once, one key for every Sync Sanctuary app) removes the repo and test-case limits, adds copy and download of the TypeScript and Python export, and adds A/B comparison of a test run against the previous commit.",
+    "privacy": "Prompts, commits and tests are stored only in this browser (localStorage) and never uploaded; the only request the app makes on its own is the license key check with Polar when you enter a key, and model calls happen only when you choose a provider and run tests with your own API key.",
+    "version": "1.0.1",
+    "kind": "web-app",
+    "shots": [
+      {
+        "file": "shot-1.webp",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "file": "shot-2.webp",
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "thumb": {
+      "file": "thumb.webp",
+      "width": 640,
+      "height": 400
+    }
+  },
+  {
+    "folder": "08-scopecreep-radar",
+    "name": "ScopeCreep Radar",
+    "slug": "scopecreep-radar",
+    "kind": "chrome-extension",
+    "one_line": "Check a client message against your project scope, price the extra work and copy a polite reply.",
+    "bullets": [
+      "Select a client message and click the badge on Gmail, Outlook, Slack, Upwork, Fiverr, Discord, Notion or LinkedIn, or use the right-click item on any page",
+      "Gives a verdict and a risk score out of 100, shows the phrases that signal extra work, and flags requests that match work you excluded or nothing in your scope",
+      "Counts requested revision rounds against the cap you set for the project",
+      "Prices the change order from the extra hours and your hourly rate, and shows the added business days",
+      "Three reply drafts to copy: a paid upsell, a firm timeline boundary, or a goodwill waiver that names the value you are giving away"
+    ],
+    "free_tier": "One active project, with the scan, the price estimate, the three reply drafts and the log of protected revenue.",
+    "pro_unlocks": "Unlimited projects, a printable one-page change-order slip, and a second opinion from an OpenAI-compatible AI provider using your own API key. The same Sync Sanctuary Pro key (19 USD once) unlocks Pro in every Sync Sanctuary app.",
+    "privacy": "Messages are checked on your device with fixed keyword rules and stored only in your browser. Nothing leaves your device unless you press Refine with your own AI key (it goes to the provider you chose) or enter a Pro key (the key is checked with Polar).",
+    "version": "1.0.3",
+    "store_url": "https://chromewebstore.google.com/detail/ghahhbfebljgdijphnpdakogdgdngmlf",
+    "live_version": "1.0.1",
+    "pro_from_version": "1.0.3",
+    "note": "License keys for Sync Sanctuary Pro will work from version 1.0.3. The Chrome Web Store has version 1.0.1 today, so Pro cannot be bought for this extension yet.",
+    "shots": [
+      {
+        "file": "shot-1.webp",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "file": "shot-2.webp",
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "thumb": {
+      "file": "thumb.webp",
+      "width": 640,
+      "height": 400
+    }
+  },
+  {
+    "folder": "24-envshield",
+    "name": "EnvShield",
+    "slug": "envshield",
+    "kind": "chrome-extension",
+    "one_line": "Redacts API keys and other secrets when you paste into AI chats and developer sites, and restores them when you copy the answer back.",
+    "bullets": [
+      "Scans plain-text and rich-text pastes on ChatGPT, Claude, Gemini, GitHub, Stack Overflow and Slack before the text is inserted",
+      "Replaces API keys, cloud tokens, connection strings and credentials with placeholders such as REDACTED_GITHUB_TOKEN_1",
+      "Restores the original values locally when you copy a redacted response back out",
+      "Keeps the placeholder map in session storage for each tab and site; Clear Session Vault in the popup removes it",
+      "Uses pattern and entropy heuristics, so it is not a replacement for full data loss prevention"
+    ],
+    "free_tier": "Everything in the extension is free and needs no account or checkout. There is no Pro tier.",
+    "pro_unlocks": "",
+    "privacy": "EnvShield runs in your browser and makes no network requests; pasted and copied text is never uploaded or logged. Placeholder mappings are kept only in session storage, not written to disk.",
+    "version": "1.0.1",
+    "store_url": "https://chromewebstore.google.com/detail/kgnckfhndknboocolcolhonlboobplhc",
+    "live_version": "1.0.0",
+    "shots": [
+      {
+        "file": "shot-1.webp",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "file": "shot-2.webp",
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "thumb": {
+      "file": "thumb.webp",
+      "width": 640,
+      "height": 400
+    }
+  },
+  {
+    "folder": "26-jenkinsfile-support",
+    "name": "Pipeline Syntax for Jenkinsfile",
+    "slug": "jenkinsfile-pipeline-syntax",
+    "kind": "vscode-extension",
+    "one_line": "Highlighting, structure checks, a stage outline, a formatter, snippets and hover help for Jenkinsfiles, all offline in VS Code.",
+    "bullets": [
+      "Highlights declarative and scripted pipelines and every Groovy string form, so a brace inside a shell script no longer shows as a stray bracket",
+      "Reports unbalanced brackets in any Jenkinsfile and, in declarative pipelines, misplaced or missing sections such as a stage with no steps or post inside stages",
+      "Lists the pipeline, its stages (nested and parallel included) and post blocks in the Outline view and breadcrumbs",
+      "Format Document re-indents by bracket depth and trims trailing whitespace, and changes nothing while the file has a bracket, string or comment problem",
+      "21 snippets, plus hover help for pipeline sections, directives, post and when conditions and common steps"
+    ],
+    "free_tier": "Free and MIT licensed. There is no Pro tier, no account and no license key.",
+    "pro_unlocks": "",
+    "privacy": "No telemetry and no network access; the extension never connects to a Jenkins server. It reads only the documents you open.",
+    "version": "0.1.0",
+    "vsix": "jenkinsfile-pipeline-syntax-0.1.0.vsix",
+    "requires": "VS Code 1.115 or newer",
+    "install_steps": [
+      "Download jenkinsfile-pipeline-syntax-0.1.0.vsix.",
+      "In VS Code, open the Extensions view, click the \"...\" menu, choose \"Install from VSIX...\" and pick the file.",
+      "Or from a terminal, run: code --install-extension jenkinsfile-pipeline-syntax-0.1.0.vsix"
+    ],
+    "shots": [
+      {
+        "file": "shot-1.webp",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "file": "shot-2.webp",
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "thumb": {
+      "file": "thumb.webp",
+      "width": 640,
+      "height": 400
+    },
+    "vsix_size": 30943,
+    "vsix_sha256": "e3a4af841aebc9160d3ac75fd748da48744a11d1e1dab9237061449d3cdf75a0"
+  },
+  {
+    "folder": "27-nginx-conf-tools",
+    "name": "Safe Formatter and Linter for nginx conf",
+    "slug": "safe-format-nginx-conf",
+    "kind": "vscode-extension",
+    "one_line": "Formats nginx configuration files without changing a single token, and flags unbalanced braces, missing semicolons and duplicate directives.",
+    "bullets": [
+      "Format Document re-indents by brace depth and changes only whitespace; it tokenizes its own output, compares it with the original and changes nothing if anything differs",
+      "Leaves a file unchanged and shows the reason in the status bar when it has an unterminated string or Lua block, or unbalanced braces",
+      "Lints as you type: unbalanced braces, missing semicolons, duplicate directives, duplicate listen and server_name, alias without a matching trailing slash, and add_header inheritance",
+      "Leaves Lua code inside *_by_lua_block untouched and highlights it as Lua",
+      "Format on save is off by default; settings control blank lines and spacing between tokens, and each lint rule can be turned off"
+    ],
+    "free_tier": "Free and MIT licensed. There is no Pro tier, no account and no license key.",
+    "pro_unlocks": "",
+    "privacy": "No network access, no telemetry and no accounts. The extension reads only the documents you open in nginx mode.",
+    "version": "0.1.0",
+    "vsix": "safe-format-nginx-conf-0.1.0.vsix",
+    "requires": "VS Code 1.110 or newer",
+    "install_steps": [
+      "Download safe-format-nginx-conf-0.1.0.vsix.",
+      "In VS Code, open the Extensions view, click the \"...\" menu, choose \"Install from VSIX...\" and pick the file.",
+      "Or from a terminal, run: code --install-extension safe-format-nginx-conf-0.1.0.vsix"
+    ],
+    "shots": [
+      {
+        "file": "shot-1.webp",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "file": "shot-2.webp",
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "thumb": {
+      "file": "thumb.webp",
+      "width": 640,
+      "height": 400
+    },
+    "vsix_size": 21106,
+    "vsix_sha256": "4265f7f18e05280ce16fb9dea1d4e4806cdfb1a22fb82b9e27bba6a5e139e381"
+  },
+  {
+    "folder": "28-xlsx-inspector",
+    "name": "Workbook Inspector for XLSX",
+    "slug": "xlsx-inspector",
+    "kind": "vscode-extension",
+    "one_line": "Open .xlsx, .xlsm and .ods files read-only in VS Code and inspect every cell's value, formula and number format.",
+    "bullets": [
+      "Opens workbooks in a read-only grid; nothing is ever written back to the file",
+      "Shows each cell's type, stored value, displayed text, formula and number format in a side panel, with a toggle to show formulas in the grid",
+      "Shows the used range, row, column and formula counts of each sheet, hidden and very hidden sheets, and defined names with their scope",
+      "Copies any selected range as CSV or as a Markdown table",
+      "Parses workbooks in a background worker thread and draws only the visible cells"
+    ],
+    "free_tier": "Viewing is free: the read-only grid, cell inspector, hidden sheets and defined names, Go to Cell, and copy as CSV or Markdown all work without a key.",
+    "pro_unlocks": "Comparing two workbooks: sheets added and removed, each cell whose value or formula changed, a summary, and a Markdown export of the report. The same Sync Sanctuary Pro key (19 USD once) unlocks Pro in every Sync Sanctuary app.",
+    "privacy": "Workbooks are read on your device and their contents never leave it. The only network request is the Pro license check, made only if you enter a key; it carries just the key and Sync Sanctuary's public product identifiers.",
+    "version": "0.1.0",
+    "vsix": "xlsx-inspector-0.1.0.vsix",
+    "requires": "VS Code 1.110 or newer",
+    "install_steps": [
+      "Download xlsx-inspector-0.1.0.vsix.",
+      "In VS Code, open the Extensions view, click the \"...\" menu, choose \"Install from VSIX...\" and pick the file.",
+      "Or from a terminal, run: code --install-extension xlsx-inspector-0.1.0.vsix"
+    ],
+    "shots": [
+      {
+        "file": "shot-1.webp",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "file": "shot-2.webp",
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "thumb": {
+      "file": "thumb.webp",
+      "width": 640,
+      "height": 400
+    },
+    "vsix_size": 401382,
+    "vsix_sha256": "403c62586ba226c26fb501e730897c5416bb989c3251842addca5c0c8f337472"
+  }
+]

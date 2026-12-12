@@ -1,0 +1,26 @@
+{
+  "name": "DemoPolish — Local Demo Recorder & Auto-Zoom Studio",
+  "short_name": "DemoPolish",
+  "description": "100% local, browser-based product demo recorder with spring-physics auto-zoom. Your recordings never leave your device; the only request is the license check when you enter a key.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07080c",
+  "theme_color": "#07080c",
+  "categories": ["productivity", "video", "utilities"],
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

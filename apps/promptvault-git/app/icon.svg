@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="PromptVault Git">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111a33" />
+      <stop offset="1" stop-color="#070b16" />
+    </linearGradient>
+    <linearGradient id="vault" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#818cf8" />
+      <stop offset="1" stop-color="#6366f1" />
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)" />
+  <rect x="20" y="24" width="88" height="84" rx="14" fill="none" stroke="url(#vault)" stroke-width="6" />
+  <circle cx="64" cy="62" r="17" fill="none" stroke="#34d399" stroke-width="6" />
+  <circle cx="64" cy="62" r="5" fill="#34d399" />
+  <path d="M64 79v14" stroke="#34d399" stroke-width="6" stroke-linecap="round" />
+  <path d="M46 44h14M68 44h14" stroke="#818cf8" stroke-width="6" stroke-linecap="round" />
+</svg>

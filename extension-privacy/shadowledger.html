@@ -15,16 +15,21 @@
 <main class="container page-content" id="main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">All extension privacy policies</a></nav>
 <h1 id="privacy-policy--shadowledger">Privacy Policy — ShadowLedger</h1>
-<p>Last updated: 2026-12-01</p>
+<p>Last updated: 2026-12-12</p>
 <p>ShadowLedger is a local-first receipt harvester and recurring subscription tracker that stores all financial records exclusively inside your browser.</p>
 <h2 id="data-stored-locally">Data Stored Locally</h2>
 <ul>
-<li><strong>IndexedDB (<code>shadowledger</code> -&gt; <code>receipts</code>)</strong>: Extracted or manually entered receipt fields (vendor, amount, currency, tax, date, invoice number, IRS category, billing interval, source URL).</li>
-<li><strong><code>chrome.storage.local</code></strong>: Monthly free-tier scan counter &amp; optional locally verified <code>ENT1</code> license token (<code>sl.freemium.v1</code>), filename template &amp; vendor category overrides (<code>sl.settings.v1</code>), pending PDF rename state (<code>sl.rename.v1</code>), and IndexedDB fallback cache (<code>sl.ledger.fallback.v1</code>) if IndexedDB is unavailable.</li>
+<li><strong>IndexedDB (<code>shadowledger</code> -&gt; <code>receipts</code>)</strong>: Receipts you scan and save, as you edited them in the side panel: vendor and vendor domain, amount, currency, tax, date, invoice number, IRS category and line, billing interval, generated filename, anomaly notes, source URL, and the first 300 characters of the scanned page's text.</li>
+<li><strong><code>chrome.storage.local</code></strong>: Monthly free-tier scan counter &amp; optional Sync Sanctuary Pro license key (a Polar <code>SSPRO-</code> key or an <code>ENT1</code> token) in <code>sl.freemium.v1</code>, filename template &amp; vendor category overrides (<code>sl.settings.v1</code>), pending PDF rename state, which holds a copy of the receipt it was armed with (<code>sl.rename.v1</code>), and IndexedDB fallback cache (<code>sl.ledger.fallback.v1</code>) if IndexedDB is unavailable.</li>
+<li><strong>License-check record</strong>: a SHA-256 digest of the key and the time of the last successful check (plus the time of the last failed attempt, if any), also in <code>chrome.storage.local</code>. The key itself and Polar's reply are not part of it.</li>
 </ul>
-<p><code>chrome.storage.sync</code> is not used. Clicking <code>Clear all storage</code> inside the side panel deletes both IndexedDB receipts and <code>chrome.storage.local</code> keys.</p>
+<p><code>chrome.storage.sync</code> is not used. Clicking <code>Clear all storage</code> inside the side panel deletes both IndexedDB receipts and <code>chrome.storage.local</code> keys, including the license-check record.</p>
 <h2 id="data-transmission">Data Transmission</h2>
-<p>ShadowLedger initiates zero outbound network connections. No receipt contents, URLs, or usage telemetry ever leave your browser (<code>0</code> <code>fetch</code>, <code>XMLHttpRequest</code>, <code>WebSocket</code>, or <code>sendBeacon</code> calls in <code>src/</code>).</p>
+<p>ShadowLedger sends no receipt contents, page text, URLs or usage telemetry to any server, and the page-scanning content script makes no network requests. Its only network request is the license check.</p>
+<ul>
+<li><strong>License check:</strong> If you enter a Sync Sanctuary Pro license key, the side panel or the service worker sends it to Polar (<code>api.polar.sh</code>), our payment provider, to confirm it is valid. The request contains the key and Sync Sanctuary's public Polar product ids (an organization id and a license-benefit id) and, like any web request, shows your IP address to Polar. Text that does not have the shape of a license key is never sent. The key is checked again about once a day. If Polar cannot be reached, Pro keeps working for up to 7 days. While Polar cannot be reached, the extension may try again the next time it needs to know whether Pro is on. Polar's reply is not stored. Signed <code>ENT1</code> tokens are verified on your device and are never sent anywhere.</li>
+<li><strong>Upgrade link:</strong> The upgrade button opens Polar's checkout page (<code>buy.polar.sh</code>) in a new tab, only when you click it. The extension adds three marketing tags to that link (<code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>), which name this extension.</li>
+</ul>
 <h2 id="contact">Contact</h2>
 <p>For privacy or support inquiries: <a href="mailto:support@rhemahq.com">support@rhemahq.com</a></p>
 </main>

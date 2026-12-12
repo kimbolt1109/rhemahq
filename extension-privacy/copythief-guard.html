@@ -15,17 +15,20 @@
 <main class="container page-content" id="main">
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">All extension privacy policies</a></nav>
 <h1 id="privacy-policy--copythief-guard">Privacy Policy — CopyThief Guard</h1>
-<p><strong>Effective Date:</strong> 2026-12-01 <strong>Contact:</strong> <a href="mailto:support@rhemahq.com">support@rhemahq.com</a></p>
+<p><strong>Effective Date:</strong> 2026-12-12 <strong>Contact:</strong> <a href="mailto:support@rhemahq.com">support@rhemahq.com</a></p>
 <h2 id="overview">Overview</h2>
 <p>CopyThief Guard stores competitor snapshots, diffs, and watch lists locally in your browser (IndexedDB and <code>chrome.storage.local</code>). It uses no external backend, analytics service, or third-party favicon lookup service.</p>
 <h2 id="information-handled-locally">Information Handled Locally</h2>
 <ul>
-<li><strong>Watched Competitor URLs &amp; Page Snapshots:</strong> Only URLs you explicitly click to watch (<code>Track Page</code> or dashboard input) are stored in local IndexedDB (<code>copythief-guard</code>) along with extracted semantic text snapshots and change diffs.</li>
-<li><strong>Settings &amp; Entitlements:</strong> Your configured check cadence and any signed <code>ENT1</code> license token remain locally in <code>chrome.storage.local</code> and are verified offline via Ed25519.</li>
+<li><strong>Watched Competitor URLs &amp; Page Snapshots:</strong> Only URLs you explicitly click to watch (<code>Track Page</code> or dashboard input) are stored in local IndexedDB (<code>copythief-guard</code>) along with extracted semantic text snapshots and change diffs. A snapshot holds the page title, meta description, hero headline, headings, call-to-action labels and links, pricing tiers (names, prices, features), a word count and a content hash. <code>Track Page</code> reads the tab you are viewing, so it sees what you see there, including anything shown while you are signed in. On the free plan, snapshots and diffs older than 7 days, or beyond the newest 5 snapshots and 20 diffs per watched URL, are deleted automatically after a check records a new snapshot.</li>
+<li><strong>Settings &amp; License:</strong> Your configured check cadence, notification and onboarding preferences, a count of checks performed, and the license key you enter (a Sync Sanctuary Pro key or a signed <code>ENT1</code> token) remain locally in <code>chrome.storage.local</code> (<code>copythief:settings</code>). To avoid re-checking on every launch, a SHA-256 digest of a Sync Sanctuary Pro key and the time of the last successful check (plus the time of the last failed attempt, if any) are also stored locally. Polar's reply is not stored.</li>
+<li><strong>Notifications:</strong> If notifications are on, a desktop notification with the change summary is shown on your device when a high-severity change is found.</li>
 </ul>
 <h2 id="network-requests">Network Requests</h2>
 <ul>
-<li>CopyThief Guard performs network requests <strong>only</strong> directly to the competitor <code>http(s)</code> URLs you explicitly add to your watch list when checks run (<code>credentials: "omit"</code>).</li>
+<li><strong>Watched pages:</strong> CopyThief Guard requests the <code>http(s)</code> URLs you added to your watch list when a check runs: when you press Check now, when scheduled checks or Run all checks run (Pro), and as a fallback when <code>Track Page</code> cannot read the tab directly. The requests omit cookies (<code>credentials: "omit"</code>) and follow redirects. The sites you watch can see these requests and your IP address.</li>
+<li><strong>License check with Polar:</strong> If you enter a Sync Sanctuary Pro license key, the extension's service worker sends it to Polar (<code>api.polar.sh</code>), our payment provider, to confirm it is valid. The request contains the key and Sync Sanctuary's public Polar product ids (an organization id and a license-benefit id) and, like any web request, shows your IP address to Polar. Text that does not have the shape of a license key is never sent. The key is checked again about once a day. If Polar cannot be reached, Pro keeps working for up to 7 days. While Polar cannot be reached, the extension may try again the next time it needs to know whether Pro is on. Signed <code>ENT1</code> tokens are verified on your device and are never sent anywhere. No watch list, page, snapshot or diff data is sent to Polar.</li>
+<li><strong>Upgrade button:</strong> The upgrade button opens Polar's checkout page (<code>buy.polar.sh</code>) in a new browser tab, only when you click it. The extension adds three marketing tags to that link (<code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>), which name this extension.</li>
 <li>No browsing history, telemetry, or watched domain names are shared with developer servers or third-party favicon services.</li>
 </ul>
 <h2 id="user-control--deletion">User Control &amp; Deletion</h2>

@@ -8,6 +8,24 @@
 - [Assessment Release Pack](https://rhemahq.com/moodle-release-pack/): Merge Moodle question-bank XML, verify categories and question IDs, and download an import file with a source receipt. Annual license 499 USD/year via Polar; evaluate free on your device. Assessment Campus (1,499 USD/year, written quote) covers one campus with up to three named operators.
 - [OJS Galley Studio](https://rhemahq.com/ojs-galley-studio/): Prepare PDF, HTML and JATS Publishing 1.2 galleys from an accepted Word manuscript using a local production tool. Free GPLv3 download; production help by email.
 
+## Apps
+
+Every app has a free plan. One Sync Sanctuary Pro license key, 19 USD once via Polar, unlocks Pro in every app that has Pro.
+
+- [AlgorithmShield](https://rhemahq.com/apps/algorithmshield/): Audit product photos for marketplace suppression triggers, then repair and export them. Web app; free plan; Pro with Sync Sanctuary Pro.
+- [ChaosMonkey CSV](https://rhemahq.com/apps/chaosmonkey-csv/): Audit messy CSV and JSON, generate schemas, and torture-test your importer. Web app; free plan; Pro with Sync Sanctuary Pro.
+- [TalkTrack HUD](https://rhemahq.com/apps/talktrack-hud/): A webcam-notch teleprompter with voice-synced scrolling and objection battlecards. Web app; free plan; Pro with Sync Sanctuary Pro.
+- [PaywallArchitect](https://rhemahq.com/apps/paywallarchitect/): Simulate SaaS pricing, audit it for conversion psychology, export pricing tables. Web app; free plan; Pro with Sync Sanctuary Pro.
+- [ContractRedline](https://rhemahq.com/apps/contractredline/): Scans freelancer contracts for 15 kinds of trap clauses in your browser. Web app; free plan; Pro with Sync Sanctuary Pro.
+- [DemoPolish](https://rhemahq.com/apps/demopolish/): Records product demos in your browser and adds automatic click zoom. Web app; free plan; Pro with Sync Sanctuary Pro.
+- [PromptVault Git](https://rhemahq.com/apps/promptvault-git/): Git-style version control, diffs and tests for your LLM prompts. Web app; free plan; Pro with Sync Sanctuary Pro.
+- [ScopeCreep Radar](https://rhemahq.com/apps/scopecreep-radar/): Check a client message against your project scope, price the extra work and copy a polite reply. Chrome extension in the Chrome Web Store; free plan; Pro with Sync Sanctuary Pro from version 1.0.3 (the store has 1.0.1, which does not accept the key).
+- [EnvShield](https://rhemahq.com/apps/envshield/): Redacts API keys and other secrets when you paste into AI chats and developer sites, and restores them when you copy the answer back. Chrome extension in the Chrome Web Store; free, no Pro.
+- [Pipeline Syntax for Jenkinsfile](https://rhemahq.com/apps/jenkinsfile-pipeline-syntax/): Highlighting, structure checks, a stage outline, a formatter, snippets and hover help for Jenkinsfiles, all offline in VS Code. VS Code extension, .vsix download (not on the Marketplace yet); free, no Pro.
+- [Safe Formatter and Linter for nginx conf](https://rhemahq.com/apps/safe-format-nginx-conf/): Formats nginx configuration files without changing a single token, and flags unbalanced braces, missing semicolons and duplicate directives. VS Code extension, .vsix download (not on the Marketplace yet); free, no Pro.
+- [Workbook Inspector for XLSX](https://rhemahq.com/apps/xlsx-inspector/): Open .xlsx, .xlsm and .ods files read-only in VS Code and inspect every cell's value, formula and number format. VS Code extension, .vsix download (not on the Marketplace yet); free plan; Pro with Sync Sanctuary Pro.
+- [All apps](https://rhemahq.com/apps/)
+
 ## Guides
 
 - [Import multiple XML files into a Moodle question bank](https://rhemahq.com/guides/moodle-merge-multiple-xml.html)
