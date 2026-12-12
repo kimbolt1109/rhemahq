@@ -261,6 +261,7 @@ emit("privacy.html", "Privacy — Sync Sanctuary", "What rhemahq.com and the Syn
 <tr><td>Advertising or tracking cookies</td><td class="state none">Not collected</td><td>None are set</td></tr>
 <tr><td>Interaction events</td><td class="state">Counted, cookieless</td><td>Sent to Plausible Analytics (plausible.io) as page path, product and link only — never file names or file contents</td></tr>
 <tr><td>Request metadata (IP address, user agent)</td><td class="state">Logged by hosts</td><td>GitHub Pages serves the site; jsDelivr serves the homepage's optional 3D renderer</td></tr>
+<tr><td>License key you enter in a tool</td><td class="state">Sent to Polar</td><td>Polar checks that the key is valid; a valid key is re-checked at most once a day. Your files never leave the device</td></tr>
 <tr><td>Billing and payment details</td><td class="state">Collected by Polar</td><td>To process the order, calculate tax and issue receipts and invoices</td></tr>
 <tr><td>Order details and contact email</td><td class="state">Shared with us</td><td>We receive them from Polar for support and license delivery</td></tr>
 <tr><td>Support emails</td><td class="state">Kept by us</td><td>To answer you and improve the product. Never sold or shared; deleted on request</td></tr>
@@ -270,6 +271,7 @@ emit("privacy.html", "Privacy — Sync Sanctuary", "What rhemahq.com and the Syn
 <h2>The tools</h2>
 <ul>
 <li><strong>File processing is local.</strong> Invoices, manuscripts and question banks are read in your browser (or by the local scripts) and are not uploaded to us or to Polar.</li>
+<li><strong>License checks.</strong> The key you enter in a tool's License panel is sent to Polar to check it. The tool keeps the key, a SHA-256 checksum and the time of the last successful check in your browser's storage, and discards Polar's reply. Your files never leave the device.</li>
 <li><strong>No accounts</strong> are required on this site, and we set no advertising or tracking cookies.</li>
 </ul>
 <h2>This website</h2>
@@ -333,7 +335,8 @@ emit("thanks.html", "After checkout — Sync Sanctuary", "Find your Polar receip
 <p>Your license key and receipts live in the Polar customer portal. This page can't confirm payment, and your key is not shown here.</p>
 <ol>
 <li>Check your inbox and spam folder for the Polar receipt email. Its portal link signs you in to the portal: enter your purchase email and Polar sends a 6-digit code valid for 30 minutes.</li>
-<li>In the portal, <strong>Overview</strong> shows your license key and <strong>Orders</strong> shows your receipts and invoices. Copying the key into a tool is optional — the tools work offline without it.</li>
+<li>In the portal, <strong>Overview</strong> shows your license key and <strong>Orders</strong> shows your receipts and invoices.</li>
+<li>Paste the key into the <strong>License</strong> panel in Fulfillment Ledger or {LEARNING_NAME} to remove the evaluation mark from your downloads. Keys for Sync Sanctuary Pro apps are entered inside those apps, not here.</li>
 <li>Still stuck? Email <a id="support-mail" href="mailto:{SUPPORT}?subject=Help%20finding%20my%20license%20key&body=Purchase%20email%3A%20%0A%0ACheckout%20reference%3A%20">{SUPPORT}</a> with your purchase email and the checkout reference below.</li>
 </ol>
 <p class="page-actions"><a class="cta solid" href="https://polar.sh/syncsanctuary/portal">Open your Polar customer portal</a></p>

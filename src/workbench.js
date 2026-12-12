@@ -1,4 +1,5 @@
 import { escapeXml } from "./lib/markup.js";
+import { evaluationNote, mountLicensePanel } from "./license-panel.js";
 
 function renderTable(element, { title, columns, rows }) {
   const previewLimit = 100;
@@ -31,6 +32,10 @@ export function wireWorkbench(root, config) {
   const summary = find("[data-summary]");
   const receipt = find("[data-receipt-table]");
   const canAppend = root.hasAttribute("data-append");
+  const licenseSlot = find("[data-license]");
+  const note = config.license && evaluationNote(config.license);
+  if (note) find(".output-head").after(note.element);
+  if (licenseSlot && config.license) mountLicensePanel(licenseSlot, config.license);
   let input = [];
   let output;
   let revision = 0;
@@ -55,6 +60,7 @@ export function wireWorkbench(root, config) {
     receipt.replaceChildren();
     download.disabled = true;
     if (downloadReceipt) downloadReceipt.disabled = true;
+    note?.show(false);
   }
 
   async function loadInput(loader, append, progress, source) {
@@ -111,6 +117,7 @@ export function wireWorkbench(root, config) {
       empty.hidden = true;
       download.disabled = false;
       if (downloadReceipt) downloadReceipt.disabled = false;
+      note?.show(true);
       showStatus(config.describe(output), "success");
     } catch (error) {
       if (current === revision) showStatus(error.message, "error");

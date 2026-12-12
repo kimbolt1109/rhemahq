@@ -84,6 +84,16 @@ except Exception as e:  # noqa: BLE001
     check("robots.txt fetch", False, f"({e})")
 
 try:
+    from pathlib import Path
+
+    key_files = [p for p in Path(__file__).resolve().parent.parent.glob("*.txt") if len(p.stem) == 32]
+    key = key_files[0].stem if len(key_files) == 1 else ""
+    status, key_body = fetch(f"/{key}.txt")
+    check("IndexNow key file served", bool(key) and status == 200 and key_body.strip() == key, f"({key}.txt)")
+except Exception as e:  # noqa: BLE001
+    check("IndexNow key file fetch", False, f"({e})")
+
+try:
     status, llms = fetch("/llms.txt")
     check("llms.txt 200 + products", status == 200 and "Fulfillment Ledger" in llms)
 except Exception as e:  # noqa: BLE001

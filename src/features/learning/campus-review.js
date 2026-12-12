@@ -1,5 +1,7 @@
 import { buildCampusReview } from "../../domain/learning/campus-review.js";
 import { readCampusReviewFile } from "../../infrastructure/learning/question-bank.js";
+import { evaluationNote } from "../../license-panel.js";
+import { reviewReceiptFile } from "./release-files.js";
 
 const sections = [
   ["missing", "Missing IDs"], ["extra", "Extra IDs"],
@@ -78,7 +80,7 @@ async function readReviewInput(file, label) {
   }
 }
 
-export function wireCampusReview(root, saveText) {
+export function wireCampusReview(root, saveText, license) {
   const form = root.querySelector("form");
   const { expected, actual, runLabel, stagingVersion } = form.elements;
   const compare = root.querySelector("[data-campus-compare]");
@@ -88,6 +90,8 @@ export function wireCampusReview(root, saveText) {
   const empty = root.querySelector("[data-campus-empty]");
   const results = root.querySelector("[data-campus-results]");
   const ready = Boolean(globalThis.crypto?.subtle);
+  const note = evaluationNote(license);
+  output.querySelector(".output-head").after(note.element);
   let revision = 0;
   let receipt;
 
@@ -102,6 +106,7 @@ export function wireCampusReview(root, saveText) {
     results.hidden = true;
     results.replaceChildren();
     empty.hidden = false;
+    note.show(false);
   }
 
   function pending(active) {
@@ -145,6 +150,7 @@ export function wireCampusReview(root, saveText) {
       results.hidden = false;
       empty.hidden = true;
       download.disabled = false;
+      note.show(true);
       const prefix = compared.counts.matched + " matched. ";
       if (compared.outcome === "matched") report(prefix + "The checked fields match in both exports.", "success");
       else report(prefix + "Review the category counts and rows below.");
@@ -156,7 +162,9 @@ export function wireCampusReview(root, saveText) {
   });
 
   download.addEventListener("click", () => {
-    if (receipt) saveText("campus_review_receipt.json", JSON.stringify(receipt, null, 2) + "\n", "application/json");
+    if (!receipt) return;
+    const { name, contents } = reviewReceiptFile(receipt, license.mark());
+    saveText(name, contents, "application/json");
   });
   if (!ready) {
     pending(false);

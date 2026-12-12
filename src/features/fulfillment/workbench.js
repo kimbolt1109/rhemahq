@@ -5,6 +5,11 @@ import { wireWorkbench } from "../../workbench.js";
 import { LEDGER_SAMPLE } from "./sample.js";
 import { invoiceMappingDialog } from "./column-mapping.js";
 import { wireAgencyWorkflows } from "./agency-workflows.js";
+import { positionType, workbookSheets } from "./workbook.js";
+import { createLicense } from "../../license-panel.js";
+import offer from "../../domain/fulfillment/offer.json";
+
+const license = createLicense(offer);
 
 async function ledgerSample() {
   const xlsx = globalThis.XLSX;
@@ -28,21 +33,16 @@ async function ledgerSample() {
 function saveWorkbook(output) {
   const xlsx = globalThis.XLSX;
   const workbook = xlsx.utils.book_new();
-  xlsx.utils.book_append_sheet(workbook, xlsx.utils.json_to_sheet(output.summary), "Fee rollup");
-  const sources = output.sources.map((row) => ({ ...row, positionType: positionType(row.file) }));
-  xlsx.utils.book_append_sheet(workbook, xlsx.utils.json_to_sheet(sources), "Source references");
-  if (output.close) {
-    xlsx.utils.book_append_sheet(workbook, xlsx.utils.json_to_sheet(output.close.totals), "Close review");
-    const trace = output.close.trace.map((row) => ({ ...row, positionType: positionType(row.file) }));
-    xlsx.utils.book_append_sheet(workbook, xlsx.utils.json_to_sheet(trace), "Close source trace");
+  for (const { name, rows, aoa } of workbookSheets(output, license.mark())) {
+    xlsx.utils.book_append_sheet(workbook, aoa ? xlsx.utils.aoa_to_sheet(aoa) : xlsx.utils.json_to_sheet(rows), name);
   }
   xlsx.writeFile(workbook, "fulfillment_ledger.xlsx");
 }
 
-const positionType = (file) => /\.csv$/i.test(file) ? "CSV record" : "Excel row";
 const shortenedHash = (hash) => hash.slice(0, 12) + "…";
 
 const ledger = {
+  license,
   available: () => Boolean(globalThis.XLSX),
   sample: ledgerSample,
   download: saveWorkbook,

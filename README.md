@@ -27,3 +27,6 @@ The checkout return page shows the reference provided in the URL. The Polar rece
 ## Galley Studio release
 
 Run `python -X utf8 scripts/package_galley_release.py ../deliverables/ojs-galley-studio` from this checkout of the site to package the five public Studio files. The production note under `src/features/publishing/sample/` includes the input DOCX and metadata, the actual PDF, HTML and JATS outputs, and the checksum manifest written by Studio. The proof page also uses a WebP rendered from the first PDF page.
+
+After a deploy, run `python scripts/indexnow_ping.py` to preview the IndexNow body for every sitemap URL (dry run).
+Then run `python scripts/indexnow_ping.py --send` to notify Bing and other IndexNow engines; it exits non-zero unless the answer is 200 or 202.

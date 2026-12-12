@@ -33,6 +33,8 @@ def package_tool(context, directory, extra):
         "Keep the folders together. Load a sample or choose your own files to begin.\n"
         "The tool processes files offline. Internal, non-commercial evaluation is free.\n"
         "A valid standard Polar license key grants one non-transferable commercial seat.\n"
+        "Downloads made without a license carry an evaluation mark. Paste your key into the tool's License panel to remove it;\n"
+        "the check needs an internet connection and sends only the key to Polar.\n"
         "Agency and Campus use follow the named operators and scope in a separately accepted written agreement.\n"
         "See LICENSE.txt for the software license terms.\n"
         "Support: support@rhemahq.com\n"

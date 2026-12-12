@@ -45,6 +45,26 @@
 .bench-table th { background: #eaf0e5; font-weight: 650; white-space: nowrap; }
 .bench-table td.num { text-align: right; }
 .bench-table tr:last-child td { border-bottom: 0; }
+.bench-license { padding: clamp(.9rem, 2.3vw, 1.45rem); border-top: 1px solid var(--line); }
+.bench-license-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: .3rem .8rem; }
+.bench-license-head h4 { color: var(--ink); font-size: .9rem; font-weight: 700; }
+.bench-license-state { color: var(--muted); font-size: .83rem; }
+.bench-license-state[data-licensed="true"] { color: var(--green); font-weight: 650; }
+.bench-license-form { display: grid; gap: .3rem; max-width: 42rem; margin-top: .65rem; font-size: .85rem; }
+.bench-license-row { display: flex; flex-wrap: wrap; gap: .4rem; }
+.bench-license-row input {
+  flex: 1 1 16rem;
+  min-width: 0;
+  min-height: 40px;
+  padding-inline: .5rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: 400 .8rem/1.4 var(--mono);
+}
+.bench-license-row input:focus-visible { outline: 2px solid #387454; outline-offset: 2px; }
+.bench-license .text-link, .bench-license-note .text-link { font-size: inherit; white-space: nowrap; }
+.bench-license-note { margin-top: .5rem; color: var(--muted); font-size: .83rem; overflow-wrap: anywhere; }
 
 .tool-page main { min-height: 65vh; padding-block: clamp(2rem, 6vw, 4.75rem); }
 .tool-page h1 { font-size: clamp(3.1rem, 7vw, 5.6rem); }
