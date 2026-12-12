@@ -46,6 +46,11 @@
   text-decoration: none;
 }
 .page-content .cta:hover { background: var(--wash); }
+.page-content .key-list { display: grid; gap: .6rem; margin: .8rem 0; padding: 0; list-style: none; }
+.page-content .key-list li { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; }
+.page-content .key-list .key-label { font-weight: 650; }
+.page-content .key-list code { font-size: .95em; user-select: all; }
+.page-content button.cta { cursor: pointer; }
 .page-content .cta.solid { color: #f8faf2; background: var(--green); border-color: var(--green); }
 .page-content .cta.solid:hover { background: var(--green-dark); }
 .page-content .note { margin-block: 1.25rem; border-inline-start: 2px solid #8da58e; padding-inline-start: .78rem; color: var(--muted); font-size: .88rem; }

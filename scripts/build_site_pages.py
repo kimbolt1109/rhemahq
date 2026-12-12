@@ -33,7 +33,7 @@ TPL = Template("""<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="$title">
 <meta name="twitter:description" content="$desc">
-<meta name="twitter:image" content="$og_image">
+<meta name="twitter:image" content="$og_image">$head_first
 <!-- Privacy-friendly analytics by Plausible -->
 <script async src="https://plausible.io/js/pa-DQwO4r3loK1DPy8YgeXlG.js"></script>
 <script>
@@ -196,7 +196,7 @@ def faq_jsonld(pairs):
 SECTIONS = {"guides": "Guides", "apps": "Apps"}
 
 
-def emit(rel: str, title: str, desc: str, body: str, *, indexable: bool = True, extra_head: str = "", track: bool = False, og_type: str = "website", og_image: str = f"{BASE}/assets/archive-cover.webp"):
+def emit(rel: str, title: str, desc: str, body: str, *, indexable: bool = True, extra_head: str = "", head_first: str = "", track: bool = False, og_type: str = "website", og_image: str = f"{BASE}/assets/archive-cover.webp"):
     path = SITE / rel
     depth = rel.count("/")
     root_href = "../" * depth if depth else "./"
@@ -218,6 +218,7 @@ def emit(rel: str, title: str, desc: str, body: str, *, indexable: bool = True, 
         guide_current=' aria-current="page"' if rel == "guides/index.html" else "",
         apps_current=' aria-current="page"' if rel == "apps/index.html" else "",
         extra_head=("" if indexable else '<meta name="robots" content="noindex, follow">') + extra_head,
+        head_first=("\n" + head_first if head_first else ""),
         breadcrumb=breadcrumb, body=body.strip(),
     )
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -270,6 +271,7 @@ emit("privacy.html", "Privacy — Sync Sanctuary", "What rhemahq.com and the Syn
 <tr><td>Interaction events</td><td class="state">Counted, cookieless</td><td>Sent to Plausible Analytics (plausible.io) as page path, product and link only — never file names or file contents</td></tr>
 <tr><td>Request metadata (IP address, user agent)</td><td class="state">Logged by hosts</td><td>GitHub Pages serves the site; jsDelivr serves the homepage's optional 3D renderer</td></tr>
 <tr><td>License key you enter in a tool</td><td class="state">Sent to Polar</td><td>Polar checks that the key is valid; a valid key is re-checked at most once a day. Your files never leave the device</td></tr>
+<tr><td>License key shown after checkout</td><td class="state none">Not collected</td><td>Your browser reads it from Polar with the one-hour session Polar adds to the return address. The session is removed from the address before analytics loads; neither it nor the key is stored or sent to us</td></tr>
 <tr><td>Billing and payment details</td><td class="state">Collected by Polar</td><td>To process the order, calculate tax and issue receipts and invoices</td></tr>
 <tr><td>Order details and contact email</td><td class="state">Shared with us</td><td>We receive them from Polar for support and license delivery</td></tr>
 <tr><td>Support emails</td><td class="state">Kept by us</td><td>To answer you and improve the product. Never sold or shared; deleted on request</td></tr>
@@ -329,13 +331,33 @@ emit("terms.html", "Terms — Sync Sanctuary", "Browser-tool licenses, Galley St
 """)
 
 # ---------------------------------------------------------------- post-checkout
+# Polar sends the buyer back with customer_session_token in the address. This runs
+# before the analytics script so the token is gone from the address by then;
+# src/thanks.js picks it up, shows the key and forgets it.
+SESSION_HANDOFF = """<script id="session-handoff">
+(function () {
+  var url = new URL(location.href);
+  var token = url.searchParams.get("customer_session_token");
+  if (token === null) return;
+  url.searchParams.delete("customer_session_token");
+  history.replaceState(null, "", url.pathname + url.search + url.hash);
+  if (/^polar_cst_[A-Za-z0-9_-]{8,256}$/.test(token)) window.__polarSession = token;
+})();
+</script>"""
+
 emit("thanks.html", "After checkout — Sync Sanctuary", "Find your Polar receipt and license and download the Sync Sanctuary tools.", f"""
 <p class="kicker">After checkout</p>
 <h1>Your receipt and license</h1>
-<p class="lede">After paying for a browser-tool license through Polar, check your order email for the receipt and license details.</p>
+<p class="lede">Thank you. Right after checkout your license key appears on this page. Later you find it in your Polar customer portal.</p>
+<div class="card" id="keys" hidden>
+<h2>Your license key</h2>
+<p id="keys-status" role="status">Loading your key from Polar…</p>
+<ul id="keys-list" class="key-list"></ul>
+<p class="note">The key is shown on this visit only and is not stored by this site. It stays in your Polar customer portal.</p>
+</div>
 <div class="card" id="pro">
 <h2>Bought Sync Sanctuary Pro?</h2>
-<p>Your license key is on your Polar receipt page and in the receipt email from Polar.</p>
+<p>Your license key is shown above right after checkout, and in your Polar customer portal at any time.</p>
 <ol>
 <li>Open any Sync Sanctuary app.</li>
 <li>Open its upgrade or license panel. In Workbook Inspector for XLSX, run the command <strong>Workbook Inspector: Enter License Key</strong>.</li>
@@ -347,18 +369,19 @@ emit("thanks.html", "After checkout — Sync Sanctuary", "Find your Polar receip
 <h2>Find your order</h2>
 <ol>
 <li>Look for the receipt email from Polar. Check your spam folder if it hasn't arrived.</li>
-<li>Use the customer portal link in your receipt to manage billing, invoices or subscriptions.</li>
+<li>Press <strong>Access purchase</strong> in that email to open your Polar customer portal, where you manage billing, invoices or subscriptions.</li>
 <li>For help finding an order, email <a href="mailto:{SUPPORT}">{SUPPORT}</a> with your checkout reference.</li>
 </ol>
 <h2>Can't find your key or receipt?</h2>
-<p>Your license key and receipts live in the Polar customer portal. This page can't confirm payment, and your key is not shown here.</p>
+<p>Your license key and receipts live in the Polar customer portal. This page shows the key only when you arrive from checkout, and it can't confirm payment.</p>
 <ol>
-<li>Check your inbox and spam folder for the Polar receipt email. Its portal link signs you in to the portal: enter your purchase email and Polar sends a 6-digit code valid for 30 minutes.</li>
+<li>Check your inbox and spam folder for the Polar receipt email and press <strong>Access purchase</strong>. It opens the portal already signed in.</li>
 <li>In the portal, <strong>Overview</strong> shows your license key and <strong>Orders</strong> shows your receipts and invoices.</li>
+<li>No email? Open the portal with the button below and sign in with your purchase email; Polar emails you a code. If the sign-in says "Verification failed", Polar's bot check did not load: turn off content blockers for polar.sh or use another browser.</li>
 <li>Paste the key into the <strong>License</strong> panel in Fulfillment Ledger or {LEARNING_NAME} to remove the evaluation mark from your downloads. Keys for Sync Sanctuary Pro apps are entered inside those apps, not here.</li>
 <li>Still stuck? Email <a id="support-mail" href="mailto:{SUPPORT}?subject=Help%20finding%20my%20license%20key&body=Purchase%20email%3A%20%0A%0ACheckout%20reference%3A%20">{SUPPORT}</a> with your purchase email and the checkout reference below.</li>
 </ol>
-<p class="page-actions"><a class="cta solid" href="https://polar.sh/syncsanctuary/portal">Open your Polar customer portal</a></p>
+<p class="page-actions"><a class="cta solid" id="portal-link" href="https://polar.sh/syncsanctuary/portal">Open your Polar customer portal</a></p>
 <p class="note" id="ref-note" hidden>Checkout reference <code id="ref"></code></p>
 </div>
 <h2>Downloads</h2>
@@ -378,7 +401,8 @@ if (reference) {{
   if (supportMail) supportMail.href += encodeURIComponent(clean);
 }}
 </script>
-""", indexable=False, track=True)
+<script type="module" src="./src/thanks.js"></script>
+""", indexable=False, track=True, head_first=SESSION_HANDOFF)
 
 # ---------------------------------------------------------------- procurement
 emit("procurement.html", f"Institutional procurement — {LEARNING_OFFER['name']}", "Annual seat licensing, campus software quotes, tested Moodle versions and institutional purchase requirements.", f"""
