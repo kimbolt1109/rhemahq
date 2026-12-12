@@ -27,7 +27,7 @@ TPL = Template("""<!doctype html>
 <meta property="og:title" content="$title">
 <meta property="og:description" content="$desc">
 <meta property="og:url" content="$canonical">
-<meta property="og:type" content="website">
+<meta property="og:type" content="$og_type">
 <meta property="og:image" content="https://rhemahq.com/assets/archive-cover.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="$title">
@@ -69,7 +69,7 @@ $breadcrumb$body
     <p>© 2026 Sync Sanctuary</p>
   </div>
 </footer>
-</body>
+$track_script</body>
 </html>
 """)
 
@@ -83,6 +83,7 @@ GUIDE_ABOUT = {
     "ojs-35-galley-production.html": "OJS Galley Studio",
     "ojs-35-galley-validation-checklist.html": "OJS Galley Studio",
     "3pl-reconciliation-comparison.html": "Fulfillment Ledger",
+    "ledger-sample-packet.html": "Fulfillment Ledger",
 }
 
 # Visible FAQ text per guide (must match page body verbatim; schema mirrors it).
@@ -103,10 +104,33 @@ GUIDE_FAQ = {
         ("Which OJS version was this workflow verified on?",
          "On a disposable OJS 3.5.0.4 installation; the live guide records 3.5.0-6 as the current 3.5 line (released 2026-11-01), so re-run the sample fixture on your exact version before relying on it."),
     ],
+    "ledger-sample-packet.html": [
+        ("Are the USD and EUR amounts in the sample packet netted together?",
+         "No. Currencies are never netted together: November 2026 stays as USD 8.00 and EUR 11.11 in separate rows, never as one combined total."),
+        ("Are the two credits in the packet kept with their sign?",
+         "Yes. The October credit of −0.75 USD and the November credit of −2.00 USD are retained as negative amounts, not dropped, zeroed, or converted to absolute values."),
+        ("Do the files I open in Fulfillment Ledger get uploaded?",
+         "No. The browser tools process files on your device and are not uploaded; an offline ZIP is also available for evaluation before buying."),
+    ],
 }
 
 
-def article_jsonld(headline, desc, canonical, about):
+# First-publication dates per guide file: the site-repo commit that first
+# added the generated page (75e3549 2026-11-23; 2918ce5 2026-12-09).
+# Guides absent here fall back to their LASTMOD date (dateModified).
+# Never derive these from the build date.
+GUIDE_PUBLISHED = {
+    "moodle-merge-multiple-xml.html": "2026-11-23",
+    "moodle-import-verification.html": "2026-11-23",
+    "fulfyld-bdr-reconciliation.html": "2026-11-23",
+    "ojs-35-galley-production.html": "2026-11-23",
+    "3pl-reconciliation-comparison.html": "2026-11-23",
+    "moodle-duplicate-id-troubleshooting.html": "2026-12-09",
+    "ojs-35-galley-validation-checklist.html": "2026-12-09",
+}
+
+
+def article_jsonld(headline, desc, canonical, about, published=None, modified=None):
     data = {
         "@context": "https://schema.org",
         "@type": "TechArticle",
@@ -120,6 +144,36 @@ def article_jsonld(headline, desc, canonical, about):
         "author": {"@id": f"{BASE}/#organization"},
         "publisher": {"@id": f"{BASE}/#organization"},
         "isPartOf": {"@id": f"{BASE}/#website"},
+    }
+    if published:
+        data["datePublished"] = published
+    if modified:
+        data["dateModified"] = modified
+    return '<script type="application/ld+json">\n' + json.dumps(data, indent=2) + "\n</script>"
+
+
+def breadcrumb_jsonld(items):
+    data = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": name, "item": url}
+            for i, (name, url) in enumerate(items)
+        ],
+    }
+    return '<script type="application/ld+json">\n' + json.dumps(data, indent=2) + "\n</script>"
+
+
+def itemlist_jsonld(guides):
+    data = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "numberOfItems": len(guides),
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": title,
+             "url": f"{BASE}/guides/{rel}"}
+            for i, (rel, title, *_rest) in enumerate(guides)
+        ],
     }
     return '<script type="application/ld+json">\n' + json.dumps(data, indent=2) + "\n</script>"
 
@@ -137,7 +191,7 @@ def faq_jsonld(pairs):
     return '<script type="application/ld+json">\n' + json.dumps(data, indent=2) + "\n</script>"
 
 
-def emit(rel: str, title: str, desc: str, body: str, *, indexable: bool = True, extra_head: str = ""):
+def emit(rel: str, title: str, desc: str, body: str, *, indexable: bool = True, extra_head: str = "", track: bool = False, og_type: str = "website"):
     path = SITE / rel
     depth = rel.count("/")
     root_href = "../" * depth if depth else "./"
@@ -145,10 +199,15 @@ def emit(rel: str, title: str, desc: str, body: str, *, indexable: bool = True, 
     canonical_path = "guides/" if rel == "guides/index.html" else rel
     breadcrumb = ""
     if depth and rel != "guides/index.html":
-        breadcrumb = '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">← All guides</a></nav>\n'
+        label = escape(title.split(" — ")[0])
+        breadcrumb = (f'<nav class="breadcrumb" aria-label="Breadcrumb">'
+                      f'<a href="{root_href}">Home</a> / <a href="./">Guides</a> / '
+                      f'<span aria-current="page">{label}</span></nav>\n')
     html = TPL.substitute(
         title=escape(title), desc=escape(desc), canonical=BASE + "/" + canonical_path,
+        og_type=og_type,
         root_href=root_href, guides_href=guides_href,
+        track_script=(f'<script type="module" src="{root_href}src/track.js"></script>\n' if track else ""),
         guide_current=' aria-current="page"' if rel == "guides/index.html" else "",
         extra_head=("" if indexable else '<meta name="robots" content="noindex, follow">') + extra_head,
         breadcrumb=breadcrumb, body=body.strip(),
@@ -237,7 +296,7 @@ emit("terms.html", "Terms — Sync Sanctuary", "Browser-tool licenses, Galley St
 <h2>Software licenses</h2>
 <ul>
 <li><strong>Fulfillment Ledger and {LEARNING_NAME}.</strong> Internal, non-commercial evaluation is free. A valid standard license key grants one non-transferable commercial seat.</li>
-<li><strong>Agency and Campus software quotes.</strong> A separately accepted agreement covers the licensee, each named operator, authorized client workflows or the named campus, the billing term and payment method. The licensee runs the software locally with authorized files. Rhema's production services follow their own written scope.</li>
+<li><strong>Agency and Campus software quotes.</strong> A separately accepted agreement covers the licensee, each named operator, authorized client workflows or the named campus, the billing term and payment method. The licensee runs the software locally with authorized files. Sync Sanctuary's production services follow their own written scope.</li>
 <li><strong>OJS Galley Studio.</strong> The included <code>LICENSE.txt</code> sets out the GNU GPL version 3 terms for the covered files. Any production or support engagement has its own written scope.</li>
 </ul>
 <h2>What the tools do and do not do</h2>
@@ -282,9 +341,9 @@ emit("thanks.html", "After checkout — Sync Sanctuary", "Find your Polar receip
 </div>
 <h2>Downloads</h2>
 <p class="page-actions">
-<a class="cta" href="./tools/ojs-galley-studio.zip" download>OJS Galley Studio</a>
-<a class="cta" href="./tools/fulfillment-ledger.zip" download>Fulfillment Ledger</a>
-<a class="cta" href="./tools/moodle-release-pack.zip" download>{LEARNING_NAME}</a>
+<a class="cta" href="./tools/ojs-galley-studio.zip" download data-track="eval_download" data-product="n13">OJS Galley Studio</a>
+<a class="cta" href="./tools/fulfillment-ledger.zip" download data-track="eval_download" data-product="n27">Fulfillment Ledger</a>
+<a class="cta" href="./tools/moodle-release-pack.zip" download data-track="eval_download" data-product="n31">{LEARNING_NAME}</a>
 </p>
 <p class="note">Extract the ZIP and follow the included instructions. Each download contains its software license.</p>
 <script>
@@ -297,7 +356,7 @@ if (reference) {{
   if (supportMail) supportMail.href += encodeURIComponent(clean);
 }}
 </script>
-""", indexable=False)
+""", indexable=False, track=True)
 
 # ---------------------------------------------------------------- procurement
 emit("procurement.html", f"Institutional procurement — {LEARNING_OFFER['name']}", "Annual seat licensing, campus software quotes, tested Moodle versions and institutional purchase requirements.", f"""
@@ -336,7 +395,7 @@ emit("procurement.html", f"Institutional procurement — {LEARNING_OFFER['name']
 <h2>Evaluation before purchase</h2>
 <p>Open the <a href="./moodle-release-pack/#release">browser demo</a> with a representative exported bank to check the merge and receipt before purchasing.</p>
 <div class="note">Sync Sanctuary · rhemahq.com · {TODAY}. Purchases governed by Polar buyer terms; product license in the download's LICENSE.txt.</div>
-""")
+""", track=True)
 
 # ---------------------------------------------------------------- services
 emit("services.html", "Production services — Sync Sanctuary", "Discuss a scoped invoice handoff, journal galley pack or assessment bank release.", f"""
@@ -400,7 +459,7 @@ GUIDES = [
 <div class="card">
 <h3>Do it with the tool</h3>
 <p>The <strong>{LEARNING_NAME}</strong> does the merge, the duplicate rejection and the receipt in your browser — nothing uploaded. Free evaluation; commercial use via a Polar license key. Verified by native import and round-trip on Moodle 4.5.16 LTS, 5.2.5 and 5.3.1, including cloze subquestions, embedded files and teacher/student import permissions.</p>
-<p class="page-actions"><a class="cta solid" href="../#demos">Run the free demo</a><a class="cta" href="../moodle-release-pack/">Explore Assessment Release Pack</a><a class="cta" href="../tools/moodle/index.html">Open the tool</a><a class="cta" href="../procurement.html">Procurement one-pager</a><a class="cta" href="mailto:{SUPPORT}?subject=Synthetic%20sample%20packet%20request%20%E2%80%94%20Assessment%20Release%20Pack">Request the synthetic sample packet</a></p>
+<p class="page-actions"><a class="cta solid" href="../#demos" data-track="guide_product_click" data-product="n31">Run the free demo</a><a class="cta" href="../moodle-release-pack/" data-track="guide_product_click" data-product="n31">Explore Assessment Release Pack</a><a class="cta" href="../tools/moodle/index.html" data-track="guide_product_click" data-product="n31">Open the tool</a><a class="cta" href="../procurement.html" data-track="guide_product_click" data-product="n31">Procurement one-pager</a><a class="cta" href="mailto:{SUPPORT}?subject=Synthetic%20sample%20packet%20request%20%E2%80%94%20Assessment%20Release%20Pack" data-track="sample_packet_request" data-product="n31">Request the synthetic sample packet</a></p>
 </div>
 <h2>Limits</h2>
 <p>The merge preserves what you supplied; it does not author, regrade or approve questions. Import capability still depends on your role (editing teacher or above). The free WordTable plugin covers Word-table input but its published support stops at Moodle 5.0; native XML merge is a different job.</p>
@@ -433,7 +492,7 @@ GUIDES = [
 <div class="card">
 <h3>Do it with the tool</h3>
 <p>The <strong>{LEARNING_NAME}</strong> emits the merged import file and this receipt together, rejects duplicate <code>(category, id)</code> pairs, and preserves embedded files. The identical contract was verified natively on Moodle 4.5.16 LTS, 5.2.5 and 5.3.1: seven questions, six types, category split, cloze fields, four embedded attachments, teacher import and student denial.</p>
-<p class="page-actions"><a class="cta solid" href="../#demos">Run the free demo</a><a class="cta" href="../moodle-release-pack/">Explore Assessment Release Pack</a><a class="cta" href="../tools/moodle/index.html">Open the tool</a><a class="cta" href="mailto:{SUPPORT}?subject=Synthetic%20sample%20packet%20request%20%E2%80%94%20Assessment%20Release%20Pack">Request the synthetic sample packet</a></p>
+<p class="page-actions"><a class="cta solid" href="../#demos" data-track="guide_product_click" data-product="n31">Run the free demo</a><a class="cta" href="../moodle-release-pack/" data-track="guide_product_click" data-product="n31">Explore Assessment Release Pack</a><a class="cta" href="../tools/moodle/index.html" data-track="guide_product_click" data-product="n31">Open the tool</a><a class="cta" href="mailto:{SUPPORT}?subject=Synthetic%20sample%20packet%20request%20%E2%80%94%20Assessment%20Release%20Pack" data-track="sample_packet_request" data-product="n31">Request the synthetic sample packet</a></p>
 </div>
 <h2>Limits</h2>
 <p>Verification proves the bytes and settings you supplied survived. It does not prove the questions are pedagogically sound, correctly keyed, or approved for release — those remain the institution's decisions.</p>
@@ -471,7 +530,7 @@ GUIDES = [
 <div class="card">
 <h3>Do it with the tool</h3>
 <p>Open the original export in <strong>Fulfillment Ledger</strong>. If the headers differ from its standard columns, use the column-matching dialog. Check which source columns represent the date, service type and signed total. Set a provider or currency for the sheet only after checking the invoice. The workbook records the selected file's original checksum and source positions.</p>
-<p class="page-actions"><a class="cta solid" href="../#demos">Run the free demo</a><a class="cta" href="../fulfillment-ledger/">Explore Fulfillment Ledger</a><a class="cta" href="../tools/ledger/index.html">Open the tool</a><a class="cta" href="./3pl-reconciliation-comparison.html">Compare the options</a><a class="cta" href="mailto:support@rhemahq.com?subject=Synthetic%20sample%20packet%20request%20%E2%80%94%20Fulfillment%20Ledger">Request the synthetic sample packet</a></p>
+<p class="page-actions"><a class="cta solid" href="../#demos" data-track="guide_product_click" data-product="n27">Run the free demo</a><a class="cta" href="../fulfillment-ledger/" data-track="guide_product_click" data-product="n27">Explore Fulfillment Ledger</a><a class="cta" href="../tools/ledger/index.html" data-track="guide_product_click" data-product="n27">Open the tool</a><a class="cta" href="./3pl-reconciliation-comparison.html" data-track="guide_product_click" data-product="n27">Compare the options</a><a class="cta" href="mailto:support@rhemahq.com?subject=Synthetic%20sample%20packet%20request%20%E2%80%94%20Fulfillment%20Ledger" data-track="sample_packet_request" data-product="n27">Request the synthetic sample packet</a></p>
 </div>
 <p class="note">Source: <a href="https://www.fulfyld.com/docs/download-review-excel-billing-detail-reports/">Fulfyld — download &amp; review Excel billing detail reports</a> (opened 2026-11-22). Exact fee-label column to be confirmed against a customer-authorized export. </p>
 """),
@@ -501,7 +560,7 @@ GUIDES = [
 <div class="card">
 <h3>Verified, not asserted</h3>
 <p>This pipeline was executed end-to-end on a disposable <strong>OJS 3.5.0.4</strong> installation: a generated DOCX produced PDF, HTML and JATS; the JATS passed the official Publishing 1.2 MathML2 DTD; all three galleys registered natively on one draft with the PNG associated as a dependent file; MIME types matched and all four files matched their original SHA-256 in OJS private storage.</p>
-<p class="page-actions"><a class="cta solid" href="../tools/ojs-galley-studio.zip">Download the GPLv3 release</a><a class="cta" href="../services.html">Ask about production help</a></p>
+<p class="page-actions"><a class="cta solid" href="../tools/ojs-galley-studio.zip" data-track="guide_product_click" data-product="n13">Download the GPLv3 release</a><a class="cta" href="../ojs-galley-studio/" data-track="guide_product_click" data-product="n13">Explore Galley Studio</a><a class="cta" href="../services.html" data-track="guide_product_click" data-product="n13">Ask about production help</a></p>
 </div>
 <h2>Honest limits</h2>
 <ul>
@@ -541,13 +600,13 @@ GUIDES = [
 <div class="card">
 <h3>Try before you buy</h3>
 <p>Free evaluation download and a live browser demo with a synthetic sample — run your own export through it, nothing uploaded.</p>
-<p class="page-actions"><a class="cta solid" href="../#demos">Run the free demo</a><a class="cta" href="../fulfillment-ledger/">Explore Fulfillment Ledger</a><a class="cta" href="../tools/ledger/index.html">Open the tool</a><a class="cta" href="./fulfyld-bdr-reconciliation.html">Fulfyld BDR guide</a><a class="cta" href="mailto:support@rhemahq.com?subject=Synthetic%20sample%20packet%20request%20%E2%80%94%20Fulfillment%20Ledger">Request the synthetic sample packet</a></p>
+<p class="page-actions"><a class="cta solid" href="../#demos" data-track="guide_product_click" data-product="n27">Run the free demo</a><a class="cta" href="../fulfillment-ledger/" data-track="guide_product_click" data-product="n27">Explore Fulfillment Ledger</a><a class="cta" href="../tools/ledger/index.html" data-track="guide_product_click" data-product="n27">Open the tool</a><a class="cta" href="./fulfyld-bdr-reconciliation.html" data-track="guide_product_click" data-product="n27">Fulfyld BDR guide</a><a class="cta" href="mailto:support@rhemahq.com?subject=Synthetic%20sample%20packet%20request%20%E2%80%94%20Fulfillment%20Ledger" data-track="sample_packet_request" data-product="n27">Request the synthetic sample packet</a></p>
 </div>
 <p class="note">Sources opened 2026-11-22: <a href="https://www.cartwrightlabs.com/shipbob-billing-audit/">cartwrightlabs.com</a>, <a href="https://wareaudit.com/">wareaudit.com</a>, <a href="https://www.sku.io/pricing/">sku.io/pricing</a>. Cartwright was in private pilot at reading time. Update 2026-12-09: Cartwright terms now state pilot continuation is arranged directly, not billed through Shopify; two newer Shopify apps (FeeCatch free, WarehouseAudit $75/mo, both 0 reviews at check) are not evaluated in this comparison. </p>
 """),
     ("moodle-duplicate-id-troubleshooting.html", "Fix duplicate question IDs when merging Moodle XML banks",
      "Troubleshooting checklist: find duplicate (category, id) pairs across exported Moodle XML banks by source line and SHA-256 receipt, resolve them before one import, and prove per-category counts.",
-     "Fix duplicate (category, id) pairs before merging Moodle XML banks: locate them by source line, resolve collisions, re-emit categories, and prove counts with a receipt.", """
+     "Fix duplicate (category, id) pairs before merging Moodle XML banks: locate collisions by source line, resolve them, and prove counts with a receipt.", """
 <p class="kicker">Guide · Moodle question banks</p>
 <h1>Fix duplicate question IDs when merging Moodle XML banks</h1>
 <p class="lede">A duplicate question ID is the same (category, id) pair appearing twice: the same id in two different categories is not a duplicate, but the same id twice in one category must be resolved before import, because a merge must reject it rather than silently overwrite a question.</p>
@@ -595,12 +654,12 @@ GUIDES = [
 <div class="card">
 <h3>Run the checker free</h3>
 <p>Assessment Release Pack merges exported banks on your device and emits the per-question receipt used above. Evaluate free before buying.</p>
-<p class="page-actions"><a class="cta solid" href="../moodle-release-pack/">Explore Assessment Release Pack</a><a class="cta" href="../tools/moodle/index.html">Open the tool</a><a class="cta" href="./moodle-merge-multiple-xml.html">Merge guide</a><a class="cta" href="mailto:support@rhemahq.com?subject=Synthetic%20sample%20packet%20request%20%E2%80%94%20Assessment%20Release%20Pack">Request the synthetic sample packet</a></p>
+<p class="page-actions"><a class="cta solid" href="../moodle-release-pack/" data-track="guide_product_click" data-product="n31">Explore Assessment Release Pack</a><a class="cta" href="../tools/moodle/index.html" data-track="guide_product_click" data-product="n31">Open the tool</a><a class="cta" href="./moodle-merge-multiple-xml.html" data-track="guide_product_click" data-product="n31">Merge guide</a><a class="cta" href="mailto:support@rhemahq.com?subject=Synthetic%20sample%20packet%20request%20%E2%80%94%20Assessment%20Release%20Pack" data-track="sample_packet_request" data-product="n31">Request the synthetic sample packet</a></p>
 </div>
 """),
     ("ojs-35-galley-validation-checklist.html", "Word to PDF + HTML + JATS for OJS 3.5: validation checklist",
      "Pass/fail checks before registering galleys in OJS 3.5: title, author, date, abstract, journal and volume/issue agree across PDF, HTML and JATS Publishing 1.2; the JATS passes the official DTD; MIME types and SHA-256 still match after registration — worked on the synthetic sample.",
-     "Validate Word-to-PDF, HTML and JATS galleys for OJS 3.5 before registration: cross-format metadata and section checks, JATS Publishing 1.2 DTD validation, and SHA-256 verification.", """
+     "Validate Word-to-PDF, HTML and JATS galleys for OJS 3.5 before registration: metadata checks, JATS Publishing 1.2 DTD validation, and SHA-256 checks.", """
 <p class="kicker">Guide · Journal production</p>
 <h1>Word to PDF, HTML and JATS for OJS 3.5: a validation checklist</h1>
 <p class="lede">A valid OJS 3.5 galley pack is one accepted DOCX plus its metadata record producing three files — a print PDF, standalone HTML, and JATS Publishing 1.2 XML — whose article title, author, sections, and journal metadata agree across all three formats, whose JATS passes the official Publishing 1.2 DTD, and whose SHA-256 checksums still match the registered files in OJS.</p>
@@ -652,19 +711,119 @@ GUIDES = [
 <div class="card">
 <h3>Download the free release</h3>
 <p>OJS Galley Studio is a free GPLv3 download that processes files locally. Production help is available by written scope.</p>
-<p class="page-actions"><a class="cta solid" href="../tools/ojs-galley-studio.zip">Download the GPLv3 release</a><a class="cta" href="../ojs-galley-studio/">Explore Galley Studio</a><a class="cta" href="./ojs-35-galley-production.html">Production guide</a></p>
+<p class="page-actions"><a class="cta solid" href="../tools/ojs-galley-studio.zip" data-track="guide_product_click" data-product="n13">Download the GPLv3 release</a><a class="cta" href="../ojs-galley-studio/" data-track="guide_product_click" data-product="n13">Explore Galley Studio</a><a class="cta" href="./ojs-35-galley-production.html" data-track="guide_product_click" data-product="n13">Production guide</a></p>
 </div>
 <p class="note">Sources: <a href="https://docs.pkp.sfu.ca/learning-ojs/en/production">PKP production guide</a>, <a href="https://public.nlm.nih.gov/projects/jats/publishing/1.2/">JATS Publishing 1.2 DTD</a>, <a href="https://pkp.sfu.ca/2026/05/26/ojs-3-6-bringing-manuscript-editing-and-production-under-one-roof/">PKP’s OJS 3.6 production plan</a>, and <a href="https://pkp.sfu.ca/software/ojs/download/">OJS download page</a>.</p>
 """),
+    ("ledger-sample-packet.html", "Run the Ledger sample packet: two CSVs to a signed rollup",
+     "Run the synthetic Fulfillment Ledger sample packet end to end: map Posting Date, Service, Signed Amount and Bill Currency in two CSVs, keep credits signed, never net USD with EUR, and check October 2026 USD 9.20, November 2026 USD 8.00 and November 2026 EUR 11.11 against six source references.",
+     "Run the synthetic Ledger sample packet: map the four columns in two CSVs, keep credits signed, keep currencies separate, and verify six source references.", """
+<p class="kicker">Guide · 3PL finance ops</p>
+<h1>Run the Ledger sample packet: two CSVs to a signed rollup</h1>
+<p class="lede">Two synthetic CSVs — October and November 2026, three data rows each — should roll up by month and currency to <strong>October 2026 USD 9.20</strong>, <strong>November 2026 USD 8.00</strong> and <strong>November 2026 EUR 11.11</strong>, with six source references kept behind the totals. If your run lands anywhere else, the tables below tell you which mapping or sign went wrong.</p>
+<p>The packet is synthetic evaluation material, sent after you confirm in writing that it will be run as synthetic files only — please do not send real ledgers by email. This walkthrough uses the same two files, the free browser tool, and the expected values below, so you can reproduce the whole run before buying.</p>
+<h2>Freeze the expected values first</h2>
+<p>Independently re-summed from the CSVs (signed amounts grouped by currency — currencies are never netted together):</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Expected sample totals"><table>
+<tr><th>Month</th><th>Currency</th><th>Signed rows</th><th>Net</th></tr>
+<tr><td>October 2026</td><td>USD</td><td>9.75, −0.75, 0.20</td><td><strong>9.20</strong></td></tr>
+<tr><td>November 2026</td><td>USD</td><td>10.00, −2.00</td><td><strong>8.00</strong></td></tr>
+<tr><td>November 2026</td><td>EUR</td><td>11.11</td><td><strong>11.11</strong></td></tr>
+</table></div>
+<p>In minor units, a second way to check: October USD 920, November USD 800, November EUR 1111. The October file contains one blank line after its first data row; it contributes no amount and no source reference, so October still accounts for three references, not four.</p>
+<h2>The walkthrough</h2>
+<ol>
+<li><strong>Select an Agency workflow first.</strong> Open <strong>Agency client workflows</strong>, enter <code>Ledger sample packet</code> in <strong>New client label</strong> and click <strong>Add workflow</strong>, then choose <code>Ledger sample packet</code> in the <strong>Active client workflow</strong> dropdown (if you already created it, just select it). Do this before adding any files: selecting a workflow clears current files and results, and the status line should read "Selected Ledger sample packet." This selection is what produces the month-and-currency totals below — with a workflow selected, the preview is headed "Close review by month and currency"; with <strong>No client</strong> selected, the default Fee rollup groups by provider, currency, month and fee label instead, and will not show the three month totals.</li>
+<li><strong>Add both CSVs</strong> — the October file and the November file, with <strong>Add invoices</strong>. Nothing is uploaded: the browser tools process files on your device.</li>
+<li><strong>Map the columns in each file, and enter the fixed Provider.</strong> When the <strong>Match invoice columns</strong> dialog opens, choose the source column for each field:</li>
+</ol>
+<div class="scroll" tabindex="0" role="region" aria-label="Column mapping"><table>
+<tr><th>CSV column</th><th>Ledger field</th></tr>
+<tr><td>Posting Date</td><td>Date</td></tr>
+<tr><td>Service</td><td>Fee label</td></tr>
+<tr><td>Signed Amount</td><td>Signed total</td></tr>
+<tr><td>Bill Currency</td><td>Currency</td></tr>
+<tr><td>No CSV column — fixed value for the sheet</td><td>Provider — enter <code>Ledger sample packet</code> in <strong>Provider for this sheet</strong></td></tr>
+</table></div>
+<p><strong>Provider is required, and neither CSV has a provider column.</strong> In each file's dialog, leave the <strong>Provider</strong> dropdown on "Use value below" and enter <code>Ledger sample packet</code> in <strong>Provider for this sheet</strong> — the dialog will not read the sheet without a mapped provider column or that fixed value. Leave <strong>Quantity (optional)</strong> and <strong>Unit price (optional)</strong> blank, then click <strong>Read sheet</strong>. Repeat the same mapping and fixed-provider entry for the second file when its dialog opens.</p>
+<p>In the November file, map the <code>Bill Currency</code> column itself rather than entering one fixed currency for the sheet: that file mixes USD rows with an EUR row, and a single fixed currency would mislabel the EUR amount.</p>
+<ol start="4">
+<li><strong>Build and download the workbook.</strong> Click <strong>Build workbook</strong>. The "Close review by month and currency" preview should read: October 2026 USD 9.20, November 2026 USD 8.00, November 2026 EUR 11.11 — with USD and EUR kept in separate rows, never netted together. Then click <strong>Download XLSX</strong> for the workbook (Fee rollup and Source references sheets, plus the Close review and Close source trace sheets).</li>
+<li><strong>Check the credits kept their sign.</strong> The October credit stays <strong>−0.75 USD</strong> and the November credit stays <strong>−2.00 USD</strong>: negative in the source references and inside the signed totals, not dropped, zeroed, or converted to absolute values.</li>
+<li><strong>Count the source references: six.</strong> One per non-blank data row — three from each file — each keeping its original file and record position with the charge, so every amount in the rollup can be re-opened in the file it came from.</li>
+<li><strong>Re-sum independently if you want proof.</strong> Add the Signed Amount column yourself, per month per currency: 920, 800 and 1111 minor units. Matching those three numbers is the whole acceptance test for this packet.</li>
+</ol>
+<h2>Inputs, outputs, limits</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Inputs and outputs"><table>
+<tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Input</td><td>Two synthetic CSVs (<code>ledger-october.csv</code>, <code>ledger-november.csv</code>), header <code>Posting Date,Service,Signed Amount,Bill Currency</code>, three data rows each</td></tr>
+<tr><td>Output</td><td>A signed rollup by month and currency plus six source references, one per non-blank data row</td></tr>
+<tr><td>Expected totals</td><td>October 2026 USD 9.20; November 2026 USD 8.00; November 2026 EUR 11.11</td></tr>
+<tr><td>Limits</td><td>Consolidates and preserves evidence from what you supplied; it does not decide that a charge is wrong, and it does not make accounting postings or tax decisions — a qualified person approves the result</td></tr>
+</table></div>
+<h2>When the totals don't match</h2>
+<ul>
+<li><strong>Six fee-label rows instead of three month totals</strong> → no Agency workflow was selected: with <strong>No client</strong> in <strong>Active client workflow</strong> the workbook is the default Fee rollup grouped by label. Select a workflow before adding files (selecting one clears files already added, so re-add them).</li>
+<li><strong>The dialog refuses to read a sheet and asks for a provider and currency</strong> → <strong>Provider for this sheet</strong> was left blank and no Provider column was chosen. Enter <code>Ledger sample packet</code> in <strong>Provider for this sheet</strong> and click <strong>Read sheet</strong> again.</li>
+<li><strong>October USD reads 9.95</strong> → the −0.75 credit was dropped or zeroed (9.75 + 0.20).</li>
+<li><strong>October USD reads 10.70</strong> → the credit was converted to an absolute value (9.75 + 0.75 + 0.20).</li>
+<li><strong>November shows one combined figure such as 19.11</strong> → USD and EUR were netted together instead of kept separate (8.00 USD + 11.11 EUR).</li>
+<li><strong>Only five source references</strong> → one file was not read in full; the October blank line is not a data row and should not gain a reference of its own.</li>
+<li><strong>The EUR row is labelled USD</strong> → a fixed sheet currency was entered for the November file instead of mapping its <code>Bill Currency</code> column.</li>
+</ul>
+<h2>FAQ</h2>
+<h3>Are the USD and EUR amounts in the sample packet netted together?</h3>
+<p>No. Currencies are never netted together: November 2026 stays as USD 8.00 and EUR 11.11 in separate rows, never as one combined total.</p>
+<h3>Are the two credits in the packet kept with their sign?</h3>
+<p>Yes. The October credit of −0.75 USD and the November credit of −2.00 USD are retained as negative amounts, not dropped, zeroed, or converted to absolute values.</p>
+<h3>Do the files I open in Fulfillment Ledger get uploaded?</h3>
+<p>No. The browser tools process files on your device and are not uploaded; an offline ZIP is also available for evaluation before buying.</p>
+<p><strong>Honest limits:</strong> this packet proves the rollup arithmetic and the source trail on synthetic files; it does not detect overcharges or decide that a charge is wrong. Disputes still need a human to re-open the source row and make the call.</p>
+<div class="card">
+<h3>Try it with the tool</h3>
+<p>Fulfillment Ledger turns CSV and Excel invoices into a fee rollup where every charge links back to its source file and row. Evaluate free before buying — the browser tools process files on your device and are not uploaded.</p>
+<p class="page-actions"><a class="cta solid" href="../fulfillment-ledger/" data-track="guide_product_click" data-product="n27">Explore Fulfillment Ledger</a><a class="cta" href="../#demos" data-track="guide_product_click" data-product="n27">Run the free demo</a><a class="cta" href="../tools/ledger/index.html" data-track="guide_product_click" data-product="n27">Open the tool</a><a class="cta" href="./fulfyld-bdr-reconciliation.html" data-track="guide_product_click" data-product="n27">Fulfyld BDR guide</a><a class="cta" href="mailto:support@rhemahq.com?subject=Synthetic%20sample%20packet%20request%20%E2%80%94%20Fulfillment%20Ledger" data-track="sample_packet_request" data-product="n27">Request the synthetic sample packet</a></p>
+</div>
+<p class="note">Packet: two synthetic CSVs and a reviewer checklist, sent after you confirm in writing that they will be run as synthetic files only. Please do not send real ledgers by email.</p>
+"""),
 ]
 
+# Frozen last-significant-change date (YYYY-MM-DD) per canonical path.
+# Never derive these from the build date/time, TODAY, or file mtimes:
+# both search engines disregard sitemap-generation stamps. Omit any
+# path not listed. Bump a value only in the same commit that makes a
+# significant change (main content, structured data, or links) to
+# that page - not for template/head-only rebuilds.
+# Defined here (not at the sitemap) so guide article dateModified
+# values come from the same source as sitemap <lastmod>.
+LASTMOD = {
+    "": "2026-12-09",
+    "fulfillment-ledger/": "2026-12-11",
+    "moodle-release-pack/": "2026-12-11",
+    "ojs-galley-studio/": "2026-12-11",
+    "guides/moodle-merge-multiple-xml.html": "2026-12-10",
+    "guides/moodle-import-verification.html": "2026-12-10",
+    "guides/fulfyld-bdr-reconciliation.html": "2026-12-10",
+    "guides/ojs-35-galley-production.html": "2026-12-11",
+    "guides/3pl-reconciliation-comparison.html": "2026-12-10",
+    "guides/moodle-duplicate-id-troubleshooting.html": "2026-12-10",
+    "guides/ojs-35-galley-validation-checklist.html": "2026-12-09",
+    "guides/ledger-sample-packet.html": "2026-12-10",
+}
+
 for rel, title, desc, meta, body in GUIDES:
-    head_extra = article_jsonld(title, meta, f"{BASE}/guides/{rel}",
-                                GUIDE_ABOUT.get(rel, "Sync Sanctuary"))
+    modified = LASTMOD.get("guides/" + rel)
+    published = GUIDE_PUBLISHED.get(rel, modified)
+    canonical = f"{BASE}/guides/{rel}"
+    head_extra = article_jsonld(title, meta, canonical,
+                                GUIDE_ABOUT.get(rel, "Sync Sanctuary"),
+                                published=published, modified=modified)
+    head_extra += "\n" + breadcrumb_jsonld([
+        ("Home", f"{BASE}/"), ("Guides", f"{BASE}/guides/"), (title, canonical)])
     if rel in GUIDE_FAQ:
         head_extra += "\n" + faq_jsonld(GUIDE_FAQ[rel])
     emit("guides/" + rel, title + " — Sync Sanctuary", meta, body,
-         extra_head=head_extra)
+         extra_head=head_extra, track=True, og_type="article")
 
 emit("guides/index.html", "Guides — Sync Sanctuary",
      "Practical, source-cited guides for Moodle question-bank handoffs, OJS galley production and 3PL invoice reconciliation.", """
@@ -679,29 +838,15 @@ emit("guides/index.html", "Guides — Sync Sanctuary",
 <li><a href="./3pl-reconciliation-comparison.html">3PL billing reconciliation: four options compared</a><p>Cartwright, WareAudit, SKU.io and the offline workbook — prices, inputs, evidence, limits.</p></li>
 <li><a href="./moodle-duplicate-id-troubleshooting.html">Fix duplicate question IDs when merging Moodle XML banks</a><p>Find (category, id) collisions by source line, resolve them, and prove counts with a receipt.</p></li>
 <li><a href="./ojs-35-galley-validation-checklist.html">Word to PDF + HTML + JATS for OJS 3.5: validation checklist</a><p>Cross-format metadata checks, JATS DTD validation, and SHA-256 verification before registration.</p></li>
+<li><a href="./ledger-sample-packet.html">Run the Ledger sample packet: two CSVs to a signed rollup</a><p>Map four columns in the October and November CSVs, keep credits signed and currencies separate, and verify six source references.</p></li>
 </ul>
-""" + cta_row("../"))
+""" + cta_row("../"), track=True,
+     extra_head=itemlist_jsonld(GUIDES) + "\n" + breadcrumb_jsonld(
+         [("Home", f"{BASE}/"), ("Guides", f"{BASE}/guides/")]))
 
 # ---------------------------------------------------------------- sitemap / robots
-# Frozen last-significant-change date (YYYY-MM-DD) per canonical path.
-# Never derive these from the build date/time, TODAY, or file mtimes:
-# both search engines disregard sitemap-generation stamps. Omit any
-# path not listed. Bump a value only in the same commit that makes a
-# significant change (main content, structured data, or links) to
-# that page - not for template/head-only rebuilds.
-LASTMOD = {
-    "": "2026-12-09",
-    "fulfillment-ledger/": "2026-12-10",
-    "moodle-release-pack/": "2026-12-10",
-    "ojs-galley-studio/": "2026-12-09",
-    "guides/moodle-merge-multiple-xml.html": "2026-12-10",
-    "guides/moodle-import-verification.html": "2026-12-10",
-    "guides/fulfyld-bdr-reconciliation.html": "2026-12-10",
-    "guides/ojs-35-galley-production.html": "2026-12-09",
-    "guides/3pl-reconciliation-comparison.html": "2026-12-10",
-    "guides/moodle-duplicate-id-troubleshooting.html": "2026-12-10",
-    "guides/ojs-35-galley-validation-checklist.html": "2026-12-09",
-}
+# LASTMOD is defined above the guide-emission loop so guide article
+# dateModified values share the sitemap source.
 product_pages = [json.loads(offer.read_text(encoding="utf-8"))["slug"] + "/"
                  for offer in sorted((SITE / "src/domain").glob("*/offer.json"))]
 pages = ["", *product_pages, *(canonical for _, canonical, indexable in EMITTED if indexable)]

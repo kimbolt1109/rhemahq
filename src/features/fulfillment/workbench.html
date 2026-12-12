@@ -22,9 +22,9 @@
       <div class="bench-input">
         <h4>Input files</h4>
         <div class="bench-actions">
-          <button class="button" type="button" data-sample>Load sample</button>
-          <label class="button file-control">Add invoices<input data-files type="file" multiple accept=".csv,.xlsx,.xls"></label>
-          <button class="button primary" type="button" data-build disabled>Build workbook</button>
+          <button class="button" type="button" data-sample data-track="demo_start" data-product="n27">Load sample</button>
+          <label class="button file-control">Add invoices<input data-files type="file" multiple accept=".csv,.xlsx,.xls" data-track="demo_upload" data-product="n27"></label>
+          <button class="button primary" type="button" data-build disabled data-track="demo_build" data-product="n27">Build workbook</button>
         </div>
         <p class="bench-hint">Add the original export. If headers differ, match the columns in Ledger. Use YYYY-MM-DD or Excel dates and numeric totals. Keep credits negative.</p>
         <p class="bench-status" data-status role="status"></p>
@@ -32,7 +32,7 @@
       <div class="bench-output">
         <div class="output-head">
           <h4>Workbook preview</h4>
-          <button class="button small" type="button" data-download disabled>Download XLSX <span aria-hidden="true">↓</span></button>
+          <button class="button small" type="button" data-download disabled data-track="demo_download" data-track-kind="output" data-product="n27">Download XLSX <span aria-hidden="true">↓</span></button>
         </div>
         <p class="bench-empty" data-empty>The fee rollup and source references will appear here.</p>
         <div class="bench-results" data-results hidden>

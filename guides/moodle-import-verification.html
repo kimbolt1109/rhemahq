@@ -9,7 +9,7 @@
 <meta property="og:title" content="Verify a Moodle question import: counts, categories, checksums — Sync Sanctuary">
 <meta property="og:description" content="How to verify a Moodle question bank import actually preserved every question, category, cloze field and embedded file — with a checksum receipt.">
 <meta property="og:url" content="https://rhemahq.com/guides/moodle-import-verification.html">
-<meta property="og:type" content="website">
+<meta property="og:type" content="article">
 <meta property="og:image" content="https://rhemahq.com/assets/archive-cover.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Verify a Moodle question import: counts, categories, checksums — Sync Sanctuary">
@@ -43,7 +43,35 @@
   },
   "isPartOf": {
     "@id": "https://rhemahq.com/#website"
-  }
+  },
+  "datePublished": "2026-11-23",
+  "dateModified": "2026-12-10"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://rhemahq.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://rhemahq.com/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Verify a Moodle question import: counts, categories, checksums",
+      "item": "https://rhemahq.com/guides/moodle-import-verification.html"
+    }
+  ]
 }
 </script>
 </head>
@@ -61,7 +89,7 @@
   </div>
 </header>
 <main class="container page-content" id="main">
-<nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">← All guides</a></nav>
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="./">Guides</a> / <span aria-current="page">Verify a Moodle question import: counts, categories, checksums</span></nav>
 <p class="kicker">Guide · Moodle</p>
 <h1>Verify a Moodle question import, line by line</h1>
 <p class="lede">"Import successful" is not evidence. Moodle can report success while a category collapsed, a duplicate name overwrote a question, or an embedded file broke. This is a spot-check procedure you can run in ten minutes, and the receipt that makes it mechanical.</p>
@@ -86,7 +114,7 @@
 <div class="card">
 <h3>Do it with the tool</h3>
 <p>The <strong>Assessment Release Pack</strong> emits the merged import file and this receipt together, rejects duplicate <code>(category, id)</code> pairs, and preserves embedded files. The identical contract was verified natively on Moodle 4.5.16 LTS, 5.2.5 and 5.3.1: seven questions, six types, category split, cloze fields, four embedded attachments, teacher import and student denial.</p>
-<p class="page-actions"><a class="cta solid" href="../#demos">Run the free demo</a><a class="cta" href="../moodle-release-pack/">Explore Assessment Release Pack</a><a class="cta" href="../tools/moodle/index.html">Open the tool</a><a class="cta" href="mailto:support@rhemahq.com?subject=Synthetic%20sample%20packet%20request%20%E2%80%94%20Assessment%20Release%20Pack">Request the synthetic sample packet</a></p>
+<p class="page-actions"><a class="cta solid" href="../#demos" data-track="guide_product_click" data-product="n31">Run the free demo</a><a class="cta" href="../moodle-release-pack/" data-track="guide_product_click" data-product="n31">Explore Assessment Release Pack</a><a class="cta" href="../tools/moodle/index.html" data-track="guide_product_click" data-product="n31">Open the tool</a><a class="cta" href="mailto:support@rhemahq.com?subject=Synthetic%20sample%20packet%20request%20%E2%80%94%20Assessment%20Release%20Pack" data-track="sample_packet_request" data-product="n31">Request the synthetic sample packet</a></p>
 </div>
 <h2>Limits</h2>
 <p>Verification proves the bytes and settings you supplied survived. It does not prove the questions are pedagogically sound, correctly keyed, or approved for release — those remain the institution's decisions.</p>
@@ -101,5 +129,6 @@
     <p>© 2026 Sync Sanctuary</p>
   </div>
 </footer>
+<script type="module" src="../src/track.js"></script>
 </body>
 </html>

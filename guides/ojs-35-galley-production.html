@@ -9,7 +9,7 @@
 <meta property="og:title" content="OJS 3.5 galley production: Word to PDF, HTML and JATS — Sync Sanctuary">
 <meta property="og:description" content="OJS 3.5 production workflow guide: DOCX to PDF + HTML + JATS Publishing 1.2 galleys, DTD validation, and native galley registration.">
 <meta property="og:url" content="https://rhemahq.com/guides/ojs-35-galley-production.html">
-<meta property="og:type" content="website">
+<meta property="og:type" content="article">
 <meta property="og:image" content="https://rhemahq.com/assets/archive-cover.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="OJS 3.5 galley production: Word to PDF, HTML and JATS — Sync Sanctuary">
@@ -43,7 +43,35 @@
   },
   "isPartOf": {
     "@id": "https://rhemahq.com/#website"
-  }
+  },
+  "datePublished": "2026-11-23",
+  "dateModified": "2026-12-11"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://rhemahq.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://rhemahq.com/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "OJS 3.5 galley production: Word to PDF, HTML and JATS",
+      "item": "https://rhemahq.com/guides/ojs-35-galley-production.html"
+    }
+  ]
 }
 </script>
 </head>
@@ -61,7 +89,7 @@
   </div>
 </header>
 <main class="container page-content" id="main">
-<nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">← All guides</a></nav>
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="./">Guides</a> / <span aria-current="page">OJS 3.5 galley production: Word to PDF, HTML and JATS</span></nav>
 <p class="kicker">Guide · Scholarly publishing</p>
 <h1>OJS 3.5 galley production: Word → PDF + HTML + JATS</h1>
 <p class="lede">OJS 3.5 is the current LTS line (3.5.0-6, released 2026-11-01). Its production stage expects you to <strong>supply galleys</strong>; it does not typeset your Word manuscript. This guide walks the native workflow and where a local conversion pipeline fits — including the parts that still need a human.</p>
@@ -85,7 +113,7 @@
 <div class="card">
 <h3>Verified, not asserted</h3>
 <p>This pipeline was executed end-to-end on a disposable <strong>OJS 3.5.0.4</strong> installation: a generated DOCX produced PDF, HTML and JATS; the JATS passed the official Publishing 1.2 MathML2 DTD; all three galleys registered natively on one draft with the PNG associated as a dependent file; MIME types matched and all four files matched their original SHA-256 in OJS private storage.</p>
-<p class="page-actions"><a class="cta solid" href="../tools/ojs-galley-studio.zip">Download the GPLv3 release</a><a class="cta" href="../services.html">Ask about production help</a></p>
+<p class="page-actions"><a class="cta solid" href="../tools/ojs-galley-studio.zip" data-track="guide_product_click" data-product="n13">Download the GPLv3 release</a><a class="cta" href="../ojs-galley-studio/" data-track="guide_product_click" data-product="n13">Explore Galley Studio</a><a class="cta" href="../services.html" data-track="guide_product_click" data-product="n13">Ask about production help</a></p>
 </div>
 <h2>Honest limits</h2>
 <ul>
@@ -107,5 +135,6 @@
     <p>© 2026 Sync Sanctuary</p>
   </div>
 </footer>
+<script type="module" src="../src/track.js"></script>
 </body>
 </html>

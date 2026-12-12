@@ -42,7 +42,7 @@ SAMPLE_PACKET_CTA = {
     <h2 id="sample-packet-title">Try the sample packet.</h2>
     <p>Load the sample in the workbook above to see a rollup with source references, or request the synthetic reviewer packet by email — two synthetic CSVs and a reviewer checklist, sent after you confirm in writing that they will be run as synthetic files only. Please do not send real ledgers by email.</p>
   </div>
-  <p class="plan-links"><a class="text-link" href="#workbook">Load the sample above</a><a class="text-link" href="../guides/3pl-reconciliation-comparison.html">Compare reconciliation options</a><a class="text-link" href="mailto:support@rhemahq.com?subject=Synthetic%20sample%20packet%20request%20%E2%80%94%20Fulfillment%20Ledger">Request the synthetic sample packet</a></p>
+  <p class="plan-links"><a class="text-link" href="#workbook">Load the sample above</a><a class="text-link" href="../guides/3pl-reconciliation-comparison.html">Compare reconciliation options</a><a class="text-link" href="../guides/ledger-sample-packet.html">Sample packet guide</a><a class="text-link" href="mailto:support@rhemahq.com?subject=Synthetic%20sample%20packet%20request%20%E2%80%94%20Fulfillment%20Ledger" data-track="sample_packet_request" data-product="n27">Request the synthetic sample packet</a></p>
 </section>
 """,
     "learning": """<section id="sample-packet" class="product-section container" aria-labelledby="sample-packet-title">
@@ -50,7 +50,7 @@ SAMPLE_PACKET_CTA = {
     <h2 id="sample-packet-title">Try the sample packet.</h2>
     <p>Load the sample in the release builder above, or request the synthetic campus reviewer packet by email — an expected and destination XML pair for your staging version, plus a reviewer checklist — sent after you confirm in writing that it will be run on staging with synthetic files only.</p>
   </div>
-  <p class="plan-links"><a class="text-link" href="#release">Load the sample above</a><a class="text-link" href="../guides/moodle-merge-multiple-xml.html">Merge guide</a><a class="text-link" href="mailto:support@rhemahq.com?subject=Synthetic%20sample%20packet%20request%20%E2%80%94%20Assessment%20Release%20Pack">Request the synthetic sample packet</a></p>
+  <p class="plan-links"><a class="text-link" href="#release">Load the sample above</a><a class="text-link" href="../guides/moodle-merge-multiple-xml.html">Merge guide</a><a class="text-link" href="../guides/moodle-duplicate-id-troubleshooting.html">Duplicate ID guide</a><a class="text-link" href="mailto:support@rhemahq.com?subject=Synthetic%20sample%20packet%20request%20%E2%80%94%20Assessment%20Release%20Pack" data-track="sample_packet_request" data-product="n31">Request the synthetic sample packet</a></p>
 </section>
 """,
 }
@@ -92,6 +92,19 @@ def product_jsonld(context, product):
                                 f'{product["quote_period"]} by written quote. {product["quote_scope"]}.'),
             })
         data["offers"] = offers
+    return '<script type="application/ld+json">\n' + json.dumps(data, indent=2) + "\n</script>"
+
+
+def breadcrumb_jsonld(product):
+    data = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{BASE}/"},
+            {"@type": "ListItem", "position": 2, "name": product["name"],
+             "item": f'{BASE}/{product["slug"]}/'},
+        ],
+    }
     return '<script type="application/ld+json">\n' + json.dumps(data, indent=2) + "\n</script>"
 
 
@@ -147,8 +160,8 @@ def footer(context, products):
     links = "".join(siblings)
     return f"""<footer class="product-footer">
   <div class="container">
-    <a class="product-hub" href="../"><span aria-hidden="true">←</span> Rhema HQ</a>
-    <nav aria-label="Rhema HQ network">{links}<a href="../refund.html">Refunds</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></nav>
+    <a class="product-hub" href="../"><span aria-hidden="true">←</span> Sync Sanctuary</a>
+    <nav aria-label="Sync Sanctuary network">{links}<a href="../procurement.html">Procurement</a><a href="../services.html">Services</a><a href="../refund.html">Refunds</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></nav>
   </div>
 </footer>"""
 
@@ -157,7 +170,7 @@ def product_page(context, product, products):
     feature = FEATURES / context
     path = f"../src/features/{context}"
     canonical = BASE + "/" + product["slug"] + "/"
-    title = escape(product["name"]) + " — Rhema HQ"
+    title = escape(product["name"]) + " — Sync Sanctuary"
     description = escape(DESCRIPTIONS[context])
     extras = ({"workbench": (feature / "workbench.html").read_text(encoding="utf-8").rstrip()}
               if context in TOOLS else proof_view())
@@ -211,6 +224,7 @@ def product_page(context, product, products):
 <meta name="twitter:description" content="{description}">
 <meta name="twitter:image" content="{BASE}/src/features/{context}/{COVERS[context]}">
 {ANALYTICS}{product_jsonld(context, product)}
+{breadcrumb_jsonld(product)}
 <link rel="preload" href="../assets/fonts/{DISPLAY_FONTS[context]}-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/base.css">{bench_style}
 <link rel="stylesheet" href="../assets/product.css">

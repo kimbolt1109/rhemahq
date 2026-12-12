@@ -43,8 +43,6 @@ if (typeof document !== "undefined") {
   };
   const queue = createQueue(sink);
 
-  queue.push({ event: "page_view", path: location.pathname });
-
   function track(e) {
     const t = e.target.closest?.("[data-track]");
     if (!t) return;
@@ -54,6 +52,7 @@ if (typeof document !== "undefined") {
       event: t.dataset.track,
       product: t.dataset.product || null,
       href: t.getAttribute("href") || null,
+      ...(t.dataset.trackKind ? { kind: t.dataset.trackKind } : {}),
     });
   }
   document.addEventListener("click", track, true);

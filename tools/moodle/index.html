@@ -38,9 +38,9 @@
       <div class="bench-input">
         <h4>Input files</h4>
         <div class="bench-actions">
-          <button class="button" type="button" data-sample>Load sample</button>
-          <label class="button file-control">Add XML banks<input data-files type="file" multiple accept=".xml,text/xml"></label>
-          <button class="button primary" type="button" data-build disabled>Build release</button>
+          <button class="button" type="button" data-sample data-track="demo_start" data-product="n31">Load sample</button>
+          <label class="button file-control">Add XML banks<input data-files type="file" multiple accept=".xml,text/xml" data-track="demo_upload" data-product="n31"></label>
+          <button class="button primary" type="button" data-build disabled data-track="demo_build" data-product="n31">Build release</button>
         </div>
         <p class="bench-hint">The release preserves category paths and embedded files. Each question needs a unique ID in its category.</p>
         <p class="bench-status" data-status role="status"></p>
@@ -49,8 +49,8 @@
         <div class="output-head">
           <h4>Release preview</h4>
           <div class="bench-actions">
-            <button class="button small" type="button" data-download disabled>Import XML <span aria-hidden="true">↓</span></button>
-            <button class="button small" type="button" data-export-receipt disabled>Receipt CSV <span aria-hidden="true">↓</span></button>
+            <button class="button small" type="button" data-download disabled data-track="demo_download" data-track-kind="output" data-product="n31">Import XML <span aria-hidden="true">↓</span></button>
+            <button class="button small" type="button" data-export-receipt disabled data-track="demo_download" data-track-kind="receipt" data-product="n31">Receipt CSV <span aria-hidden="true">↓</span></button>
           </div>
         </div>
         <p class="bench-empty" data-empty>Category counts and the question receipt will appear here.</p>
@@ -91,7 +91,7 @@
       <div class="bench-output" data-campus-output>
         <div class="output-head">
           <h4>Destination comparison</h4>
-          <button class="button" type="button" data-campus-download disabled>Review receipt JSON <span aria-hidden="true">↓</span></button>
+          <button class="button" type="button" data-campus-download disabled data-track="demo_download" data-track-kind="receipt" data-product="n31">Review receipt JSON <span aria-hidden="true">↓</span></button>
         </div>
         <p class="bench-empty" data-campus-empty>Category counts, differences and rows requiring manual review will appear here.</p>
         <div class="bench-results" data-campus-results hidden></div>

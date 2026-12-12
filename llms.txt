@@ -17,6 +17,7 @@
 - [3PL billing reconciliation options compared (2026)](https://rhemahq.com/guides/3pl-reconciliation-comparison.html)
 - [Fix duplicate question IDs when merging Moodle XML banks](https://rhemahq.com/guides/moodle-duplicate-id-troubleshooting.html)
 - [Word to PDF + HTML + JATS for OJS 3.5: validation checklist](https://rhemahq.com/guides/ojs-35-galley-validation-checklist.html)
+- [Run the Ledger sample packet: two CSVs to a signed rollup](https://rhemahq.com/guides/ledger-sample-packet.html)
 - [All guides](https://rhemahq.com/guides/)
 
 ## Support and policies

@@ -85,6 +85,11 @@
   border-color: #e1edda;
 }
 .hero .cover-action:hover:not(:disabled) { background: #f1f7ed; border-color: #f1f7ed; }
+.hero .text-link {
+  margin-left: 1.1rem;
+  color: #e5f0e1;
+  text-decoration-color: #d9e6d38c;
+}
 .cover-foot {
   display: flex;
   align-items: center;
@@ -124,6 +129,7 @@
   .cover-label { margin-bottom: .77rem; }
   .hero h1 { font-size: clamp(2.6rem, 11.8vw, 5rem); }
   .cover-lede { font-size: 1rem; margin-block: .96rem 1.13rem; }
+  .hero .text-link { display: block; width: fit-content; margin: 1rem 0 0; }
   .cover-foot { min-height: 3.75rem; font-size: .72rem; }
   .cover-foot > a { white-space: nowrap; }
 }

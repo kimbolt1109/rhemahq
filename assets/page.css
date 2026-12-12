@@ -1,3 +1,5 @@
+.not-found { padding-block: clamp(2.6rem, 7vw, 5rem); }
+.not-found h1 { margin-bottom: 1rem; }
 .page-content {
   max-width: 53rem;
   min-height: 55vh;

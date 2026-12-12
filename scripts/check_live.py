@@ -17,6 +17,7 @@ SCHEMA_PAGES = {"/", "/fulfillment-ledger/", "/moodle-release-pack/", "/ojs-gall
 DUAL_SCHEMA_PAGES = {
     "/guides/moodle-duplicate-id-troubleshooting.html",
     "/guides/ojs-35-galley-validation-checklist.html",
+    "/guides/ledger-sample-packet.html",
 }
 fails = 0
 
@@ -50,7 +51,7 @@ except Exception as e:  # noqa: BLE001
     check("sitemap.xml fetch/parse", False, f"({e})")
     urls = ["/", "/fulfillment-ledger/", "/moodle-release-pack/", "/ojs-galley-studio/"]
 
-check("sitemap url count >= 17", len(urls) >= 17, f"({len(urls)} urls)")
+check("sitemap url count >= 18", len(urls) >= 18, f"({len(urls)} urls)")
 
 for url in urls:
     path = url.removeprefix(BASE)

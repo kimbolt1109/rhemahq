@@ -9,7 +9,7 @@
 <meta property="og:title" content="Import multiple XML files into a Moodle question bank — Sync Sanctuary">
 <meta property="og:description" content="How to import multiple Moodle XML question banks into one bank — categories, duplicate ids, embedded files, and a verification receipt.">
 <meta property="og:url" content="https://rhemahq.com/guides/moodle-merge-multiple-xml.html">
-<meta property="og:type" content="website">
+<meta property="og:type" content="article">
 <meta property="og:image" content="https://rhemahq.com/assets/archive-cover.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Import multiple XML files into a Moodle question bank — Sync Sanctuary">
@@ -43,7 +43,35 @@
   },
   "isPartOf": {
     "@id": "https://rhemahq.com/#website"
-  }
+  },
+  "datePublished": "2026-11-23",
+  "dateModified": "2026-12-10"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://rhemahq.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://rhemahq.com/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Import multiple XML files into a Moodle question bank",
+      "item": "https://rhemahq.com/guides/moodle-merge-multiple-xml.html"
+    }
+  ]
 }
 </script>
 </head>
@@ -61,7 +89,7 @@
   </div>
 </header>
 <main class="container page-content" id="main">
-<nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">← All guides</a></nav>
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="./">Guides</a> / <span aria-current="page">Import multiple XML files into a Moodle question bank</span></nav>
 <p class="kicker">Guide · Moodle</p>
 <h1>Import multiple XML files into a Moodle question bank</h1>
 <p class="lede">Moodle's import screen takes <strong>one file at a time</strong>. When a course arrives as several exported banks — per topic, per author, per legacy course — the naive loop loses categories, collides ids and silently drops embedded files. Here is the reliable path, and how to prove the result.</p>
@@ -93,7 +121,7 @@
 <div class="card">
 <h3>Do it with the tool</h3>
 <p>The <strong>Assessment Release Pack</strong> does the merge, the duplicate rejection and the receipt in your browser — nothing uploaded. Free evaluation; commercial use via a Polar license key. Verified by native import and round-trip on Moodle 4.5.16 LTS, 5.2.5 and 5.3.1, including cloze subquestions, embedded files and teacher/student import permissions.</p>
-<p class="page-actions"><a class="cta solid" href="../#demos">Run the free demo</a><a class="cta" href="../moodle-release-pack/">Explore Assessment Release Pack</a><a class="cta" href="../tools/moodle/index.html">Open the tool</a><a class="cta" href="../procurement.html">Procurement one-pager</a><a class="cta" href="mailto:support@rhemahq.com?subject=Synthetic%20sample%20packet%20request%20%E2%80%94%20Assessment%20Release%20Pack">Request the synthetic sample packet</a></p>
+<p class="page-actions"><a class="cta solid" href="../#demos" data-track="guide_product_click" data-product="n31">Run the free demo</a><a class="cta" href="../moodle-release-pack/" data-track="guide_product_click" data-product="n31">Explore Assessment Release Pack</a><a class="cta" href="../tools/moodle/index.html" data-track="guide_product_click" data-product="n31">Open the tool</a><a class="cta" href="../procurement.html" data-track="guide_product_click" data-product="n31">Procurement one-pager</a><a class="cta" href="mailto:support@rhemahq.com?subject=Synthetic%20sample%20packet%20request%20%E2%80%94%20Assessment%20Release%20Pack" data-track="sample_packet_request" data-product="n31">Request the synthetic sample packet</a></p>
 </div>
 <h2>Limits</h2>
 <p>The merge preserves what you supplied; it does not author, regrade or approve questions. Import capability still depends on your role (editing teacher or above). The free WordTable plugin covers Word-table input but its published support stops at Moodle 5.0; native XML merge is a different job.</p>
@@ -108,5 +136,6 @@
     <p>© 2026 Sync Sanctuary</p>
   </div>
 </footer>
+<script type="module" src="../src/track.js"></script>
 </body>
 </html>

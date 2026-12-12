@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run the Ledger sample packet: two CSVs to a signed rollup — Sync Sanctuary</title>
+<meta name="description" content="Run the synthetic Ledger sample packet: map the four columns in two CSVs, keep credits signed, keep currencies separate, and verify six source references.">
+<link rel="canonical" href="https://rhemahq.com/guides/ledger-sample-packet.html">
+<meta property="og:title" content="Run the Ledger sample packet: two CSVs to a signed rollup — Sync Sanctuary">
+<meta property="og:description" content="Run the synthetic Ledger sample packet: map the four columns in two CSVs, keep credits signed, keep currencies separate, and verify six source references.">
+<meta property="og:url" content="https://rhemahq.com/guides/ledger-sample-packet.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://rhemahq.com/assets/archive-cover.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Run the Ledger sample packet: two CSVs to a signed rollup — Sync Sanctuary">
+<meta name="twitter:description" content="Run the synthetic Ledger sample packet: map the four columns in two CSVs, keep credits signed, keep currencies separate, and verify six source references.">
+<meta name="twitter:image" content="https://rhemahq.com/assets/archive-cover.webp">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-DQwO4r3loK1DPy8YgeXlG.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23214337'/><path d='M9,17l5,5l9,-11' stroke='%23DDE9CF' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/page.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Run the Ledger sample packet: two CSVs to a signed rollup",
+  "description": "Run the synthetic Ledger sample packet: map the four columns in two CSVs, keep credits signed, keep currencies separate, and verify six source references.",
+  "url": "https://rhemahq.com/guides/ledger-sample-packet.html",
+  "mainEntityOfPage": "https://rhemahq.com/guides/ledger-sample-packet.html",
+  "inLanguage": "en",
+  "image": "https://rhemahq.com/assets/archive-cover.webp",
+  "about": "Fulfillment Ledger",
+  "author": {
+    "@id": "https://rhemahq.com/#organization"
+  },
+  "publisher": {
+    "@id": "https://rhemahq.com/#organization"
+  },
+  "isPartOf": {
+    "@id": "https://rhemahq.com/#website"
+  },
+  "datePublished": "2026-12-10",
+  "dateModified": "2026-12-10"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://rhemahq.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://rhemahq.com/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Run the Ledger sample packet: two CSVs to a signed rollup",
+      "item": "https://rhemahq.com/guides/ledger-sample-packet.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are the USD and EUR amounts in the sample packet netted together?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Currencies are never netted together: November 2026 stays as USD 8.00 and EUR 11.11 in separate rows, never as one combined total."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the two credits in the packet kept with their sign?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The October credit of \u22120.75 USD and the November credit of \u22122.00 USD are retained as negative amounts, not dropped, zeroed, or converted to absolute values."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do the files I open in Fulfillment Ledger get uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The browser tools process files on your device and are not uploaded; an offline ZIP is also available for evaluation before buying."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>Sync Sanctuary</a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="../#tools">Tools</a>
+      <a href="../#demos">Demos</a>
+      <a href="../guides/">Guides</a>
+    </nav>
+    <a class="button header-action" href="../#get">Get the tools <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main class="container page-content" id="main">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="./">Guides</a> / <span aria-current="page">Run the Ledger sample packet: two CSVs to a signed rollup</span></nav>
+<p class="kicker">Guide · 3PL finance ops</p>
+<h1>Run the Ledger sample packet: two CSVs to a signed rollup</h1>
+<p class="lede">Two synthetic CSVs — October and November 2026, three data rows each — should roll up by month and currency to <strong>October 2026 USD 9.20</strong>, <strong>November 2026 USD 8.00</strong> and <strong>November 2026 EUR 11.11</strong>, with six source references kept behind the totals. If your run lands anywhere else, the tables below tell you which mapping or sign went wrong.</p>
+<p>The packet is synthetic evaluation material, sent after you confirm in writing that it will be run as synthetic files only — please do not send real ledgers by email. This walkthrough uses the same two files, the free browser tool, and the expected values below, so you can reproduce the whole run before buying.</p>
+<h2>Freeze the expected values first</h2>
+<p>Independently re-summed from the CSVs (signed amounts grouped by currency — currencies are never netted together):</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Expected sample totals"><table>
+<tr><th>Month</th><th>Currency</th><th>Signed rows</th><th>Net</th></tr>
+<tr><td>October 2026</td><td>USD</td><td>9.75, −0.75, 0.20</td><td><strong>9.20</strong></td></tr>
+<tr><td>November 2026</td><td>USD</td><td>10.00, −2.00</td><td><strong>8.00</strong></td></tr>
+<tr><td>November 2026</td><td>EUR</td><td>11.11</td><td><strong>11.11</strong></td></tr>
+</table></div>
+<p>In minor units, a second way to check: October USD 920, November USD 800, November EUR 1111. The October file contains one blank line after its first data row; it contributes no amount and no source reference, so October still accounts for three references, not four.</p>
+<h2>The walkthrough</h2>
+<ol>
+<li><strong>Select an Agency workflow first.</strong> Open <strong>Agency client workflows</strong>, enter <code>Ledger sample packet</code> in <strong>New client label</strong> and click <strong>Add workflow</strong>, then choose <code>Ledger sample packet</code> in the <strong>Active client workflow</strong> dropdown (if you already created it, just select it). Do this before adding any files: selecting a workflow clears current files and results, and the status line should read "Selected Ledger sample packet." This selection is what produces the month-and-currency totals below — with a workflow selected, the preview is headed "Close review by month and currency"; with <strong>No client</strong> selected, the default Fee rollup groups by provider, currency, month and fee label instead, and will not show the three month totals.</li>
+<li><strong>Add both CSVs</strong> — the October file and the November file, with <strong>Add invoices</strong>. Nothing is uploaded: the browser tools process files on your device.</li>
+<li><strong>Map the columns in each file, and enter the fixed Provider.</strong> When the <strong>Match invoice columns</strong> dialog opens, choose the source column for each field:</li>
+</ol>
+<div class="scroll" tabindex="0" role="region" aria-label="Column mapping"><table>
+<tr><th>CSV column</th><th>Ledger field</th></tr>
+<tr><td>Posting Date</td><td>Date</td></tr>
+<tr><td>Service</td><td>Fee label</td></tr>
+<tr><td>Signed Amount</td><td>Signed total</td></tr>
+<tr><td>Bill Currency</td><td>Currency</td></tr>
+<tr><td>No CSV column — fixed value for the sheet</td><td>Provider — enter <code>Ledger sample packet</code> in <strong>Provider for this sheet</strong></td></tr>
+</table></div>
+<p><strong>Provider is required, and neither CSV has a provider column.</strong> In each file's dialog, leave the <strong>Provider</strong> dropdown on "Use value below" and enter <code>Ledger sample packet</code> in <strong>Provider for this sheet</strong> — the dialog will not read the sheet without a mapped provider column or that fixed value. Leave <strong>Quantity (optional)</strong> and <strong>Unit price (optional)</strong> blank, then click <strong>Read sheet</strong>. Repeat the same mapping and fixed-provider entry for the second file when its dialog opens.</p>
+<p>In the November file, map the <code>Bill Currency</code> column itself rather than entering one fixed currency for the sheet: that file mixes USD rows with an EUR row, and a single fixed currency would mislabel the EUR amount.</p>
+<ol start="4">
+<li><strong>Build and download the workbook.</strong> Click <strong>Build workbook</strong>. The "Close review by month and currency" preview should read: October 2026 USD 9.20, November 2026 USD 8.00, November 2026 EUR 11.11 — with USD and EUR kept in separate rows, never netted together. Then click <strong>Download XLSX</strong> for the workbook (Fee rollup and Source references sheets, plus the Close review and Close source trace sheets).</li>
+<li><strong>Check the credits kept their sign.</strong> The October credit stays <strong>−0.75 USD</strong> and the November credit stays <strong>−2.00 USD</strong>: negative in the source references and inside the signed totals, not dropped, zeroed, or converted to absolute values.</li>
+<li><strong>Count the source references: six.</strong> One per non-blank data row — three from each file — each keeping its original file and record position with the charge, so every amount in the rollup can be re-opened in the file it came from.</li>
+<li><strong>Re-sum independently if you want proof.</strong> Add the Signed Amount column yourself, per month per currency: 920, 800 and 1111 minor units. Matching those three numbers is the whole acceptance test for this packet.</li>
+</ol>
+<h2>Inputs, outputs, limits</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Inputs and outputs"><table>
+<tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Input</td><td>Two synthetic CSVs (<code>ledger-october.csv</code>, <code>ledger-november.csv</code>), header <code>Posting Date,Service,Signed Amount,Bill Currency</code>, three data rows each</td></tr>
+<tr><td>Output</td><td>A signed rollup by month and currency plus six source references, one per non-blank data row</td></tr>
+<tr><td>Expected totals</td><td>October 2026 USD 9.20; November 2026 USD 8.00; November 2026 EUR 11.11</td></tr>
+<tr><td>Limits</td><td>Consolidates and preserves evidence from what you supplied; it does not decide that a charge is wrong, and it does not make accounting postings or tax decisions — a qualified person approves the result</td></tr>
+</table></div>
+<h2>When the totals don't match</h2>
+<ul>
+<li><strong>Six fee-label rows instead of three month totals</strong> → no Agency workflow was selected: with <strong>No client</strong> in <strong>Active client workflow</strong> the workbook is the default Fee rollup grouped by label. Select a workflow before adding files (selecting one clears files already added, so re-add them).</li>
+<li><strong>The dialog refuses to read a sheet and asks for a provider and currency</strong> → <strong>Provider for this sheet</strong> was left blank and no Provider column was chosen. Enter <code>Ledger sample packet</code> in <strong>Provider for this sheet</strong> and click <strong>Read sheet</strong> again.</li>
+<li><strong>October USD reads 9.95</strong> → the −0.75 credit was dropped or zeroed (9.75 + 0.20).</li>
+<li><strong>October USD reads 10.70</strong> → the credit was converted to an absolute value (9.75 + 0.75 + 0.20).</li>
+<li><strong>November shows one combined figure such as 19.11</strong> → USD and EUR were netted together instead of kept separate (8.00 USD + 11.11 EUR).</li>
+<li><strong>Only five source references</strong> → one file was not read in full; the October blank line is not a data row and should not gain a reference of its own.</li>
+<li><strong>The EUR row is labelled USD</strong> → a fixed sheet currency was entered for the November file instead of mapping its <code>Bill Currency</code> column.</li>
+</ul>
+<h2>FAQ</h2>
+<h3>Are the USD and EUR amounts in the sample packet netted together?</h3>
+<p>No. Currencies are never netted together: November 2026 stays as USD 8.00 and EUR 11.11 in separate rows, never as one combined total.</p>
+<h3>Are the two credits in the packet kept with their sign?</h3>
+<p>Yes. The October credit of −0.75 USD and the November credit of −2.00 USD are retained as negative amounts, not dropped, zeroed, or converted to absolute values.</p>
+<h3>Do the files I open in Fulfillment Ledger get uploaded?</h3>
+<p>No. The browser tools process files on your device and are not uploaded; an offline ZIP is also available for evaluation before buying.</p>
+<p><strong>Honest limits:</strong> this packet proves the rollup arithmetic and the source trail on synthetic files; it does not detect overcharges or decide that a charge is wrong. Disputes still need a human to re-open the source row and make the call.</p>
+<div class="card">
+<h3>Try it with the tool</h3>
+<p>Fulfillment Ledger turns CSV and Excel invoices into a fee rollup where every charge links back to its source file and row. Evaluate free before buying — the browser tools process files on your device and are not uploaded.</p>
+<p class="page-actions"><a class="cta solid" href="../fulfillment-ledger/" data-track="guide_product_click" data-product="n27">Explore Fulfillment Ledger</a><a class="cta" href="../#demos" data-track="guide_product_click" data-product="n27">Run the free demo</a><a class="cta" href="../tools/ledger/index.html" data-track="guide_product_click" data-product="n27">Open the tool</a><a class="cta" href="./fulfyld-bdr-reconciliation.html" data-track="guide_product_click" data-product="n27">Fulfyld BDR guide</a><a class="cta" href="mailto:support@rhemahq.com?subject=Synthetic%20sample%20packet%20request%20%E2%80%94%20Fulfillment%20Ledger" data-track="sample_packet_request" data-product="n27">Request the synthetic sample packet</a></p>
+</div>
+<p class="note">Packet: two synthetic CSVs and a reviewer checklist, sent after you confirm in writing that they will be run as synthetic files only. Please do not send real ledgers by email.</p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>Sync Sanctuary</a>
+    <nav aria-label="Footer">
+      <a href="../guides/">Guides</a><a href="../refund.html">Refunds</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+    </nav>
+    <p>© 2026 Sync Sanctuary</p>
+  </div>
+</footer>
+<script type="module" src="../src/track.js"></script>
+</body>
+</html>
