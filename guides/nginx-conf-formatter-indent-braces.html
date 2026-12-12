@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nginx.conf formatter: indent by braces in VS Code — Sync Sanctuary</title>
+<meta name="description" content="Format an nginx.conf file in VS Code by brace depth: re-indent by braces, keep every token&#x27;s text, and verify with a re-tokenised safety check before anything is written.">
+<link rel="canonical" href="https://rhemahq.com/guides/nginx-conf-formatter-indent-braces.html">
+<meta property="og:title" content="nginx.conf formatter: indent by braces in VS Code — Sync Sanctuary">
+<meta property="og:description" content="Format an nginx.conf file in VS Code by brace depth: re-indent by braces, keep every token&#x27;s text, and verify with a re-tokenised safety check before anything is written.">
+<meta property="og:url" content="https://rhemahq.com/guides/nginx-conf-formatter-indent-braces.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://rhemahq.com/assets/archive-cover.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="nginx.conf formatter: indent by braces in VS Code — Sync Sanctuary">
+<meta name="twitter:description" content="Format an nginx.conf file in VS Code by brace depth: re-indent by braces, keep every token&#x27;s text, and verify with a re-tokenised safety check before anything is written.">
+<meta name="twitter:image" content="https://rhemahq.com/assets/archive-cover.webp">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-DQwO4r3loK1DPy8YgeXlG.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23214337'/><path d='M9,17l5,5l9,-11' stroke='%23DDE9CF' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/page.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "nginx.conf formatter: indent by braces in VS Code",
+  "description": "Format an nginx.conf file in VS Code by brace depth: re-indent by braces, keep every token's text, and verify with a re-tokenised safety check before anything is written.",
+  "url": "https://rhemahq.com/guides/nginx-conf-formatter-indent-braces.html",
+  "mainEntityOfPage": "https://rhemahq.com/guides/nginx-conf-formatter-indent-braces.html",
+  "inLanguage": "en",
+  "image": "https://rhemahq.com/assets/archive-cover.webp",
+  "about": "Safe Formatter and Linter for nginx conf",
+  "author": {
+    "@id": "https://rhemahq.com/#organization"
+  },
+  "publisher": {
+    "@id": "https://rhemahq.com/#organization"
+  },
+  "isPartOf": {
+    "@id": "https://rhemahq.com/#website"
+  },
+  "datePublished": "2026-12-13",
+  "dateModified": "2026-12-13"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://rhemahq.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://rhemahq.com/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "nginx.conf formatter: indent by braces in VS Code",
+      "item": "https://rhemahq.com/guides/nginx-conf-formatter-indent-braces.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does formatting an nginx.conf file change any of its tokens?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The formatter copies every token's text unchanged, re-tokenises its own output, and compares the token sequence with the original; if anything differs it changes nothing and reports the safety check instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if the braces are unbalanced?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nothing is formatted. The formatter checks braces first and, on an unbalanced file, leaves it unchanged and shows the reason in the status bar - for example a '{' that is never closed or a '}' without a matching '{'."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the nginx formatter free, and does it work offline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Safe Formatter and Linter for nginx conf is MIT licensed with no Pro tier, account or license key, and the extension makes no network requests: it reads only the nginx documents you open in VS Code."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>Sync Sanctuary</a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="../#tools">Tools</a>
+      <a href="../#demos">Demos</a>
+      <a href="../guides/">Guides</a>
+      <a href="../apps/">Apps</a>
+    </nav>
+    <a class="button header-action" href="../#get">Get the tools <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main class="container page-content" id="main">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="./">Guides</a> / <span aria-current="page">nginx.conf formatter: indent by braces in VS Code</span></nav>
+<p class="kicker">Guide - nginx configuration</p>
+<h1>Indent nginx.conf by braces, without changing a token</h1>
+<p class="lede">A messy nginx.conf is usually an indentation problem, not a content problem: server blocks drift, location blocks sit at the wrong depth, and closing braces land wherever the last edit left them. Safe Formatter and Linter for nginx conf re-indents by brace depth in VS Code - and proves, token by token, that it changed nothing else.</p>
+<h2>What Format Document does</h2>
+<p>Format Document, registered for the nginx language, walks the file token by token tracking brace depth. The indent unit is your editor's tabSize in spaces, or a tab when insertSpaces is off. Token text is copied unchanged and line breaks are kept; runs of blank lines are shortened to <code>nginxSafeFormat.maxBlankLines</code> (1 by default). Before anything is written, the output is re-tokenised and its token sequence compared with the input - a difference means no change at all.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Indent by brace depth"><table>
+<tr><th>Case</th><th>Indent</th></tr>
+<tr><td>Directive inside one unclosed <code>{</code> block</td><td>One indent unit per open brace</td></tr>
+<tr><td>Line starting with a closing brace</td><td>One level less, so the brace aligns with its opening block</td></tr>
+<tr><td>Run of blank lines</td><td>Shortened to <code>maxBlankLines</code> blank lines</td></tr>
+</table></div>
+<h2>The steps</h2>
+<ol>
+<li><strong>Install the extension.</strong> Download <code>safe-format-nginx-conf-0.1.0.vsix</code> from the <a href="../apps/safe-format-nginx-conf/">Safe Formatter and Linter for nginx conf page</a> (it needs VS Code 1.110 or newer), then in the Extensions view choose "Install from VSIX..." from the "..." menu - or run <code>code --install-extension safe-format-nginx-conf-0.1.0.vsix</code> in a terminal.</li>
+<li><strong>Open your nginx.conf.</strong> The file opens as an nginx document, and lint problems, if any, appear in the Problems panel as you type.</li>
+<li><strong>Run Format Document.</strong> The file is re-indented by brace depth. If the safety check disagrees with the result, nothing is written and a status-bar message names the reason.</li>
+<li><strong>Optional settings.</strong> <code>nginxSafeFormat.inlineSpacing</code> is <code>keep</code> by default, so aligned columns on a line stay aligned; set it to <code>single</code> to collapse them to one space. Format on save is off by default and applies only to manual saves.</li>
+</ol>
+<h2>Limits</h2>
+<ul>
+<li><strong>Indentation only.</strong> Line breaks are kept, so several directives written on one line stay on that line and are re-indented as a whole line.</li>
+<li><strong>It refuses rather than guesses.</strong> Unbalanced braces, an unterminated quoted string or Lua block, or a token difference in the safety check leave the file unchanged, with the reason in the status bar.</li>
+<li><strong>Formatting does not fix lint problems.</strong> It changes whitespace only; it does not add a missing semicolon or remove a duplicate directive. Those are reported separately in the Problems panel.</li>
+</ul>
+<h2>FAQ</h2>
+<h3>Does formatting an nginx.conf file change any of its tokens?</h3>
+<p>No. The formatter copies every token's text unchanged, re-tokenises its own output, and compares the token sequence with the original; if anything differs it changes nothing and reports the safety check instead.</p>
+<h3>What happens if the braces are unbalanced?</h3>
+<p>Nothing is formatted. The formatter checks braces first and, on an unbalanced file, leaves it unchanged and shows the reason in the status bar - for example a '{' that is never closed or a '}' without a matching '{'.</p>
+<h3>Is the nginx formatter free, and does it work offline?</h3>
+<p>Yes. Safe Formatter and Linter for nginx conf is MIT licensed with no Pro tier, account or license key, and the extension makes no network requests: it reads only the nginx documents you open in VS Code.</p>
+<div class="card">
+<h3>Format yours in VS Code</h3>
+<p>Safe Formatter and Linter for nginx conf re-indents an nginx file by brace depth on your machine, offline, with a token safety check before it writes anything. Free and MIT licensed, with no account.</p>
+<p class="page-actions"><a class="cta solid" href="../apps/safe-format-nginx-conf/safe-format-nginx-conf-0.1.0.vsix" download data-track="guide_product_click" data-product="safe-format-nginx-conf">Download the .vsix</a><a class="cta" href="../apps/safe-format-nginx-conf/" data-track="guide_product_click" data-product="safe-format-nginx-conf">Explore Safe Formatter and Linter for nginx conf</a></p>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>Sync Sanctuary</a>
+    <nav aria-label="Footer">
+      <a href="../guides/">Guides</a><a href="../refund.html">Refunds</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+    </nav>
+    <p>© 2026 Sync Sanctuary</p>
+  </div>
+</footer>
+<script type="module" src="../src/track.js"></script>
+</body>
+</html>

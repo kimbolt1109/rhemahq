@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jenkinsfile formatter for VS Code: Format Document — Sync Sanctuary</title>
+<meta name="description" content="Format a Jenkinsfile in VS Code: Format Document re-indents by bracket depth ({, ( and [), trims trailing whitespace, and returns no edits while the file has a bracket or string problem.">
+<link rel="canonical" href="https://rhemahq.com/guides/jenkinsfile-formatter-vs-code.html">
+<meta property="og:title" content="Jenkinsfile formatter for VS Code: Format Document — Sync Sanctuary">
+<meta property="og:description" content="Format a Jenkinsfile in VS Code: Format Document re-indents by bracket depth ({, ( and [), trims trailing whitespace, and returns no edits while the file has a bracket or string problem.">
+<meta property="og:url" content="https://rhemahq.com/guides/jenkinsfile-formatter-vs-code.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://rhemahq.com/assets/archive-cover.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jenkinsfile formatter for VS Code: Format Document — Sync Sanctuary">
+<meta name="twitter:description" content="Format a Jenkinsfile in VS Code: Format Document re-indents by bracket depth ({, ( and [), trims trailing whitespace, and returns no edits while the file has a bracket or string problem.">
+<meta name="twitter:image" content="https://rhemahq.com/assets/archive-cover.webp">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-DQwO4r3loK1DPy8YgeXlG.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23214337'/><path d='M9,17l5,5l9,-11' stroke='%23DDE9CF' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/page.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Jenkinsfile formatter for VS Code: Format Document",
+  "description": "Format a Jenkinsfile in VS Code: Format Document re-indents by bracket depth ({, ( and [), trims trailing whitespace, and returns no edits while the file has a bracket or string problem.",
+  "url": "https://rhemahq.com/guides/jenkinsfile-formatter-vs-code.html",
+  "mainEntityOfPage": "https://rhemahq.com/guides/jenkinsfile-formatter-vs-code.html",
+  "inLanguage": "en",
+  "image": "https://rhemahq.com/assets/archive-cover.webp",
+  "about": "Pipeline Syntax for Jenkinsfile",
+  "author": {
+    "@id": "https://rhemahq.com/#organization"
+  },
+  "publisher": {
+    "@id": "https://rhemahq.com/#organization"
+  },
+  "isPartOf": {
+    "@id": "https://rhemahq.com/#website"
+  },
+  "datePublished": "2026-12-13",
+  "dateModified": "2026-12-13"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://rhemahq.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://rhemahq.com/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Jenkinsfile formatter for VS Code: Format Document",
+      "item": "https://rhemahq.com/guides/jenkinsfile-formatter-vs-code.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does Format Document change in a Jenkinsfile?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only indentation and trailing whitespace. Each line is re-indented from its bracket depth ({, ( and [) using your editor's tab size and insertSpaces setting, and trailing whitespace is trimmed outside multi-line strings."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if my Jenkinsfile has a bracket or string problem?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nothing is changed. The formatter returns no edits while the file has a lexing error or a bracket problem, so formatting cannot silently alter code that does not parse cleanly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the Jenkinsfile formatter free, and does it contact a Jenkins server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, it is free, and no. Pipeline Syntax for Jenkinsfile is MIT licensed with no Pro tier or license key, and the extension never connects to a Jenkins server; it reads only the Jenkinsfile you open, offline in VS Code."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>Sync Sanctuary</a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="../#tools">Tools</a>
+      <a href="../#demos">Demos</a>
+      <a href="../guides/">Guides</a>
+      <a href="../apps/">Apps</a>
+    </nav>
+    <a class="button header-action" href="../#get">Get the tools <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main class="container page-content" id="main">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="./">Guides</a> / <span aria-current="page">Jenkinsfile formatter for VS Code: Format Document</span></nav>
+<p class="kicker">Guide - Jenkins pipelines</p>
+<h1>Format a Jenkinsfile in VS Code with Format Document</h1>
+<p class="lede">VS Code has no built-in Jenkinsfile formatter, so a pasted pipeline keeps whatever indentation it arrived with: stages at column zero, steps blocks drifting, closing braces wherever they landed. Pipeline Syntax for Jenkinsfile registers a Format Document formatter for Jenkinsfiles that re-indents from bracket depth - and leaves the file alone entirely while it has a bracket or string problem.</p>
+<h2>What Format Document does</h2>
+<p>The formatter is registered for the jenkinsfile language - <code>Jenkinsfile</code>, <code>jenkinsfile</code>, <code>Jenkinsfile.*</code> and <code>.jenkinsfile</code> files. Each line is re-indented from its bracket depth, using your editor's tabSize and insertSpaces setting, and trailing whitespace is trimmed outside multi-line strings. A continuation line - one starting with <code>.</code>, <code>?.</code>, <code>&amp;&amp;</code>, <code>||</code>, <code>?</code> or <code>:</code>, or following a line that ends with an operator such as <code>&amp;&amp;</code> or <code>+</code> - gets one extra level. Lines that begin inside a multi-line string are never touched.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Indent by bracket depth"><table>
+<tr><th>Case</th><th>Indent</th></tr>
+<tr><td>Line inside a <code>{</code>, <code>(</code> or <code>[</code> block</td><td>One indent unit per bracket level</td></tr>
+<tr><td>Line starting with <code>}</code>, <code>)</code> or <code>]</code></td><td>One level less, aligning with the opening line</td></tr>
+<tr><td>Continuation line</td><td>One extra level beyond the bracket depth</td></tr>
+</table></div>
+<h2>The steps</h2>
+<ol>
+<li><strong>Install the extension.</strong> Download <code>jenkinsfile-pipeline-syntax-0.1.0.vsix</code> from the <a href="../apps/jenkinsfile-pipeline-syntax/">Pipeline Syntax for Jenkinsfile page</a> (it needs VS Code 1.115 or newer), then in the Extensions view choose "Install from VSIX..." from the "..." menu - or run <code>code --install-extension jenkinsfile-pipeline-syntax-0.1.0.vsix</code> in a terminal.</li>
+<li><strong>Open your Jenkinsfile.</strong> It opens as a jenkinsfile document, with structure problems, if any, in the Problems panel.</li>
+<li><strong>Run Format Document.</strong> Every line is re-indented from its bracket depth and trailing whitespace is trimmed. Nothing else is rewritten.</li>
+<li><strong>If nothing changes, fix the file first.</strong> The formatter returns no edits while the file has a bracket or string problem, so a silent Format Document usually means there is a bracket, string or comment problem to clear first.</li>
+</ol>
+<h2>Limits</h2>
+<ul>
+<li><strong>Re-indentation only.</strong> The formatter does not wrap, join or split lines, so a whole stage written on one line stays on one line, re-indented as a whole line.</li>
+<li><strong>It follows the brackets as written.</strong> It indents by bracket depth, not by pipeline meaning; whether a section is misplaced is a structure question reported separately, not something formatting rearranges.</li>
+<li><strong>No edits on a problem file.</strong> While there is a bracket or string problem the formatter changes nothing at all, rather than formatting around it.</li>
+</ul>
+<h2>FAQ</h2>
+<h3>What does Format Document change in a Jenkinsfile?</h3>
+<p>Only indentation and trailing whitespace. Each line is re-indented from its bracket depth ({, ( and [) using your editor's tab size and insertSpaces setting, and trailing whitespace is trimmed outside multi-line strings.</p>
+<h3>What happens if my Jenkinsfile has a bracket or string problem?</h3>
+<p>Nothing is changed. The formatter returns no edits while the file has a lexing error or a bracket problem, so formatting cannot silently alter code that does not parse cleanly.</p>
+<h3>Is the Jenkinsfile formatter free, and does it contact a Jenkins server?</h3>
+<p>Yes, it is free, and no. Pipeline Syntax for Jenkinsfile is MIT licensed with no Pro tier or license key, and the extension never connects to a Jenkins server; it reads only the Jenkinsfile you open, offline in VS Code.</p>
+<div class="card">
+<h3>Format yours in VS Code</h3>
+<p>Pipeline Syntax for Jenkinsfile adds a Format Document formatter to VS Code for Jenkinsfiles - bracket-depth re-indentation and trailing-whitespace trimming, offline, with no edits while the file has a bracket or string problem. Free and MIT licensed.</p>
+<p class="page-actions"><a class="cta solid" href="../apps/jenkinsfile-pipeline-syntax/jenkinsfile-pipeline-syntax-0.1.0.vsix" download data-track="guide_product_click" data-product="jenkinsfile-pipeline-syntax">Download the .vsix</a><a class="cta" href="../apps/jenkinsfile-pipeline-syntax/" data-track="guide_product_click" data-product="jenkinsfile-pipeline-syntax">Explore Pipeline Syntax for Jenkinsfile</a></p>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>Sync Sanctuary</a>
+    <nav aria-label="Footer">
+      <a href="../guides/">Guides</a><a href="../refund.html">Refunds</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+    </nav>
+    <p>© 2026 Sync Sanctuary</p>
+  </div>
+</footer>
+<script type="module" src="../src/track.js"></script>
+</body>
+</html>

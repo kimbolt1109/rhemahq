@@ -86,6 +86,13 @@ GUIDE_ABOUT = {
     "ojs-35-galley-validation-checklist.html": "OJS Galley Studio",
     "3pl-reconciliation-comparison.html": "Fulfillment Ledger",
     "ledger-sample-packet.html": "Fulfillment Ledger",
+    "zod-schema-from-csv.html": "ChaosMonkey CSV",
+    "vscode-excel-viewer-xlsx.html": "Workbook Inspector for XLSX",
+    "contract-red-flag-trap-clauses.html": "ContractRedline",
+    "pure-white-background-photo-checker.html": "AlgorithmShield",
+    "ai-prompt-diff-compare-two-versions.html": "PromptVault Git",
+    "nginx-conf-formatter-indent-braces.html": "Safe Formatter and Linter for nginx conf",
+    "jenkinsfile-formatter-vs-code.html": "Pipeline Syntax for Jenkinsfile",
 }
 
 # Visible FAQ text per guide (must match page body verbatim; schema mirrors it).
@@ -114,6 +121,62 @@ GUIDE_FAQ = {
         ("Do the files I open in Fulfillment Ledger get uploaded?",
          "No. The browser tools process files on your device and are not uploaded; an offline ZIP is also available for evaluation before buying."),
     ],
+    "zod-schema-from-csv.html": [
+        ("Does it read the CSV directly, or do I convert to JSON first?",
+         "Directly. Load the .csv file, check the inferred column types and anomalies, then copy the schema from the Zod tab — no JSON intermediate step."),
+        ("Why does a field get .nullable()?",
+         "Because at least one loaded row has an empty cell in that column. If empty cells are a loading error rather than real missing data, fix the file or the repairs first and regenerate."),
+        ("Is the generated schema the final validation for my importer?",
+         "No. It mirrors the types inferred from the loaded rows. Add your own ranges, required-field rules and cross-field checks, and decide what to do with cells the anomaly grid flags."),
+    ],
+    "vscode-excel-viewer-xlsx.html": [
+        ("Can Workbook Inspector edit and save an .xlsx file?",
+         "No. It opens .xlsx, .xlsm and .ods files read-only in a grid; nothing is ever written back to the file. Open the workbook in Excel or another spreadsheet editor to change it."),
+        ("What is free, and what does Pro add?",
+         "Viewing is free: the read-only grid, the cell inspector, hidden sheets and defined names, Go to Cell, and copy as CSV or Markdown all work without a key. Comparing two workbooks is the Pro feature."),
+        ("Do my workbooks leave my machine?",
+         "No. Workbooks are read on your device and their contents never leave it. The only network request is the Pro license check, made only if you enter a key."),
+    ],
+    "contract-red-flag-trap-clauses.html": [
+        ("Does ContractRedline upload my contract?",
+         "No. Contract text is scanned on your device and never uploaded; the only request the app makes on its own is the Polar license check when you enter a key. The optional deep review sends text only to the provider you choose, only when you run it."),
+        ("What does the free plan include?",
+         "Unlimited scans with all 15 trap-clause rules, the fairness score out of 100 with a letter grade, the highlighted contract, and a plain-English explanation with a suggested balanced clause for every flag. Pro adds one-click replacement of a flagged clause, redlined .md and .html export, and the negotiation email builder."),
+        ("Is ContractRedline legal advice?",
+         "No. It is general information from 15 fixed pattern rules, not a legal determination. A clause phrased differently can slip past a rule, and a flagged clause is not automatically unenforceable - have a licensed attorney review final terms."),
+    ],
+    "pure-white-background-photo-checker.html": [
+        ("Does AlgorithmShield upload my product photo?",
+         "No. Photos are decoded and audited on your device and never uploaded; the only request the app makes on its own is the Polar license check when you enter a key."),
+        ("What does the free plan include?",
+         "The audit scores, near-white snapping to pure #FFFFFF and ZIP export all work free, with ZIP export limited to 5 images per batch. Pro adds auto-crop and pad to 86% frame fill and batch ZIP export of up to 1000 images."),
+        ("What does the pure white score actually measure?",
+         "The share of pixels in the outer one-pixel border ring that are exactly RGB(255,255,255). The target is at least 99%; snapping rewrites every pixel whose red, green and blue channels are all above 240 to pure #FFFFFF, then the photo is audited again."),
+    ],
+    "ai-prompt-diff-compare-two-versions.html": [
+        ("Does PromptVault Git upload my prompts to diff them?",
+         "No. Prompts and commits are stored only in this browser's local storage and the diff is computed on your device; the only request the app makes on its own is the Polar license check when you enter a key."),
+        ("What does the free plan include?",
+         "Up to 3 prompt repos, with unlimited commits and diffs, the token and cost estimator and the offline mock test runner. Pro removes the repo and test-case limits, adds copy and download of the TypeScript and Python export, and adds A/B comparison of a test run against the previous commit."),
+        ("Can I diff any two texts I paste?",
+         "No. Both sides must be saved commits in the same prompt repo: commit each version with a message first, then pick Before (old) and After (new) in History & Diff."),
+    ],
+    "nginx-conf-formatter-indent-braces.html": [
+        ("Does formatting an nginx.conf file change any of its tokens?",
+         "No. The formatter copies every token's text unchanged, re-tokenises its own output, and compares the token sequence with the original; if anything differs it changes nothing and reports the safety check instead."),
+        ("What happens if the braces are unbalanced?",
+         "Nothing is formatted. The formatter checks braces first and, on an unbalanced file, leaves it unchanged and shows the reason in the status bar - for example a '{' that is never closed or a '}' without a matching '{'."),
+        ("Is the nginx formatter free, and does it work offline?",
+         "Yes. Safe Formatter and Linter for nginx conf is MIT licensed with no Pro tier, account or license key, and the extension makes no network requests: it reads only the nginx documents you open in VS Code."),
+    ],
+    "jenkinsfile-formatter-vs-code.html": [
+        ("What does Format Document change in a Jenkinsfile?",
+         "Only indentation and trailing whitespace. Each line is re-indented from its bracket depth ({, ( and [) using your editor's tab size and insertSpaces setting, and trailing whitespace is trimmed outside multi-line strings."),
+        ("What happens if my Jenkinsfile has a bracket or string problem?",
+         "Nothing is changed. The formatter returns no edits while the file has a lexing error or a bracket problem, so formatting cannot silently alter code that does not parse cleanly."),
+        ("Is the Jenkinsfile formatter free, and does it contact a Jenkins server?",
+         "Yes, it is free, and no. Pipeline Syntax for Jenkinsfile is MIT licensed with no Pro tier or license key, and the extension never connects to a Jenkins server; it reads only the Jenkinsfile you open, offline in VS Code."),
+    ],
 }
 
 
@@ -129,6 +192,13 @@ GUIDE_PUBLISHED = {
     "3pl-reconciliation-comparison.html": "2026-11-23",
     "moodle-duplicate-id-troubleshooting.html": "2026-12-09",
     "ojs-35-galley-validation-checklist.html": "2026-12-09",
+    "zod-schema-from-csv.html": "2026-12-13",
+    "vscode-excel-viewer-xlsx.html": "2026-12-13",
+    "contract-red-flag-trap-clauses.html": "2026-12-13",
+    "pure-white-background-photo-checker.html": "2026-12-13",
+    "ai-prompt-diff-compare-two-versions.html": "2026-12-13",
+    "nginx-conf-formatter-indent-braces.html": "2026-12-13",
+    "jenkinsfile-formatter-vs-code.html": "2026-12-13",
 }
 
 
@@ -832,6 +902,288 @@ GUIDES = [
 </div>
 <p class="note">Packet: two synthetic CSVs and a reviewer checklist, sent after you confirm in writing that they will be run as synthetic files only. Please do not send real ledgers by email.</p>
 """),
+    ("zod-schema-from-csv.html", "Generate a Zod schema from a CSV file",
+     "Generate a Zod schema from a CSV file: infer each column's type from the rows, spot anomalies and missing cells, then copy a z.object schema with .nullable() where needed.",
+     "Generate a Zod schema directly from a CSV file: infer column types from the loaded rows, check anomalies and missing cells, then copy the z.object schema.", """
+<p class="kicker">Guide · CSV schemas</p>
+<h1>Generate a Zod schema from a CSV file</h1>
+<p class="lede">JSON-to-Zod tools start from JSON you have already shaped. When the data arrives as a CSV export, the first job is different: decide each column's type from the cells themselves, and which columns may legitimately be empty. ChaosMonkey CSV does that inference from the loaded rows and emits the Zod schema — no JSON intermediate step.</p>
+<h2>What you get</h2>
+<p>A copy-paste <code>z.object</code> schema plus its inferred TypeScript type. Field names come from the CSV headers in snake_case, and a column with any empty cells gets <code>.nullable()</code>:</p>
+<pre><code>import { z } from 'zod';
+
+export const customersSchema = z.object({
+  id: z.number().int(),
+  email: z.string().email(),
+  created_at: z.string().datetime(),
+  note: z.string().nullable(),
+});
+
+export type Customers = z.infer&lt;typeof customersSchema&gt;;</code></pre>
+<h2>How inferred types map to Zod</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Inferred type mapping"><table>
+<tr><th>Inferred column type</th><th>Zod output</th></tr>
+<tr><td>Integer</td><td><code>z.number().int()</code></td></tr>
+<tr><td>Number</td><td><code>z.number()</code></td></tr>
+<tr><td>Boolean</td><td><code>z.boolean()</code></td></tr>
+<tr><td>ISO date, date-only values</td><td><code>z.string().date()</code></td></tr>
+<tr><td>ISO date with times</td><td><code>z.string().datetime()</code></td></tr>
+<tr><td>Email address</td><td><code>z.string().email()</code></td></tr>
+<tr><td>UUID</td><td><code>z.string().uuid()</code></td></tr>
+<tr><td>URL</td><td><code>z.string().url()</code></td></tr>
+<tr><td>Anything else</td><td><code>z.string()</code></td></tr>
+<tr><td>Column has empty cells</td><td><code>.nullable()</code> appended</td></tr>
+</table></div>
+<h2>The steps</h2>
+<ol>
+<li><strong>Open the CSV.</strong> Load the file in <a href="../apps/chaosmonkey-csv/app/">ChaosMonkey CSV</a>. The file is parsed on your device and never uploaded. The free plan analyzes the first 500 rows; reprocessing a larger file needs Pro.</li>
+<li><strong>Read the inferred types, then check the anomalies.</strong> Every cell that breaks its column's majority type is flagged in the anomaly grid. Fix the source cell, apply a one-click repair (for example trim whitespace or standardize nulls), or override that column's type in the grid — each choice changes the schema you generate.</li>
+<li><strong>Check the missing cells.</strong> A column with any empty cell becomes <code>.nullable()</code> in the output. If an empty cell is a loading error rather than real missing data, fix it before generating, or you will bake a wrong nullability into your importer.</li>
+<li><strong>Set the table name and copy from the Zod tab.</strong> The name drives the schema and type names (<code>customersSchema</code>, <code>Customers</code>). Review the generated field names before pasting them into your code.</li>
+</ol>
+<h2>Limits</h2>
+<ul>
+<li><strong>Inference is a majority vote over the rows loaded</strong> — the first 500 on the free plan. A column that is mostly integers stays numeric even where a few text cells appear; those cells are anomalies for you to decide on, not silently absorbed.</li>
+<li><strong>CSV cells are text on disk.</strong> A column inferred as integer generates <code>z.number().int()</code>, so feed the schema parsed numbers (or coerce on read), not raw strings, or validation will fail on type alone.</li>
+<li><strong>The generated schema mirrors the data; it is not your business rules.</strong> Ranges, required-field policy and cross-field checks are yours to add with <code>.refine()</code> and friends.</li>
+</ul>
+<h2>FAQ</h2>
+<h3>Does it read the CSV directly, or do I convert to JSON first?</h3>
+<p>Directly. Load the .csv file, check the inferred column types and anomalies, then copy the schema from the Zod tab — no JSON intermediate step.</p>
+<h3>Why does a field get .nullable()?</h3>
+<p>Because at least one loaded row has an empty cell in that column. If empty cells are a loading error rather than real missing data, fix the file or the repairs first and regenerate.</p>
+<h3>Is the generated schema the final validation for my importer?</h3>
+<p>No. It mirrors the types inferred from the loaded rows. Add your own ranges, required-field rules and cross-field checks, and decide what to do with cells the anomaly grid flags.</p>
+<div class="card">
+<h3>Generate yours free</h3>
+<p>ChaosMonkey CSV infers the schema from your CSV in the browser — audit, repairs and all four code generators (TypeScript, Zod, Pydantic v2, PostgreSQL) work free on the first 500 rows. Files are never uploaded.</p>
+<p class="page-actions"><a class="cta solid" href="../apps/chaosmonkey-csv/app/" data-track="guide_product_click" data-product="chaosmonkey-csv">Open ChaosMonkey CSV</a><a class="cta" href="../apps/chaosmonkey-csv/" data-track="guide_product_click" data-product="chaosmonkey-csv">Explore ChaosMonkey CSV</a></p>
+</div>
+"""),
+    ("vscode-excel-viewer-xlsx.html", "Open .xlsx in VS Code with an Excel viewer extension",
+     "Open .xlsx, .xlsm and .ods files read-only in VS Code: install the viewer extension from its .vsix, inspect each cell's value, formula and number format, check hidden sheets and defined names, and copy a range as CSV or Markdown.",
+     "Open .xlsx, .xlsm and .ods files read-only in VS Code with the Workbook Inspector extension: inspect value, formula and number format per cell, and copy ranges as CSV or Markdown.", """
+<p class="kicker">Guide - VS Code spreadsheets</p>
+<h1>Open .xlsx in VS Code with an Excel viewer extension</h1>
+<p class="lede">VS Code cannot render a spreadsheet on its own. Workbook Inspector for XLSX registers as the viewer for <code>.xlsx</code>, <code>.xlsm</code> and <code>.ods</code> files, so opening one in VS Code shows a read-only grid instead of raw file bytes - and every cell can be inspected.</p>
+<h2>What you get</h2>
+<ul>
+<li><strong>A read-only grid</strong> for .xlsx, .xlsm and .ods files. Nothing is ever written back to the file.</li>
+<li><strong>A cell inspector:</strong> select a cell to see its type, stored value, displayed text, formula and number format in a side panel, with a Show formulas toggle that puts formulas in the grid instead of values.</li>
+<li><strong>Sheet facts:</strong> the used range and the row, column and formula counts of each sheet, hidden and very hidden sheets included, plus defined names with their scope.</li>
+<li><strong>Copy as CSV or Markdown</strong> for the selected range, and a Go to Cell command for jumping to a cell or range by address.</li>
+</ul>
+<h2>The steps</h2>
+<ol>
+<li><strong>Install the extension.</strong> Download the .vsix from the <a href="../apps/xlsx-inspector/">Workbook Inspector page</a> (it needs VS Code 1.110 or newer), then in the Extensions view choose "Install from VSIX..." from the "..." menu - or run <code>code --install-extension xlsx-inspector-0.1.0.vsix</code> in a terminal.</li>
+<li><strong>Open the workbook.</strong> Open the .xlsx, .xlsm or .ods file in VS Code; it opens in the Workbook Inspector grid. Workbooks are parsed on your device and their contents never leave it.</li>
+<li><strong>Inspect a cell.</strong> Select a cell: the side panel shows its type, stored value, displayed text, formula and number format. Turn on Show formulas to read formulas in the grid itself.</li>
+<li><strong>Check the sheet, then take data out.</strong> Read the used range and counts in the status line, look for hidden sheets and defined names, jump with Go to Cell, and copy the selection as CSV or Markdown when you need it elsewhere.</li>
+</ol>
+<h2>Limits</h2>
+<ul>
+<li><strong>Read-only by design.</strong> This is a viewer, not a spreadsheet editor: it displays and inspects workbooks and never writes changes back to the file. Edit in Excel or another spreadsheet editor, then reopen here to inspect the result.</li>
+<li><strong>Three formats.</strong> .xlsx, .xlsm and .ods open in the viewer; older .xls files do not.</li>
+<li><strong>Comparing workbooks is Pro.</strong> Viewing - the grid, the cell inspector, hidden sheets and defined names, Go to Cell and copy as CSV or Markdown - is free. The same Sync Sanctuary Pro key unlocks the two-workbook comparison in every Sync Sanctuary app that has Pro.</li>
+</ul>
+<h2>FAQ</h2>
+<h3>Can Workbook Inspector edit and save an .xlsx file?</h3>
+<p>No. It opens .xlsx, .xlsm and .ods files read-only in a grid; nothing is ever written back to the file. Open the workbook in Excel or another spreadsheet editor to change it.</p>
+<h3>What is free, and what does Pro add?</h3>
+<p>Viewing is free: the read-only grid, the cell inspector, hidden sheets and defined names, Go to Cell, and copy as CSV or Markdown all work without a key. Comparing two workbooks is the Pro feature.</p>
+<h3>Do my workbooks leave my machine?</h3>
+<p>No. Workbooks are read on your device and their contents never leave it. The only network request is the Pro license check, made only if you enter a key.</p>
+<div class="card">
+<h3>Open yours in VS Code</h3>
+<p>Workbook Inspector for XLSX renders .xlsx, .xlsm and .ods files read-only in VS Code, on your device, with the cell inspector free to use. It is distributed as a .vsix download, not from the Visual Studio Marketplace yet.</p>
+<p class="page-actions"><a class="cta solid" href="../apps/xlsx-inspector/xlsx-inspector-0.1.0.vsix" download data-track="guide_product_click" data-product="xlsx-inspector">Download the .vsix</a><a class="cta" href="../apps/xlsx-inspector/" data-track="guide_product_click" data-product="xlsx-inspector">Explore Workbook Inspector</a></p>
+</div>
+"""),
+    ("contract-red-flag-trap-clauses.html", "Check a contract for red flags and trap clauses online",
+     "Check a contract online for red flags and trap clauses: paste text or upload a .txt or .md file, get Critical and Warning flags with the flagged sentence highlighted, a fairness score out of 100 with a letter grade, and a suggested balanced clause for each flag.",
+     "Check a contract online for red flags and trap clauses: paste text or upload a .txt or .md file, get Critical and Warning flags with the flagged sentence highlighted, a fairness score out of 100 with a letter grade, and a suggested balanced clause for each flag - scanned on your device, never uploaded.", """
+<p class="kicker">Guide - Freelancer contracts</p>
+<h1>Check a contract for red flags and trap clauses online</h1>
+<p class="lede">Most freelancer contract traps are familiar patterns: IP assigned before payment, Net 90 terms, unlimited revisions, a non-compete wider than the job. ContractRedline checks pasted text or an uploaded .txt or .md contract against 15 trap-clause rules in your browser, highlights the flagged sentence, and grades every flag Critical, Warning or Friendly.</p>
+<h2>What it checks</h2>
+<p>Sentence-level rules catch trap clauses that are present - pre-payment IP assignment, slow payment (Net 45+), uncapped indemnification, termination without a kill fee, overbroad non-compete, unlimited revisions, perpetual or one-sided confidentiality, unilateral amendment, distant venue, and unlimited warranty. Document-level rules catch protections that are missing: no late fee or right to pause work, no carve-out for your pre-existing IP, no portfolio rights, no statement of work or change-order process, no expense reimbursement, and indemnity with no liability cap. Freelancer-friendly patterns that are present (Net 30 or faster, a liability cap, IP transferring only on payment) are shown as reassuring, not risky.</p>
+<h2>The steps</h2>
+<ol>
+<li><strong>Open ContractRedline.</strong> Load <a href="../apps/contractredline/app/">ContractRedline</a>, paste the contract text, upload a .txt or .md file, or load the sample contract to try it with nothing of your own. Contract text is scanned on your device and never uploaded.</li>
+<li><strong>Read the flags.</strong> Each flag highlights its sentence in the contract, with a plain-English explanation of why it matters and a suggested balanced clause. Filter by Critical, Warning or Friendly to work through the worst flags first.</li>
+<li><strong>Read the fairness score.</strong> The score starts at 100, drops 12 points per Critical flag and 6 per Warning, and rises by up to 10 points for friendly patterns present, shown out of 100 with a letter grade.</li>
+<li><strong>Negotiate.</strong> Use the suggested balanced clause wording in your reply. With Pro, replace a flagged clause with its balanced version in one click, export a redlined .md or .html, and build a negotiation email covering the flagged clauses.</li>
+</ol>
+<h2>Limits</h2>
+<ul>
+<li><strong>15 fixed pattern rules.</strong> The scanner is deterministic: a trap clause phrased in an unusual way can slip past a rule, and a missing-protection flag means the pattern was not detected, not that no protection exists anywhere in the document.</li>
+<li><strong>General information, not legal advice.</strong> A flag is not a legal determination that a clause is unenforceable, and a suggested balanced clause is a starting template. Have a licensed attorney review final terms.</li>
+<li><strong>Optional deep review is the one exception to local-only scanning.</strong> It uses your own API key and sends the text only to the provider you choose, only when you run it.</li>
+</ul>
+<h2>FAQ</h2>
+<h3>Does ContractRedline upload my contract?</h3>
+<p>No. Contract text is scanned on your device and never uploaded; the only request the app makes on its own is the Polar license check when you enter a key. The optional deep review sends text only to the provider you choose, only when you run it.</p>
+<h3>What does the free plan include?</h3>
+<p>Unlimited scans with all 15 trap-clause rules, the fairness score out of 100 with a letter grade, the highlighted contract, and a plain-English explanation with a suggested balanced clause for every flag. Pro adds one-click replacement of a flagged clause, redlined .md and .html export, and the negotiation email builder.</p>
+<h3>Is ContractRedline legal advice?</h3>
+<p>No. It is general information from 15 fixed pattern rules, not a legal determination. A clause phrased differently can slip past a rule, and a flagged clause is not automatically unenforceable - have a licensed attorney review final terms.</p>
+<div class="card">
+<h3>Scan yours free</h3>
+<p>ContractRedline scans a freelancer contract for 15 kinds of trap clauses in your browser - flags, fairness score, explanations and balanced clause text included, with nothing uploaded.</p>
+<p class="page-actions"><a class="cta solid" href="../apps/contractredline/app/" data-track="guide_product_click" data-product="contractredline">Open ContractRedline</a><a class="cta" href="../apps/contractredline/" data-track="guide_product_click" data-product="contractredline">Explore ContractRedline</a></p>
+</div>
+"""),
+    ("pure-white-background-photo-checker.html", "Pure white #FFFFFF background checker for product photos",
+     "Check a product photo for a pure white #FFFFFF background online: the white perimeter score counts border pixels that are exactly RGB(255,255,255) against a 99% target, near-white pixels above 240 on every channel snap to pure white in one click, and the photo is audited again.",
+     "Check a product photo for a pure white #FFFFFF background online: white perimeter score against a 99% target, one-click snapping of near-white pixels above 240 to pure white, frame fill and mobile pop scores, audited on your device with nothing uploaded.", """
+<p class="kicker">Guide - Product photos</p>
+<h1>Check a pure white #FFFFFF background in a product photo</h1>
+<p class="lede">A background that looks white on screen can still fail a pure-white check: a pixel counts only when its red, green and blue channels are all exactly 255. AlgorithmShield audits each photo on your device and reports the share of border pixels that are strictly RGB(255,255,255), then snaps near-white pixels to pure #FFFFFF in one click and audits the result again.</p>
+<h2>What it checks</h2>
+<p>Three scores, each against its own target. <strong>White perimeter:</strong> the percentage of pixels in the outer one-pixel border ring that are exactly RGB(255,255,255), target at least 99%. <strong>Frame fill:</strong> the detected product box as a share of the canvas, target at least 85%. <strong>Mobile pop:</strong> contrast and edge sharpness measured on a 150x150 downsample, target at least 45. An image passes the audit only when all three targets are met.</p>
+<h2>The steps</h2>
+<ol>
+<li><strong>Open AlgorithmShield.</strong> Load <a href="../apps/algorithmshield/app/">AlgorithmShield</a> and drop in JPG, PNG or WebP product photos, one or several at a time. Each photo is decoded and audited on your device; nothing is uploaded.</li>
+<li><strong>Read the white perimeter score.</strong> It tells you how much of the outer border is already pure #FFFFFF. Anything below 100% means some border pixels are near-white rather than pure white.</li>
+<li><strong>Snap near-white to pure white.</strong> The snap button rewrites every pixel whose red, green and blue channels are all above 240 to RGB(255,255,255), then re-audits the photo so you can see the new perimeter score. Reset restores the original pixels.</li>
+<li><strong>Export.</strong> Choose an Amazon (2000x2000), Etsy (2000x1600) or Shopify (2048x2048) preset, fit the photo onto the preset canvas with white padding, and download a ZIP named from your SKU with an audit report listing the white, fill and pop scores per image. JPEG exports have EXIF metadata stripped.</li>
+</ol>
+<h2>Limits</h2>
+<ul>
+<li><strong>The perimeter is the outer one-pixel ring only.</strong> A passing perimeter score says nothing about off-white pixels deeper inside the frame.</li>
+<li><strong>Snapping is by channel value, not a background mask.</strong> Any pixel with all three channels above 240 becomes pure white, including pale product detail. Check the preview after snapping, and use Reset if it went too far.</li>
+<li><strong>The product box is detected by a threshold.</strong> A pixel counts as product when any channel is below 250, so a soft shadow can enlarge the box and change the fill ratio.</li>
+<li><strong>Large images are downscaled before the audit.</strong> A photo larger than 4096 pixels on either side is scaled down first, so scores are measured on the scaled copy.</li>
+<li><strong>A passing score is this tool's audit, not a marketplace decision.</strong> It reports three measurements against three targets; it does not promise that any marketplace will accept or surface a listing.</li>
+</ul>
+<h2>FAQ</h2>
+<h3>Does AlgorithmShield upload my product photo?</h3>
+<p>No. Photos are decoded and audited on your device and never uploaded; the only request the app makes on its own is the Polar license check when you enter a key.</p>
+<h3>What does the free plan include?</h3>
+<p>The audit scores, near-white snapping to pure #FFFFFF and ZIP export all work free, with ZIP export limited to 5 images per batch. Pro adds auto-crop and pad to 86% frame fill and batch ZIP export of up to 1000 images.</p>
+<h3>What does the pure white score actually measure?</h3>
+<p>The share of pixels in the outer one-pixel border ring that are exactly RGB(255,255,255). The target is at least 99%; snapping rewrites every pixel whose red, green and blue channels are all above 240 to pure #FFFFFF, then the photo is audited again.</p>
+<div class="card">
+<h3>Check yours free</h3>
+<p>AlgorithmShield audits a product photo for a pure white #FFFFFF border, frame fill and mobile thumbnail pop on your device, snaps near-white pixels to pure white in one click, and exports a ZIP with an audit report - with nothing uploaded.</p>
+<p class="page-actions"><a class="cta solid" href="../apps/algorithmshield/app/" data-track="guide_product_click" data-product="algorithmshield">Open AlgorithmShield</a><a class="cta" href="../apps/algorithmshield/" data-track="guide_product_click" data-product="algorithmshield">Explore AlgorithmShield</a></p>
+</div>
+"""),
+    ("ai-prompt-diff-compare-two-versions.html", "AI prompt diff: compare two prompt versions",
+     "Compare two AI prompt versions with a word-level diff online: commit each version in PromptVault Git, pick Before and After in History & Diff, and see added and removed words inline with word counts and a similarity percentage.",
+     "Compare two AI prompt versions with a word-level diff online: commit each version, pick Before and After in History & Diff, and read added words highlighted and removed words struck through - computed on your device, nothing uploaded.", """
+<p class="kicker">Guide - LLM prompts</p>
+<h1>AI prompt diff: compare two prompt versions</h1>
+<p class="lede">When you edit a system prompt, the useful question is exactly what changed between two versions. PromptVault Git saves each version as a numbered commit and diffs any two commits in the same repo word by word in History &amp; Diff: added words are highlighted, removed words are struck through, and the tab shows added, removed and unchanged word counts with a similarity percentage.</p>
+<h2>What it compares</h2>
+<p>Two committed versions of one prompt. The diff tokenises each commit into words and whitespace runs and aligns them with a longest-common-subsequence pass, then renders the result inline as one readable paragraph: text present in both versions stays plain, words only in the After version are highlighted, and words only in the Before version are struck through. The counts split the differing words into added and removed, and similarity is the unchanged word count divided by unchanged plus removed plus added words, as a percentage.</p>
+<h2>The steps</h2>
+<ol>
+<li><strong>Commit the first version.</strong> Open <a href="../apps/promptvault-git/app/">PromptVault Git</a>, select or create a prompt repo, write the prompt, and click <strong>Commit new version</strong> with a commit message. It is saved as the next numbered version, v1, v2 and so on, in this browser only.</li>
+<li><strong>Edit and commit the second version.</strong> Change the wording, then commit again. Each commit keeps its full prompt text and message, so any two versions can be compared later, not only neighbours.</li>
+<li><strong>Pick Before and After.</strong> Open <strong>History &amp; Diff</strong>, choose the older commit as Before (old) and the newer one as After (new), and press <strong>Diff</strong>. Changing either picker re-renders the inline diff for the new pair.</li>
+<li><strong>Read the diff.</strong> Work through the paragraph: highlighted words were added, struck-through words were removed, and plain words are unchanged. The word-count chips and similarity percentage refresh when the tab re-renders.</li>
+</ol>
+<h2>Limits</h2>
+<ul>
+<li><strong>Committed versions only.</strong> Both sides must be commits in the same prompt repo. There is no paste-two-texts mode, so a one-off text you never committed cannot be diffed.</li>
+<li><strong>Word-level, not meaning-level.</strong> A paraphrase or a moved sentence shows as removals and additions even if the meaning barely changes, and similarity is a word-count ratio, not a quality score.</li>
+<li><strong>Very large prompts fall back to a coarse diff.</strong> When the two token counts multiply beyond 6,000,000 cells, the alignment gives up and shows the whole Before text as removed and the whole After text as added instead of word-level alignment.</li>
+<li><strong>Stored in this browser only.</strong> Repos, commits and prompts live in browser local storage and are not synced or backed up by the app; clearing browser storage removes them.</li>
+</ul>
+<h2>FAQ</h2>
+<h3>Does PromptVault Git upload my prompts to diff them?</h3>
+<p>No. Prompts and commits are stored only in this browser's local storage and the diff is computed on your device; the only request the app makes on its own is the Polar license check when you enter a key.</p>
+<h3>What does the free plan include?</h3>
+<p>Up to 3 prompt repos, with unlimited commits and diffs, the token and cost estimator and the offline mock test runner. Pro removes the repo and test-case limits, adds copy and download of the TypeScript and Python export, and adds A/B comparison of a test run against the previous commit.</p>
+<h3>Can I diff any two texts I paste?</h3>
+<p>No. Both sides must be saved commits in the same prompt repo: commit each version with a message first, then pick Before (old) and After (new) in History &amp; Diff.</p>
+<div class="card">
+<h3>Diff your two versions free</h3>
+<p>PromptVault Git commits numbered versions of a prompt and diffs any two of them word by word in your browser - highlighted additions, struck-through removals, and word counts - with nothing uploaded.</p>
+<p class="page-actions"><a class="cta solid" href="../apps/promptvault-git/app/" data-track="guide_product_click" data-product="promptvault-git">Open PromptVault Git</a><a class="cta" href="../apps/promptvault-git/" data-track="guide_product_click" data-product="promptvault-git">Explore PromptVault Git</a></p>
+</div>
+"""),
+    ("nginx-conf-formatter-indent-braces.html", "nginx.conf formatter: indent by braces in VS Code",
+     "Format an nginx.conf file in VS Code by brace depth: Format Document re-indents each block, keeps line breaks and token text, checks braces first, and changes nothing if its token safety check disagrees.",
+     "Format an nginx.conf file in VS Code by brace depth: re-indent by braces, keep every token's text, and verify with a re-tokenised safety check before anything is written.", """
+<p class="kicker">Guide - nginx configuration</p>
+<h1>Indent nginx.conf by braces, without changing a token</h1>
+<p class="lede">A messy nginx.conf is usually an indentation problem, not a content problem: server blocks drift, location blocks sit at the wrong depth, and closing braces land wherever the last edit left them. Safe Formatter and Linter for nginx conf re-indents by brace depth in VS Code - and proves, token by token, that it changed nothing else.</p>
+<h2>What Format Document does</h2>
+<p>Format Document, registered for the nginx language, walks the file token by token tracking brace depth. The indent unit is your editor's tabSize in spaces, or a tab when insertSpaces is off. Token text is copied unchanged and line breaks are kept; runs of blank lines are shortened to <code>nginxSafeFormat.maxBlankLines</code> (1 by default). Before anything is written, the output is re-tokenised and its token sequence compared with the input - a difference means no change at all.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Indent by brace depth"><table>
+<tr><th>Case</th><th>Indent</th></tr>
+<tr><td>Directive inside one unclosed <code>{</code> block</td><td>One indent unit per open brace</td></tr>
+<tr><td>Line starting with a closing brace</td><td>One level less, so the brace aligns with its opening block</td></tr>
+<tr><td>Run of blank lines</td><td>Shortened to <code>maxBlankLines</code> blank lines</td></tr>
+</table></div>
+<h2>The steps</h2>
+<ol>
+<li><strong>Install the extension.</strong> Download <code>safe-format-nginx-conf-0.1.0.vsix</code> from the <a href="../apps/safe-format-nginx-conf/">Safe Formatter and Linter for nginx conf page</a> (it needs VS Code 1.110 or newer), then in the Extensions view choose "Install from VSIX..." from the "..." menu - or run <code>code --install-extension safe-format-nginx-conf-0.1.0.vsix</code> in a terminal.</li>
+<li><strong>Open your nginx.conf.</strong> The file opens as an nginx document, and lint problems, if any, appear in the Problems panel as you type.</li>
+<li><strong>Run Format Document.</strong> The file is re-indented by brace depth. If the safety check disagrees with the result, nothing is written and a status-bar message names the reason.</li>
+<li><strong>Optional settings.</strong> <code>nginxSafeFormat.inlineSpacing</code> is <code>keep</code> by default, so aligned columns on a line stay aligned; set it to <code>single</code> to collapse them to one space. Format on save is off by default and applies only to manual saves.</li>
+</ol>
+<h2>Limits</h2>
+<ul>
+<li><strong>Indentation only.</strong> Line breaks are kept, so several directives written on one line stay on that line and are re-indented as a whole line.</li>
+<li><strong>It refuses rather than guesses.</strong> Unbalanced braces, an unterminated quoted string or Lua block, or a token difference in the safety check leave the file unchanged, with the reason in the status bar.</li>
+<li><strong>Formatting does not fix lint problems.</strong> It changes whitespace only; it does not add a missing semicolon or remove a duplicate directive. Those are reported separately in the Problems panel.</li>
+</ul>
+<h2>FAQ</h2>
+<h3>Does formatting an nginx.conf file change any of its tokens?</h3>
+<p>No. The formatter copies every token's text unchanged, re-tokenises its own output, and compares the token sequence with the original; if anything differs it changes nothing and reports the safety check instead.</p>
+<h3>What happens if the braces are unbalanced?</h3>
+<p>Nothing is formatted. The formatter checks braces first and, on an unbalanced file, leaves it unchanged and shows the reason in the status bar - for example a '{' that is never closed or a '}' without a matching '{'.</p>
+<h3>Is the nginx formatter free, and does it work offline?</h3>
+<p>Yes. Safe Formatter and Linter for nginx conf is MIT licensed with no Pro tier, account or license key, and the extension makes no network requests: it reads only the nginx documents you open in VS Code.</p>
+<div class="card">
+<h3>Format yours in VS Code</h3>
+<p>Safe Formatter and Linter for nginx conf re-indents an nginx file by brace depth on your machine, offline, with a token safety check before it writes anything. Free and MIT licensed, with no account.</p>
+<p class="page-actions"><a class="cta solid" href="../apps/safe-format-nginx-conf/safe-format-nginx-conf-0.1.0.vsix" download data-track="guide_product_click" data-product="safe-format-nginx-conf">Download the .vsix</a><a class="cta" href="../apps/safe-format-nginx-conf/" data-track="guide_product_click" data-product="safe-format-nginx-conf">Explore Safe Formatter and Linter for nginx conf</a></p>
+</div>
+"""),
+    ("jenkinsfile-formatter-vs-code.html", "Jenkinsfile formatter for VS Code: Format Document",
+     "Format a Jenkinsfile in VS Code with Format Document: re-indent every line from its bracket depth, trim trailing whitespace, give continuation lines an extra level, and change nothing while the file has a bracket or string problem.",
+     "Format a Jenkinsfile in VS Code: Format Document re-indents by bracket depth ({, ( and [), trims trailing whitespace, and returns no edits while the file has a bracket or string problem.", """
+<p class="kicker">Guide - Jenkins pipelines</p>
+<h1>Format a Jenkinsfile in VS Code with Format Document</h1>
+<p class="lede">VS Code has no built-in Jenkinsfile formatter, so a pasted pipeline keeps whatever indentation it arrived with: stages at column zero, steps blocks drifting, closing braces wherever they landed. Pipeline Syntax for Jenkinsfile registers a Format Document formatter for Jenkinsfiles that re-indents from bracket depth - and leaves the file alone entirely while it has a bracket or string problem.</p>
+<h2>What Format Document does</h2>
+<p>The formatter is registered for the jenkinsfile language - <code>Jenkinsfile</code>, <code>jenkinsfile</code>, <code>Jenkinsfile.*</code> and <code>.jenkinsfile</code> files. Each line is re-indented from its bracket depth, using your editor's tabSize and insertSpaces setting, and trailing whitespace is trimmed outside multi-line strings. A continuation line - one starting with <code>.</code>, <code>?.</code>, <code>&amp;&amp;</code>, <code>||</code>, <code>?</code> or <code>:</code>, or following a line that ends with an operator such as <code>&amp;&amp;</code> or <code>+</code> - gets one extra level. Lines that begin inside a multi-line string are never touched.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Indent by bracket depth"><table>
+<tr><th>Case</th><th>Indent</th></tr>
+<tr><td>Line inside a <code>{</code>, <code>(</code> or <code>[</code> block</td><td>One indent unit per bracket level</td></tr>
+<tr><td>Line starting with <code>}</code>, <code>)</code> or <code>]</code></td><td>One level less, aligning with the opening line</td></tr>
+<tr><td>Continuation line</td><td>One extra level beyond the bracket depth</td></tr>
+</table></div>
+<h2>The steps</h2>
+<ol>
+<li><strong>Install the extension.</strong> Download <code>jenkinsfile-pipeline-syntax-0.1.0.vsix</code> from the <a href="../apps/jenkinsfile-pipeline-syntax/">Pipeline Syntax for Jenkinsfile page</a> (it needs VS Code 1.115 or newer), then in the Extensions view choose "Install from VSIX..." from the "..." menu - or run <code>code --install-extension jenkinsfile-pipeline-syntax-0.1.0.vsix</code> in a terminal.</li>
+<li><strong>Open your Jenkinsfile.</strong> It opens as a jenkinsfile document, with structure problems, if any, in the Problems panel.</li>
+<li><strong>Run Format Document.</strong> Every line is re-indented from its bracket depth and trailing whitespace is trimmed. Nothing else is rewritten.</li>
+<li><strong>If nothing changes, fix the file first.</strong> The formatter returns no edits while the file has a bracket or string problem, so a silent Format Document usually means there is a bracket, string or comment problem to clear first.</li>
+</ol>
+<h2>Limits</h2>
+<ul>
+<li><strong>Re-indentation only.</strong> The formatter does not wrap, join or split lines, so a whole stage written on one line stays on one line, re-indented as a whole line.</li>
+<li><strong>It follows the brackets as written.</strong> It indents by bracket depth, not by pipeline meaning; whether a section is misplaced is a structure question reported separately, not something formatting rearranges.</li>
+<li><strong>No edits on a problem file.</strong> While there is a bracket or string problem the formatter changes nothing at all, rather than formatting around it.</li>
+</ul>
+<h2>FAQ</h2>
+<h3>What does Format Document change in a Jenkinsfile?</h3>
+<p>Only indentation and trailing whitespace. Each line is re-indented from its bracket depth ({, ( and [) using your editor's tab size and insertSpaces setting, and trailing whitespace is trimmed outside multi-line strings.</p>
+<h3>What happens if my Jenkinsfile has a bracket or string problem?</h3>
+<p>Nothing is changed. The formatter returns no edits while the file has a lexing error or a bracket problem, so formatting cannot silently alter code that does not parse cleanly.</p>
+<h3>Is the Jenkinsfile formatter free, and does it contact a Jenkins server?</h3>
+<p>Yes, it is free, and no. Pipeline Syntax for Jenkinsfile is MIT licensed with no Pro tier or license key, and the extension never connects to a Jenkins server; it reads only the Jenkinsfile you open, offline in VS Code.</p>
+<div class="card">
+<h3>Format yours in VS Code</h3>
+<p>Pipeline Syntax for Jenkinsfile adds a Format Document formatter to VS Code for Jenkinsfiles - bracket-depth re-indentation and trailing-whitespace trimming, offline, with no edits while the file has a bracket or string problem. Free and MIT licensed.</p>
+<p class="page-actions"><a class="cta solid" href="../apps/jenkinsfile-pipeline-syntax/jenkinsfile-pipeline-syntax-0.1.0.vsix" download data-track="guide_product_click" data-product="jenkinsfile-pipeline-syntax">Download the .vsix</a><a class="cta" href="../apps/jenkinsfile-pipeline-syntax/" data-track="guide_product_click" data-product="jenkinsfile-pipeline-syntax">Explore Pipeline Syntax for Jenkinsfile</a></p>
+</div>
+"""),
 ]
 
 # Frozen last-significant-change date (YYYY-MM-DD) per canonical path.
@@ -855,18 +1207,25 @@ LASTMOD = {
     "guides/moodle-duplicate-id-troubleshooting.html": "2026-12-10",
     "guides/ojs-35-galley-validation-checklist.html": "2026-12-09",
     "guides/ledger-sample-packet.html": "2026-12-10",
+    "guides/zod-schema-from-csv.html": "2026-12-13",
+    "guides/vscode-excel-viewer-xlsx.html": "2026-12-13",
+    "guides/contract-red-flag-trap-clauses.html": "2026-12-13",
+    "guides/pure-white-background-photo-checker.html": "2026-12-13",
+    "guides/ai-prompt-diff-compare-two-versions.html": "2026-12-13",
+    "guides/nginx-conf-formatter-indent-braces.html": "2026-12-13",
+    "guides/jenkinsfile-formatter-vs-code.html": "2026-12-13",
     "apps/": "2026-12-12",
     "apps/algorithmshield/": "2026-12-12",
-    "apps/chaosmonkey-csv/": "2026-12-12",
+    "apps/chaosmonkey-csv/": "2026-12-13",
     "apps/talktrack-hud/": "2026-12-12",
     "apps/paywallarchitect/": "2026-12-12",
     "apps/contractredline/": "2026-12-12",
-    "apps/demopolish/": "2026-12-12",
+    "apps/demopolish/": "2026-12-13",
     "apps/promptvault-git/": "2026-12-12",
     "apps/scopecreep-radar/": "2026-12-12",
     "apps/envshield/": "2026-12-12",
-    "apps/jenkinsfile-pipeline-syntax/": "2026-12-12",
-    "apps/safe-format-nginx-conf/": "2026-12-12",
+    "apps/jenkinsfile-pipeline-syntax/": "2026-12-13",
+    "apps/safe-format-nginx-conf/": "2026-12-13",
     "apps/xlsx-inspector/": "2026-12-12",
 }
 
@@ -898,6 +1257,13 @@ emit("guides/index.html", "Guides — Sync Sanctuary",
 <li><a href="./moodle-duplicate-id-troubleshooting.html">Fix duplicate question IDs when merging Moodle XML banks</a><p>Find (category, id) collisions by source line, resolve them, and prove counts with a receipt.</p></li>
 <li><a href="./ojs-35-galley-validation-checklist.html">Word to PDF + HTML + JATS for OJS 3.5: validation checklist</a><p>Cross-format metadata checks, JATS DTD validation, and SHA-256 verification before registration.</p></li>
 <li><a href="./ledger-sample-packet.html">Run the Ledger sample packet: two CSVs to a signed rollup</a><p>Map four columns in the October and November CSVs, keep credits signed and currencies separate, and verify six source references.</p></li>
+<li><a href="./zod-schema-from-csv.html">Generate a Zod schema from a CSV file</a><p>Infer each column's type from the rows, check anomalies and missing cells, then copy the z.object schema.</p></li>
+<li><a href="./vscode-excel-viewer-xlsx.html">Open .xlsx in VS Code with an Excel viewer extension</a><p>Read-only .xlsx, .xlsm and .ods viewing in VS Code, with value, formula and number format per cell.</p></li>
+<li><a href="./contract-red-flag-trap-clauses.html">Check a contract for red flags and trap clauses online</a><p>Paste or upload a contract: 15 trap-clause rules flag Critical and Warning clauses, highlight the sentence, and score fairness out of 100.</p></li>
+<li><a href="./pure-white-background-photo-checker.html">Pure white #FFFFFF background checker for product photos</a><p>Count border pixels that are exactly RGB(255,255,255) against a 99% target, snap near-white pixels above 240 to pure white, then re-audit.</p></li>
+<li><a href="./ai-prompt-diff-compare-two-versions.html">AI prompt diff: compare two prompt versions</a><p>Commit two prompt versions, pick Before and After in History &amp; Diff, and read the word-level diff inline with added, removed and unchanged counts.</p></li>
+<li><a href="./nginx-conf-formatter-indent-braces.html">nginx.conf formatter: indent by braces in VS Code</a><p>Re-indent an nginx.conf by brace depth with Format Document: token text unchanged, line breaks kept, and a safety check that changes nothing on a mismatch.</p></li>
+<li><a href="./jenkinsfile-formatter-vs-code.html">Jenkinsfile formatter for VS Code: Format Document</a><p>Re-indent a Jenkinsfile by bracket depth and trim trailing whitespace, with no edits at all while the file has a bracket or string problem.</p></li>
 </ul>
 """ + cta_row("../"), track=True,
      extra_head=itemlist_jsonld(GUIDES) + "\n" + breadcrumb_jsonld(
@@ -1065,6 +1431,49 @@ def app_version(app):
     return f'Version {escape(app["version"])}.'
 
 
+# Guide pages linked from an app's product page: slug -> (guides/ file, title, blurb).
+APP_GUIDES = {
+    "chaosmonkey-csv": [
+        ("zod-schema-from-csv.html", "Generate a Zod schema from a CSV file",
+         "Infer each column's type from your CSV and copy a Zod object schema, with .nullable() where cells are missing."),
+    ],
+    "xlsx-inspector": [
+        ("vscode-excel-viewer-xlsx.html", "Open .xlsx in VS Code with an Excel viewer extension",
+         "Read-only .xlsx, .xlsm and .ods viewing in VS Code, with value, formula and number format per cell."),
+    ],
+    "contractredline": [
+        ("contract-red-flag-trap-clauses.html", "Check a contract for red flags and trap clauses online",
+         "Paste or upload a contract and get its red flags highlighted: 15 trap-clause rules, a fairness score, and a balanced clause for each flag."),
+    ],
+    "algorithmshield": [
+        ("pure-white-background-photo-checker.html", "Pure white #FFFFFF background checker for product photos",
+         "Count border pixels that are exactly RGB(255,255,255) against a 99% target, snap near-white pixels above 240 to pure white, then re-audit."),
+    ],
+    "promptvault-git": [
+        ("ai-prompt-diff-compare-two-versions.html", "AI prompt diff: compare two prompt versions",
+         "Commit two prompt versions, pick Before and After in History & Diff, and read the word-level diff inline with added, removed and unchanged counts."),
+    ],
+    "safe-format-nginx-conf": [
+        ("nginx-conf-formatter-indent-braces.html", "nginx.conf formatter: indent by braces in VS Code",
+         "Re-indent an nginx.conf by brace depth with Format Document: token text unchanged, line breaks kept, and a safety check that changes nothing on a mismatch."),
+    ],
+    "jenkinsfile-pipeline-syntax": [
+        ("jenkinsfile-formatter-vs-code.html", "Jenkinsfile formatter for VS Code: Format Document",
+         "Re-indent a Jenkinsfile by bracket depth and trim trailing whitespace, with no edits at all while the file has a bracket or string problem."),
+    ],
+}
+
+
+def app_guides(app):
+    entries = APP_GUIDES.get(app["slug"])
+    if not entries:
+        return ""
+    items = "\n".join(
+        f'<li><a href="../../guides/{rel}">{escape(title)}</a><p>{escape(blurb)}</p></li>'
+        for rel, title, blurb in entries)
+    return f"<h2>Guides</h2>\n<ul>\n{items}\n</ul>\n"
+
+
 def app_page(app):
     actions = primary_action(app) + (pro_button(app["slug"], app["slug"]) if sells_pro(app) else "")
     note = f'\n<p class="note">{escape(app["note"])}</p>' if app.get("note") else ""
@@ -1087,7 +1496,7 @@ def app_page(app):
 <h2>Privacy</h2>
 <p>{escape(app["privacy"])}</p>
 {app_setup(app)}
-<h2>Version</h2>
+{app_guides(app)}<h2>Version</h2>
 <p>{app_version(app)}</p>
 <p class="page-actions"><a class="cta" href="../">All apps</a><a class="cta" href="mailto:{SUPPORT}?subject={question}">Ask a question</a></p>
 """

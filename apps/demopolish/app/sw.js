@@ -1,6 +1,6 @@
 /* DemoPolish service worker — offline app shell for the studio. */
 const CACHE_PREFIX = 'demopolish-'
-const CACHE = CACHE_PREFIX + 'v1'
+const CACHE = CACHE_PREFIX + 'v2'
 
 const ASSETS = [
   './',
@@ -47,17 +47,25 @@ self.addEventListener('fetch', (event) => {
     return
   }
 
-  // Static assets: cache first, revalidate in the background.
+  // Static assets: serve the cache, revalidate in the background so
+  // unhashed files (manifest, icons) refresh on the next load. Hashed
+  // bundles change URL per build, so a miss always fetches the new file.
   event.respondWith(
     caches.match(request).then((hit) => {
-      if (hit) return hit
-      return fetch(request).then((response) => {
-        if (response.ok && response.type === 'basic') {
-          const copy = response.clone()
-          caches.open(CACHE).then((cache) => cache.put(request, copy))
-        }
-        return response
-      })
+      const revalidate = fetch(request)
+        .then((response) => {
+          if (response.ok && response.type === 'basic') {
+            const copy = response.clone()
+            caches.open(CACHE).then((cache) => cache.put(request, copy))
+          }
+          return response
+        })
+        .catch(() => hit)
+      if (hit) {
+        event.waitUntil(revalidate)
+        return hit
+      }
+      return revalidate
     }),
   )
 })

@@ -48,7 +48,7 @@
     ],
     "free_tier": "Everything above works free on the first 500 rows of a file: audit, repairs, cleaned .csv/.json export of those rows, all four code generators, and generating and previewing chaos datasets.",
     "pro_unlocks": "Unlimited rows (parsed in a Web Worker), chaos-dataset .csv and .json export, and saved schema templates. The same Sync Sanctuary Pro key (19 USD once) unlocks Pro in every Sync Sanctuary app.",
-    "privacy": "Files are parsed in a Web Worker on your device and never uploaded; the only network request is the Polar license check when you enter a key.",
+    "privacy": "Files are parsed on your device (in a Web Worker where available) and never uploaded; the only network request is the Polar license check when you enter a key.",
     "version": "1.0.1",
     "kind": "web-app",
     "shots": [
@@ -83,7 +83,7 @@
     ],
     "free_tier": "1 playbook, 3 battlecards per playbook, and HUD sessions of up to 10 minutes. Session export works free; the full post-call analytics breakdown shows a teaser only.",
     "pro_unlocks": "Unlimited playbooks, unlimited battlecards, HUD sessions with no time limit, and the full post-call analytics. The same Sync Sanctuary Pro key (19 USD once) unlocks Pro in every Sync Sanctuary app.",
-    "privacy": "Playbooks, scripts and session stats stay in your browser's local storage and the app's only request is the Polar license check when you enter a key, though optional voice sync uses your browser's speech service, which may send audio to the browser vendor.",
+    "privacy": "Playbooks, scripts and session stats stay in your browser's local storage and the only request the app makes itself is the Polar license check when you enter a key; optional voice sync uses your browser's speech service, which may send audio to the browser vendor.",
     "version": "1.0.1",
     "kind": "web-app",
     "shots": [
@@ -146,7 +146,7 @@
     "one_line": "Scans freelancer contracts for 15 kinds of trap clauses in your browser.",
     "bullets": [
       "Checks pasted text or an uploaded .txt or .md contract against 15 trap-clause rules.",
-      "Grades every flag Critical, Warning or Friendly and highlights the sentence in the contract.",
+      "Grades every flag Critical, Warning or Friendly and highlights the flagged sentence where the flag points to one.",
       "Gives a fairness score out of 100 with a letter grade.",
       "Shows a plain-English explanation and a suggested balanced clause for each flag.",
       "Includes a sample contract so you can try it without pasting anything."
@@ -178,15 +178,15 @@
     "folder": "17-demopolish",
     "name": "DemoPolish",
     "slug": "demopolish",
-    "one_line": "Records product demos in your browser and adds automatic click zoom.",
+    "one_line": "Records product demos in your browser and adds spring zoom keyframes that you place with a click.",
     "bullets": [
       "Records a screen, window or tab, or a built-in sample product screen.",
-      "Turns your clicks into spring-physics zoom keyframes that you can edit.",
+      "Click the preview to add a spring-physics zoom keyframe at that spot; every keyframe can be edited. In the built-in sample screen your clicks become keyframes by themselves. A browser page cannot see clicks in other windows, so on a recording of another window, tab or screen you place the zooms.",
       "Frames the video in 16:9, 1:1 or 9:16 with backgrounds, padding, corner radius and shadow.",
       "Exports WebM or MP4 (depending on what your browser supports) with no upload step.",
       "Imports an existing video instead of recording one."
     ],
-    "free_tier": "Recordings stop at 45 seconds and exports are capped at 45 seconds (the studio can trim a longer clip to 45 seconds); export resolution is 720p. Framing, backgrounds, auto-zoom keyframes and WebM or MP4 export are all available.",
+    "free_tier": "Recordings stop at 45 seconds and exports are capped at 45 seconds (the studio can trim a longer clip to 45 seconds); export resolution is 720p. Framing, backgrounds, zoom keyframes and WebM or MP4 export are all available.",
     "pro_unlocks": "Sync Sanctuary Pro ($19 once, one key for every Sync Sanctuary app) removes the 45-second recording and export caps and unlocks 1080p and 4K export.",
     "privacy": "Recordings and exports are processed on your device and never uploaded; the only request the app makes is the license key check with Polar when you enter a key.",
     "version": "1.0.1",
@@ -218,7 +218,7 @@
       "Commits numbered versions of a system prompt with a message for each change.",
       "Shows word-level diffs between any two versions.",
       "Estimates token counts and compares the cost of the prompt across 12 models.",
-      "Runs prompt tests with JSON, key, regex and word-count assertions against an offline mock model or your own API key.",
+      "Runs prompt tests with JSON, key, forbidden-regex and word-count assertions against an offline mock model or your own API key.",
       "Exports a prompt as TypeScript or Python code."
     ],
     "free_tier": "Up to 3 prompt repos and 5 test cases per prompt, with unlimited commits, diffs, the token and cost estimator and the offline mock test runner. The export tab shows the generated code but copying and downloading it needs Pro.",
@@ -262,9 +262,8 @@
     "privacy": "Messages are checked on your device with fixed keyword rules and stored only in your browser. Nothing leaves your device unless you press Refine with your own AI key (it goes to the provider you chose) or enter a Pro key (the key is checked with Polar).",
     "version": "1.0.3",
     "store_url": "https://chromewebstore.google.com/detail/ghahhbfebljgdijphnpdakogdgdngmlf",
-    "live_version": "1.0.1",
+    "live_version": "1.0.3",
     "pro_from_version": "1.0.3",
-    "note": "License keys for Sync Sanctuary Pro will work from version 1.0.3. The Chrome Web Store has version 1.0.1 today, so Pro cannot be bought for this extension yet.",
     "shots": [
       {
         "file": "shot-1.webp",
@@ -293,7 +292,7 @@
       "Scans plain-text and rich-text pastes on ChatGPT, Claude, Gemini, GitHub, Stack Overflow and Slack before the text is inserted",
       "Replaces API keys, cloud tokens, connection strings and credentials with placeholders such as REDACTED_GITHUB_TOKEN_1",
       "Restores the original values locally when you copy a redacted response back out",
-      "Keeps the placeholder map in session storage for each tab and site; Clear Session Vault in the popup removes it",
+      "Keeps the placeholder map in session storage for each tab and site; Clear Session Vault in the popup removes the active tab's map for that site",
       "Uses pattern and entropy heuristics, so it is not a replacement for full data loss prevention"
     ],
     "free_tier": "Everything in the extension is free and needs no account or checkout. There is no Pro tier.",
@@ -328,7 +327,7 @@
     "one_line": "Highlighting, structure checks, a stage outline, a formatter, snippets and hover help for Jenkinsfiles, all offline in VS Code.",
     "bullets": [
       "Highlights declarative and scripted pipelines and every Groovy string form, so a brace inside a shell script no longer shows as a stray bracket",
-      "Reports unbalanced brackets in any Jenkinsfile and, in declarative pipelines, misplaced or missing sections such as a stage with no steps or post inside stages",
+      "Reports unbalanced brackets in any Jenkinsfile and, in declarative pipelines, misplaced or missing sections such as a stage with none of steps, stages, parallel or matrix, or post inside stages",
       "Lists the pipeline, its stages (nested and parallel included) and post blocks in the Outline view and breadcrumbs",
       "Format Document re-indents by bracket depth and trims trailing whitespace, and changes nothing while the file has a bracket, string or comment problem",
       "21 snippets, plus hover help for pipeline sections, directives, post and when conditions and common steps"
@@ -418,7 +417,7 @@
       "Opens workbooks in a read-only grid; nothing is ever written back to the file",
       "Shows each cell's type, stored value, displayed text, formula and number format in a side panel, with a toggle to show formulas in the grid",
       "Shows the used range, row, column and formula counts of each sheet, hidden and very hidden sheets, and defined names with their scope",
-      "Copies any selected range as CSV or as a Markdown table",
+      "Copies a selected range (up to 1,000,000 cells) as CSV or as a Markdown table",
       "Parses workbooks in a background worker thread and draws only the visible cells"
     ],
     "free_tier": "Viewing is free: the read-only grid, cell inspector, hidden sheets and defined names, Go to Cell, and copy as CSV or Markdown all work without a key.",

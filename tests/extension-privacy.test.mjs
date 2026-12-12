@@ -11,7 +11,7 @@ const noNetwork = /\b(?:makes|initiates|sends) no (?:outbound )?network (?:reque
 
 test("each licensed extension's privacy page describes the Polar license check", async () => {
   const pages = (await readdir(root)).filter((name) => name.endsWith(".html") && !withoutLicense.has(name));
-  assert.equal(pages.length, 15);
+  assert.equal(pages.length, 13);
   for (const name of pages) {
     const body = text(await read(name));
     assert.match(body, /api\.polar\.sh/, name);

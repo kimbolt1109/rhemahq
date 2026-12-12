@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open .xlsx in VS Code with an Excel viewer extension — Sync Sanctuary</title>
+<meta name="description" content="Open .xlsx, .xlsm and .ods files read-only in VS Code with the Workbook Inspector extension: inspect value, formula and number format per cell, and copy ranges as CSV or Markdown.">
+<link rel="canonical" href="https://rhemahq.com/guides/vscode-excel-viewer-xlsx.html">
+<meta property="og:title" content="Open .xlsx in VS Code with an Excel viewer extension — Sync Sanctuary">
+<meta property="og:description" content="Open .xlsx, .xlsm and .ods files read-only in VS Code with the Workbook Inspector extension: inspect value, formula and number format per cell, and copy ranges as CSV or Markdown.">
+<meta property="og:url" content="https://rhemahq.com/guides/vscode-excel-viewer-xlsx.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://rhemahq.com/assets/archive-cover.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Open .xlsx in VS Code with an Excel viewer extension — Sync Sanctuary">
+<meta name="twitter:description" content="Open .xlsx, .xlsm and .ods files read-only in VS Code with the Workbook Inspector extension: inspect value, formula and number format per cell, and copy ranges as CSV or Markdown.">
+<meta name="twitter:image" content="https://rhemahq.com/assets/archive-cover.webp">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-DQwO4r3loK1DPy8YgeXlG.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23214337'/><path d='M9,17l5,5l9,-11' stroke='%23DDE9CF' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/page.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Open .xlsx in VS Code with an Excel viewer extension",
+  "description": "Open .xlsx, .xlsm and .ods files read-only in VS Code with the Workbook Inspector extension: inspect value, formula and number format per cell, and copy ranges as CSV or Markdown.",
+  "url": "https://rhemahq.com/guides/vscode-excel-viewer-xlsx.html",
+  "mainEntityOfPage": "https://rhemahq.com/guides/vscode-excel-viewer-xlsx.html",
+  "inLanguage": "en",
+  "image": "https://rhemahq.com/assets/archive-cover.webp",
+  "about": "Workbook Inspector for XLSX",
+  "author": {
+    "@id": "https://rhemahq.com/#organization"
+  },
+  "publisher": {
+    "@id": "https://rhemahq.com/#organization"
+  },
+  "isPartOf": {
+    "@id": "https://rhemahq.com/#website"
+  },
+  "datePublished": "2026-12-13",
+  "dateModified": "2026-12-13"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://rhemahq.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://rhemahq.com/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Open .xlsx in VS Code with an Excel viewer extension",
+      "item": "https://rhemahq.com/guides/vscode-excel-viewer-xlsx.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can Workbook Inspector edit and save an .xlsx file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It opens .xlsx, .xlsm and .ods files read-only in a grid; nothing is ever written back to the file. Open the workbook in Excel or another spreadsheet editor to change it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is free, and what does Pro add?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Viewing is free: the read-only grid, the cell inspector, hidden sheets and defined names, Go to Cell, and copy as CSV or Markdown all work without a key. Comparing two workbooks is the Pro feature."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do my workbooks leave my machine?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Workbooks are read on your device and their contents never leave it. The only network request is the Pro license check, made only if you enter a key."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>Sync Sanctuary</a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="../#tools">Tools</a>
+      <a href="../#demos">Demos</a>
+      <a href="../guides/">Guides</a>
+      <a href="../apps/">Apps</a>
+    </nav>
+    <a class="button header-action" href="../#get">Get the tools <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main class="container page-content" id="main">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="./">Guides</a> / <span aria-current="page">Open .xlsx in VS Code with an Excel viewer extension</span></nav>
+<p class="kicker">Guide - VS Code spreadsheets</p>
+<h1>Open .xlsx in VS Code with an Excel viewer extension</h1>
+<p class="lede">VS Code cannot render a spreadsheet on its own. Workbook Inspector for XLSX registers as the viewer for <code>.xlsx</code>, <code>.xlsm</code> and <code>.ods</code> files, so opening one in VS Code shows a read-only grid instead of raw file bytes - and every cell can be inspected.</p>
+<h2>What you get</h2>
+<ul>
+<li><strong>A read-only grid</strong> for .xlsx, .xlsm and .ods files. Nothing is ever written back to the file.</li>
+<li><strong>A cell inspector:</strong> select a cell to see its type, stored value, displayed text, formula and number format in a side panel, with a Show formulas toggle that puts formulas in the grid instead of values.</li>
+<li><strong>Sheet facts:</strong> the used range and the row, column and formula counts of each sheet, hidden and very hidden sheets included, plus defined names with their scope.</li>
+<li><strong>Copy as CSV or Markdown</strong> for the selected range, and a Go to Cell command for jumping to a cell or range by address.</li>
+</ul>
+<h2>The steps</h2>
+<ol>
+<li><strong>Install the extension.</strong> Download the .vsix from the <a href="../apps/xlsx-inspector/">Workbook Inspector page</a> (it needs VS Code 1.110 or newer), then in the Extensions view choose "Install from VSIX..." from the "..." menu - or run <code>code --install-extension xlsx-inspector-0.1.0.vsix</code> in a terminal.</li>
+<li><strong>Open the workbook.</strong> Open the .xlsx, .xlsm or .ods file in VS Code; it opens in the Workbook Inspector grid. Workbooks are parsed on your device and their contents never leave it.</li>
+<li><strong>Inspect a cell.</strong> Select a cell: the side panel shows its type, stored value, displayed text, formula and number format. Turn on Show formulas to read formulas in the grid itself.</li>
+<li><strong>Check the sheet, then take data out.</strong> Read the used range and counts in the status line, look for hidden sheets and defined names, jump with Go to Cell, and copy the selection as CSV or Markdown when you need it elsewhere.</li>
+</ol>
+<h2>Limits</h2>
+<ul>
+<li><strong>Read-only by design.</strong> This is a viewer, not a spreadsheet editor: it displays and inspects workbooks and never writes changes back to the file. Edit in Excel or another spreadsheet editor, then reopen here to inspect the result.</li>
+<li><strong>Three formats.</strong> .xlsx, .xlsm and .ods open in the viewer; older .xls files do not.</li>
+<li><strong>Comparing workbooks is Pro.</strong> Viewing - the grid, the cell inspector, hidden sheets and defined names, Go to Cell and copy as CSV or Markdown - is free. The same Sync Sanctuary Pro key unlocks the two-workbook comparison in every Sync Sanctuary app that has Pro.</li>
+</ul>
+<h2>FAQ</h2>
+<h3>Can Workbook Inspector edit and save an .xlsx file?</h3>
+<p>No. It opens .xlsx, .xlsm and .ods files read-only in a grid; nothing is ever written back to the file. Open the workbook in Excel or another spreadsheet editor to change it.</p>
+<h3>What is free, and what does Pro add?</h3>
+<p>Viewing is free: the read-only grid, the cell inspector, hidden sheets and defined names, Go to Cell, and copy as CSV or Markdown all work without a key. Comparing two workbooks is the Pro feature.</p>
+<h3>Do my workbooks leave my machine?</h3>
+<p>No. Workbooks are read on your device and their contents never leave it. The only network request is the Pro license check, made only if you enter a key.</p>
+<div class="card">
+<h3>Open yours in VS Code</h3>
+<p>Workbook Inspector for XLSX renders .xlsx, .xlsm and .ods files read-only in VS Code, on your device, with the cell inspector free to use. It is distributed as a .vsix download, not from the Visual Studio Marketplace yet.</p>
+<p class="page-actions"><a class="cta solid" href="../apps/xlsx-inspector/xlsx-inspector-0.1.0.vsix" download data-track="guide_product_click" data-product="xlsx-inspector">Download the .vsix</a><a class="cta" href="../apps/xlsx-inspector/" data-track="guide_product_click" data-product="xlsx-inspector">Explore Workbook Inspector</a></p>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>Sync Sanctuary</a>
+    <nav aria-label="Footer">
+      <a href="../guides/">Guides</a><a href="../refund.html">Refunds</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+    </nav>
+    <p>© 2026 Sync Sanctuary</p>
+  </div>
+</footer>
+<script type="module" src="../src/track.js"></script>
+</body>
+</html>

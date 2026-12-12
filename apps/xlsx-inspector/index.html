@@ -114,7 +114,7 @@
 <li>Opens workbooks in a read-only grid; nothing is ever written back to the file</li>
 <li>Shows each cell&#x27;s type, stored value, displayed text, formula and number format in a side panel, with a toggle to show formulas in the grid</li>
 <li>Shows the used range, row, column and formula counts of each sheet, hidden and very hidden sheets, and defined names with their scope</li>
-<li>Copies any selected range as CSV or as a Markdown table</li>
+<li>Copies a selected range (up to 1,000,000 cells) as CSV or as a Markdown table</li>
 <li>Parses workbooks in a background worker thread and draws only the visible cells</li>
 </ul>
 <figure class="app-shot"><img src="./shot-2.webp" width="1280" height="800" alt="Workbook Inspector with Show formulas on and a range of formula cells selected." loading="lazy" decoding="async"></figure>
@@ -139,6 +139,10 @@
 <li>In VS Code, open the Extensions view, click the &quot;...&quot; menu, choose &quot;Install from VSIX...&quot; and pick the file.</li>
 <li>Or from a terminal, run: code --install-extension xlsx-inspector-0.1.0.vsix</li>
 </ol>
+<h2>Guides</h2>
+<ul>
+<li><a href="../../guides/vscode-excel-viewer-xlsx.html">Open .xlsx in VS Code with an Excel viewer extension</a><p>Read-only .xlsx, .xlsm and .ods viewing in VS Code, with value, formula and number format per cell.</p></li>
+</ul>
 <h2>Version</h2>
 <p>Version 0.1.0.</p>
 <p class="page-actions"><a class="cta" href="../">All apps</a><a class="cta" href="mailto:support@rhemahq.com?subject=Workbook%20Inspector%20for%20XLSX%20question">Ask a question</a></p>
