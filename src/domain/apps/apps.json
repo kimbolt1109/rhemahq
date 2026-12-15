@@ -450,5 +450,40 @@
     },
     "vsix_size": 401382,
     "vsix_sha256": "403c62586ba226c26fb501e730897c5416bb989c3251842addca5c0c8f337472"
+  },
+  {
+    "folder": "29-crossword-maker",
+    "name": "Crossword Maker",
+    "slug": "crossword-maker",
+    "kind": "web-app",
+    "one_line": "Turn your own word list and clues into a numbered, printable crossword in your browser.",
+    "bullets": [
+      "Type words and clues one per line (WORD | clue) using 2 to 19 letters A–Z",
+      "Automatic intersecting grid layout with numbered Across and Down clue lists; answers that cannot cross are reported instead of forced into the grid",
+      "Show answers in the grid to check your work, then print the puzzle or save it as a PDF from the browser print dialog",
+      "Free builds each puzzle from up to 10 entries",
+      "Pro unlocks unlimited entries, a separate printable answer key page, and JSON export of the finished puzzle"
+    ],
+    "free_tier": "Up to 10 entries per puzzle with automatic grid layout, numbered Across and Down clues, Show answers in the grid, and printing or saving the puzzle as a PDF.",
+    "pro_unlocks": "Unlimited entries per puzzle, a separate printable answer key page, and JSON export of the finished grid and clues. The same Sync Sanctuary Pro key (19 USD once) unlocks Pro in every Sync Sanctuary app.",
+    "privacy": "Words, clues and puzzles stay in this browser and are never uploaded; the only network request the app makes itself is the Polar license check when you activate a key.",
+    "version": "1.0.0",
+    "shots": [
+      {
+        "file": "shot-1.webp",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "file": "shot-2.webp",
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "thumb": {
+      "file": "thumb.webp",
+      "width": 640,
+      "height": 400
+    }
   }
 ]

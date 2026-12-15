@@ -1317,6 +1317,8 @@ SHOT_ALT = {
                                "A messy nginx config beside the same file after Format Document."),
     "xlsx-inspector": ("A sales workbook in Workbook Inspector, with the formula and number format of cell F3 in the side panel.",
                        "Workbook Inspector with Show formulas on and a range of formula cells selected."),
+    "crossword-maker": ("Crossword Maker with eleven words and clues loaded, showing the numbered grid and Across and Down clue lists.",
+                        "Crossword Maker with Show answers ticked so the completed letters appear in the grid."),
 }
 
 

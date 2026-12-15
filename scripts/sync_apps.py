@@ -28,6 +28,7 @@ FOLDERS = (
     "16-contractredline", "17-demopolish", "18-promptvault-git",
     "08-scopecreep-radar", "24-envshield",
     "26-jenkinsfile-support", "27-nginx-conf-tools", "28-xlsx-inspector",
+    "29-crossword-maker",
 )
 REQUIRED = ("name", "slug", "one_line", "bullets", "free_tier", "pro_unlocks", "privacy", "version")
 REQUIRED_BY_KIND = {

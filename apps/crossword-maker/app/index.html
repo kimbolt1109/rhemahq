@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crossword Maker — Sync Sanctuary</title>
+<meta name="description" content="Turn your own word list and clues into a printable crossword in your browser. Free up to 10 entries; Pro unlocks unlimited entries, the answer key and JSON export.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2314201c'/><path d='M8 8h16v16H8z' fill='%23dde9cf'/><path d='M8 16h16M16 8v16' stroke='%2314201c' stroke-width='2'/></svg>">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="top">
+  <a href="../../../../apps/">← All Sync Sanctuary apps</a>
+  <span>Free tool · Pro $19 once unlocks every Sync Sanctuary app</span>
+</header>
+<main class="wrap">
+  <section class="panel builder" aria-labelledby="page-title">
+    <h1 id="page-title">Crossword Maker</h1>
+    <p class="lede">Type your own words and clues and get a numbered, printable crossword. Everything runs in this browser.</p>
+
+    <label class="field">Puzzle title
+      <input id="title" type="text" value="My Crossword" maxlength="80" autocomplete="off">
+    </label>
+
+    <label class="field">Words and clues <span class="hint">one per line: <code>WORD | clue</code> — 2 to 19 letters A–Z</span>
+      <textarea id="entries" rows="12" spellcheck="false" autocapitalize="characters"></textarea>
+    </label>
+
+    <div class="row">
+      <button id="generate" class="btn solid" type="button">Generate puzzle</button>
+      <button id="sample" class="btn" type="button">Load sample</button>
+      <span id="count" class="count"></span>
+    </div>
+    <p id="message" class="message" role="status"></p>
+
+    <details class="license" id="licenseBox">
+      <summary>Pro status: <strong id="proBadge">Free</strong> — unlock unlimited entries, answer key and JSON export</summary>
+      <p class="small">Free builds a printable crossword from up to 10 entries. Sync Sanctuary Pro is <strong>$19 once</strong> (not a subscription) and the same key unlocks Pro in every Sync Sanctuary app.</p>
+      <div class="row">
+        <input id="key" type="text" placeholder="SSPRO-…" autocomplete="off" spellcheck="false" aria-label="License key">
+        <button id="activate" class="btn" type="button">Activate</button>
+      </div>
+      <p id="licenseMsg" class="message" role="status"></p>
+      <p><a id="buyLink" href="#" target="_blank" rel="noopener">Get Sync Sanctuary Pro — $19 once</a></p>
+    </details>
+  </section>
+
+  <section class="panel result" aria-labelledby="outTitle">
+    <div class="result-head">
+      <h2 id="outTitle">My Crossword</h2>
+      <div class="actions">
+        <label class="check"><input id="showAnswers" type="checkbox"> Show answers</label>
+        <label class="check" id="keyToggle" hidden><input id="printKey" type="checkbox" checked> Print answer key (Pro)</label>
+        <button id="printBtn" class="btn" type="button">Print / Save PDF</button>
+        <button id="exportBtn" class="btn" type="button" disabled title="Pro feature">Export JSON</button>
+      </div>
+    </div>
+
+    <p id="unplaced" class="message warn" hidden></p>
+    <div id="gridWrap" class="grid-wrap"><div id="grid" class="grid" role="img" aria-label="Crossword grid"></div></div>
+
+    <div class="clues">
+      <div><h3>Across</h3><ol id="across" class="clue-list"></ol></div>
+      <div><h3>Down</h3><ol id="down" class="clue-list"></ol></div>
+    </div>
+
+    <section id="answerKey" class="answer-key" aria-hidden="true">
+      <h3>Answer key</h3>
+      <div id="keyGrid" class="grid key-grid"></div>
+      <div class="clues">
+        <div><h4>Across</h4><ol id="keyAcross" class="clue-list"></ol></div>
+        <div><h4>Down</h4><ol id="keyDown" class="clue-list"></ol></div>
+      </div>
+    </section>
+  </section>
+</main>
+<footer class="foot">Your entries stay in this browser. The only network request the app makes itself is the Polar license check when you activate a key. <a href="../../../../privacy.html">Privacy</a></footer>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
