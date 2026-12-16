@@ -300,7 +300,7 @@
     "privacy": "EnvShield runs in your browser and makes no network requests; pasted and copied text is never uploaded or logged. Placeholder mappings are kept only in session storage, not written to disk.",
     "version": "1.0.1",
     "store_url": "https://chromewebstore.google.com/detail/kgnckfhndknboocolcolhonlboobplhc",
-    "live_version": "1.0.0",
+    "live_version": "1.0.1",
     "shots": [
       {
         "file": "shot-1.webp",
