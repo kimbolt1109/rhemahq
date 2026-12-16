@@ -73,7 +73,9 @@ test("each app page leads with the primary action for its kind", async () => {
       assert.ok(first.text.includes(`(${Math.round(app.vsix_size / 1024)} KB)`), app.slug);
       assert.ok(main.includes(`<code>${app.vsix_sha256}</code>`), app.slug);
       assert.ok(main.includes(`${app.vsix_size.toLocaleString("en-US")} bytes`), app.slug);
-      assert.match(main, /not on the Visual Studio Marketplace yet/, app.slug);
+      const marketplace = `https://marketplace.visualstudio.com/items?itemName=syncsanctuary.${app.slug}`;
+      assert.ok(decode(main).includes(`href="${marketplace}"`), app.slug);
+      assert.doesNotMatch(main, /not on the Visual Studio Marketplace yet/, app.slug);
       for (const step of app.install_steps) assert.ok(decode(main).includes(`<li>${step}</li>`), step);
     }
     if (app.kind === "chrome-extension") {

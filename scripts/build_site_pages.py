@@ -93,6 +93,7 @@ GUIDE_ABOUT = {
     "ai-prompt-diff-compare-two-versions.html": "PromptVault Git",
     "nginx-conf-formatter-indent-braces.html": "Safe Formatter and Linter for nginx conf",
     "jenkinsfile-formatter-vs-code.html": "Pipeline Syntax for Jenkinsfile",
+    "saas-pricing-page-audit-checklist.html": "PaywallArchitect",
 }
 
 # Visible FAQ text per guide (must match page body verbatim; schema mirrors it).
@@ -177,6 +178,14 @@ GUIDE_FAQ = {
         ("Is the Jenkinsfile formatter free, and does it contact a Jenkins server?",
          "Yes, it is free, and no. Pipeline Syntax for Jenkinsfile is MIT licensed with no Pro tier or license key, and the extension never connects to a Jenkins server; it reads only the Jenkinsfile you open, offline in VS Code."),
     ],
+    "saas-pricing-page-audit-checklist.html": [
+        ("Are these pricing rules, or conversion heuristics?",
+         "They are conversion-psychology heuristics — patterns such as anchoring, the compromise effect and charm pricing — not rules that guarantee revenue. Treat the score as a checklist for review and a starting point for your own price tests, not a prediction of sales."),
+        ("Does PaywallArchitect work for any SaaS pricing model?",
+         "It is built for recurring subscription tiers: 2 to 4 tiers with monthly, annual and optional lifetime prices, feature lists and checkout links. Usage-based, seat-based per-unit or enterprise \"contact sales\" pricing is not modelled."),
+        ("Do my pricing tiers leave my browser?",
+         "No. Tiers and settings stay in this browser's local storage, and the only request the app makes on its own is the Polar license check when you enter a key."),
+    ],
 }
 
 
@@ -199,6 +208,7 @@ GUIDE_PUBLISHED = {
     "ai-prompt-diff-compare-two-versions.html": "2026-12-13",
     "nginx-conf-formatter-indent-braces.html": "2026-12-13",
     "jenkinsfile-formatter-vs-code.html": "2026-12-13",
+    "saas-pricing-page-audit-checklist.html": "2026-12-16",
 }
 
 
@@ -1184,6 +1194,70 @@ export type Customers = z.infer&lt;typeof customersSchema&gt;;</code></pre>
 <p class="page-actions"><a class="cta solid" href="../apps/jenkinsfile-pipeline-syntax/jenkinsfile-pipeline-syntax-0.1.0.vsix" download data-track="guide_product_click" data-product="jenkinsfile-pipeline-syntax">Download the .vsix</a><a class="cta" href="../apps/jenkinsfile-pipeline-syntax/" data-track="guide_product_click" data-product="jenkinsfile-pipeline-syntax">Explore Pipeline Syntax for Jenkinsfile</a></p>
 </div>
 """),
+    ("saas-pricing-page-audit-checklist.html", "SaaS pricing page audit: 20 conversion checks",
+     "Run a 20-point pricing psychology audit on your SaaS tiers: decoy ratio, anchoring, annual framing, feature load, CTA copy and pricing grammar.",
+     "A 20-point SaaS pricing page audit checklist: decoy and anchor ratios, annual framing, feature load, guarantees, CTA copy and charm pricing, with the thresholds to test.", """
+<p class="kicker">Guide · SaaS pricing</p>
+<h1>SaaS pricing page audit: 20 conversion checks</h1>
+<p class="lede">Most pricing pages are edited by taste: one more bullet on Pro, a badge here, a discount there. This checklist turns the same review into 20 concrete checks across five groups — decoy and anchor, annual framing, cognitive load, risk reversal and CTA, pricing grammar — with the thresholds to test each one against.</p>
+<h2>1. Decoy &amp; anchor (5 checks)</h2>
+<p>The lineup around a price changes how the price feels. These checks cover the architecture of the table itself:</p>
+<ul>
+<li><strong>3-tier architecture.</strong> A 3-tier lineup lets the middle "Pro" tier act as the compromise choice; 2 tiers force a binary yes/no decision.</li>
+<li><strong>Middle tier highlighted.</strong> The compromise effect only works if the target tier is badged ("Most Popular") and elevated.</li>
+<li><strong>Decoy ratio: Pro priced near anchor.</strong> Pro converts best when it sits at ~55–85% of the anchor price, making the top plan the decoy.</li>
+<li><strong>High anchor ≥ 2.5× starter.</strong> A premium anchor raises the reference price so every other plan feels reasonable.</li>
+<li><strong>Tiers ordered low → high.</strong> Left-to-right ascending prices match reading gravity and reduce comparison friction.</li>
+</ul>
+<h2>2. Annual framing (4 checks)</h2>
+<ul>
+<li><strong>Annual discount in the 10–35% band.</strong> Under 10% nobody switches; over 35% you torch cash flow. Two months free ≈ 17% is the sweet spot.</li>
+<li><strong>Annual framing matched to price level.</strong> Under $50/mo "2 months free" beats "Save 20%"; over $50/mo absolute "Save $X/yr" beats percentages (numerosity effect).</li>
+<li><strong>Annual savings computed for every tier.</strong> Every paid tier needs a concrete annual price so the toggle shows real savings, not "contact us".</li>
+<li><strong>Hybrid capture: at least one lifetime deal.</strong> A single lifetime option captures price-sensitive buyers without discounting subscriptions for everyone.</li>
+</ul>
+<h2>3. Cognitive load (4 checks)</h2>
+<ul>
+<li><strong>No tier exceeds 7 feature bullets.</strong> Miller's law: more than 7 ungrouped bullets causes choice paralysis. Group or trim.</li>
+<li><strong>Feature count grows with price.</strong> Higher tiers must never look emptier than cheaper ones — visual density signals value.</li>
+<li><strong>Every tier lists ≥ 3 concrete features.</strong> Fewer than 3 bullets makes a tier feel hollow; name outcomes, limits, and integrations explicitly.</li>
+<li><strong>Starter tier stays lean (≤ 5 bullets).</strong> A bloated starter cannibalizes upgrades. Keep it useful but visibly limited.</li>
+</ul>
+<h2>4. Risk reversal &amp; CTA (4 checks)</h2>
+<ul>
+<li><strong>CTAs use value-driven verbs.</strong> "Start saving receipts" beats "Submit": lead with Start / Get / Unlock / Try, never Submit.</li>
+<li><strong>CTAs are specific (≥ 2 words).</strong> One-word buttons ("Buy", "Go") underperform specific outcome CTAs by hiding the payoff.</li>
+<li><strong>Guarantee micro-copy under every CTA.</strong> A "30-day money-back · Cancel anytime" line under the button de-risks the click.</li>
+<li><strong>Trial or money-back somewhere on the table.</strong> At least one tier must offer a trial or money-back promise, or first-time buyers stall.</li>
+</ul>
+<h2>5. Pricing grammar (3 checks)</h2>
+<ul>
+<li><strong>Charm pricing (prices end in 9).</strong> $49 feels meaningfully cheaper than $50 (left-digit effect). End prices in 9.</li>
+<li><strong>Exactly one badge guides the eye.</strong> One badge ("Most Popular") focuses attention; zero confuses, two or more split it.</li>
+<li><strong>Distinct, non-empty tier names.</strong> Blank or duplicated names break comparison and exported code clarity.</li>
+</ul>
+<h2>How to run the audit</h2>
+<ol>
+<li><strong>Enter your real lineup.</strong> Add 2 to 4 tiers with monthly, annual and (optionally) lifetime prices, features and checkout links.</li>
+<li><strong>Read the 20 checks.</strong> Each check shows pass or fail with a one-line reason and, on many failures, a suggested fix — raise the anchor, sort the tiers, fill annual prices.</li>
+<li><strong>Watch the score move.</strong> The live score is out of 100 and updates as you edit; the preview shows the pricing cards in monthly, annual and lifetime billing, light or dark.</li>
+<li><strong>Model the business.</strong> The MRR simulator shows the customers and months needed to reach $10, $100, $1,000 and $5,000 per month at your prices, so a pricing change can be judged on revenue, not vibes.</li>
+<li><strong>Ship the table.</strong> When the lineup passes, export the pricing table as Tailwind HTML or React TSX, and generate a purchasing-power price list by country.</li>
+</ol>
+<div class="card">
+<h3>Run the audit on your own tiers</h3>
+<p>PaywallArchitect runs these 20 checks live in your browser: edit 2 to 4 tiers, get a score out of 100, the annual-framing recommendation, the MRR simulator and a live preview of the pricing cards. Tier editing, the full audit and the simulator are free; one-click fixes and the Tailwind HTML / React TSX export are Pro features, unlocked with the Sync Sanctuary Pro key ($19 once). Your tiers stay in this browser's local storage.</p>
+<p class="page-actions"><a class="cta solid" href="../apps/paywallarchitect/app/" data-track="guide_product_click" data-product="paywallarchitect">Open PaywallArchitect</a><a class="cta" href="../apps/paywallarchitect/" data-track="guide_product_click" data-product="paywallarchitect">Explore PaywallArchitect</a></p>
+</div>
+<h2>FAQ</h2>
+<h3>Are these pricing rules, or conversion heuristics?</h3>
+<p>They are conversion-psychology heuristics — patterns such as anchoring, the compromise effect and charm pricing — not rules that guarantee revenue. Treat the score as a checklist for review and a starting point for your own price tests, not a prediction of sales.</p>
+<h3>Does PaywallArchitect work for any SaaS pricing model?</h3>
+<p>It is built for recurring subscription tiers: 2 to 4 tiers with monthly, annual and optional lifetime prices, feature lists and checkout links. Usage-based, seat-based per-unit or enterprise "contact sales" pricing is not modelled.</p>
+<h3>Do my pricing tiers leave my browser?</h3>
+<p>No. Tiers and settings stay in this browser's local storage, and the only request the app makes on its own is the Polar license check when you enter a key.</p>
+<p class="note">Thresholds are the app's own 20 audit rules (version 1.0.1). Pricing is a test-and-learn decision; measure your own conversion before and after any change.</p>
+"""),
 ]
 
 # Frozen last-significant-change date (YYYY-MM-DD) per canonical path.
@@ -1214,11 +1288,12 @@ LASTMOD = {
     "guides/ai-prompt-diff-compare-two-versions.html": "2026-12-13",
     "guides/nginx-conf-formatter-indent-braces.html": "2026-12-13",
     "guides/jenkinsfile-formatter-vs-code.html": "2026-12-13",
+    "guides/saas-pricing-page-audit-checklist.html": "2026-12-16",
     "apps/": "2026-12-12",
     "apps/algorithmshield/": "2026-12-12",
     "apps/chaosmonkey-csv/": "2026-12-13",
     "apps/talktrack-hud/": "2026-12-12",
-    "apps/paywallarchitect/": "2026-12-12",
+    "apps/paywallarchitect/": "2026-12-16",
     "apps/contractredline/": "2026-12-12",
     "apps/demopolish/": "2026-12-13",
     "apps/promptvault-git/": "2026-12-12",
@@ -1264,6 +1339,7 @@ emit("guides/index.html", "Guides — Sync Sanctuary",
 <li><a href="./ai-prompt-diff-compare-two-versions.html">AI prompt diff: compare two prompt versions</a><p>Commit two prompt versions, pick Before and After in History &amp; Diff, and read the word-level diff inline with added, removed and unchanged counts.</p></li>
 <li><a href="./nginx-conf-formatter-indent-braces.html">nginx.conf formatter: indent by braces in VS Code</a><p>Re-indent an nginx.conf by brace depth with Format Document: token text unchanged, line breaks kept, and a safety check that changes nothing on a mismatch.</p></li>
 <li><a href="./jenkinsfile-formatter-vs-code.html">Jenkinsfile formatter for VS Code: Format Document</a><p>Re-indent a Jenkinsfile by bracket depth and trim trailing whitespace, with no edits at all while the file has a bracket or string problem.</p></li>
+<li><a href="./saas-pricing-page-audit-checklist.html">SaaS pricing page audit: 20 conversion checks</a><p>Decoy and anchor ratios, annual framing, feature load, CTA copy and pricing grammar — with the thresholds to test.</p></li>
 </ul>
 """ + cta_row("../"), track=True,
      extra_head=itemlist_jsonld(GUIDES) + "\n" + breadcrumb_jsonld(
@@ -1284,7 +1360,7 @@ KINDS = {
     "web-app": ("web app", "web apps", "They open in your browser from this site. There is nothing to install."),
     "chrome-extension": ("Chrome extension", "Chrome extensions", "Install them from the Chrome Web Store."),
     "vscode-extension": ("VS Code extension", "VS Code extensions",
-                         "They are not on the Visual Studio Marketplace yet. Each page has the .vsix file and the install steps."),
+                         "Install them from the Visual Studio Marketplace; each page also has the .vsix file and the install steps."),
 }
 APP_CATEGORIES = {"web-app": "BrowserApplication", "chrome-extension": "BrowserApplication",
                   "vscode-extension": "DeveloperApplication"}
@@ -1414,8 +1490,9 @@ def app_setup(app):
                 "and click <strong>Add to Chrome</strong>.</p>")
     vsix = escape(app["vsix"])
     steps = "\n".join(f"<li>{escape(step)}</li>" for step in app["install_steps"])
+    marketplace = f"https://marketplace.visualstudio.com/items?itemName=syncsanctuary.{slug}"
     return f"""<h2>How to install it</h2>
-<p>{name} is not on the Visual Studio Marketplace yet. Install it from the .vsix file.</p>
+<p>{name} is published on the <a href="{marketplace}">Visual Studio Marketplace</a> (extension ID <code>syncsanctuary.{slug}</code>); you can also install it from the .vsix file below.</p>
 <div class="scroll app-file" tabindex="0" role="region" aria-label="Download details"><table>
 <tr><th scope="row">File</th><td><a href="./{vsix}" download>{vsix}</a></td></tr>
 <tr><th scope="row">Size</th><td class="num">{app["vsix_size"]:,} bytes ({round(app["vsix_size"] / 1024)} KB)</td></tr>
@@ -1462,6 +1539,10 @@ APP_GUIDES = {
     "jenkinsfile-pipeline-syntax": [
         ("jenkinsfile-formatter-vs-code.html", "Jenkinsfile formatter for VS Code: Format Document",
          "Re-indent a Jenkinsfile by bracket depth and trim trailing whitespace, with no edits at all while the file has a bracket or string problem."),
+    ],
+    "paywallarchitect": [
+        ("saas-pricing-page-audit-checklist.html", "SaaS pricing page audit: 20 conversion checks",
+         "Run a 20-point pricing psychology audit on your SaaS tiers: decoy and anchor ratios, annual framing, feature load, CTA copy and charm pricing."),
     ],
 }
 

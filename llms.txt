@@ -22,10 +22,17 @@ Every app has a free plan. One Sync Sanctuary Pro license key, 19 USD once via P
 - [Crossword Maker](https://rhemahq.com/apps/crossword-maker/): Turn your own word list and clues into a numbered, printable crossword in your browser. Web app; free plan (up to 10 entries); Pro with Sync Sanctuary Pro.
 - [ScopeCreep Radar](https://rhemahq.com/apps/scopecreep-radar/): Check a client message against your project scope, price the extra work and copy a polite reply. Chrome extension in the Chrome Web Store; free plan; Pro with Sync Sanctuary Pro from version 1.0.3 (the store has 1.0.3).
 - [EnvShield](https://rhemahq.com/apps/envshield/): Redacts API keys and other secrets when you paste into AI chats and developer sites, and restores them when you copy the answer back. Chrome extension in the Chrome Web Store; free, no Pro.
-- [Pipeline Syntax for Jenkinsfile](https://rhemahq.com/apps/jenkinsfile-pipeline-syntax/): Highlighting, structure checks, a stage outline, a formatter, snippets and hover help for Jenkinsfiles, all offline in VS Code. VS Code extension, .vsix download (not on the Marketplace yet); free, no Pro.
-- [Safe Formatter and Linter for nginx conf](https://rhemahq.com/apps/safe-format-nginx-conf/): Formats nginx configuration files without changing a single token, and flags unbalanced braces, missing semicolons and duplicate directives. VS Code extension, .vsix download (not on the Marketplace yet); free, no Pro.
-- [Workbook Inspector for XLSX](https://rhemahq.com/apps/xlsx-inspector/): Open .xlsx, .xlsm and .ods files read-only in VS Code and inspect every cell's value, formula and number format. VS Code extension, .vsix download (not on the Marketplace yet); free plan; Pro with Sync Sanctuary Pro.
+- [Pipeline Syntax for Jenkinsfile](https://rhemahq.com/apps/jenkinsfile-pipeline-syntax/): Highlighting, structure checks, a stage outline, a formatter, snippets and hover help for Jenkinsfiles, all offline in VS Code. Free MIT VS Code extension; install from the Visual Studio Marketplace: https://marketplace.visualstudio.com/items?itemName=syncsanctuary.jenkinsfile-pipeline-syntax (also .vsix download on the page).
+- [Safe Formatter and Linter for nginx conf](https://rhemahq.com/apps/safe-format-nginx-conf/): Formats nginx configuration files without changing a single token, and flags unbalanced braces, missing semicolons and duplicate directives. Free MIT VS Code extension; install from the Visual Studio Marketplace: https://marketplace.visualstudio.com/items?itemName=syncsanctuary.safe-format-nginx-conf (also .vsix download on the page).
+- [Workbook Inspector for XLSX](https://rhemahq.com/apps/xlsx-inspector/): Open .xlsx, .xlsm and .ods files read-only in VS Code and inspect every cell's value, formula and number format. VS Code extension; install from the Visual Studio Marketplace: https://marketplace.visualstudio.com/items?itemName=syncsanctuary.xlsx-inspector (also .vsix download on the page); free plan; Pro with Sync Sanctuary Pro.
 - [All apps](https://rhemahq.com/apps/)
+
+## Templates and packs (sold on Etsy and Gumroad)
+
+- [Etsy Monthly Profit Rollup Spreadsheet](https://www.etsy.com/listing/4641537857/etsy-monthly-profit-rollup-spreadsheet): Per-SKU Etsy profit after fees, ads, refunds and COGS - Excel and Google Sheets workbook for US Etsy shops. 12.99 USD, instant download on Etsy.
+- [Bookkeeper Month-End Close Workbook](https://www.etsy.com/listing/4641534676/bookkeeper-month-end-close-workbook): Multi-client month-end close tracker - close calendar, bank and credit-card reconciliation tie-out flags, sales tax by state, sign-off checklist and client handoff (Excel and Google Sheets). 12.99 USD, instant download on Etsy.
+- [3PL Month-End Close Tie-Out Workbook](https://kimbolt.gumroad.com/l/upxyox): Rates a 3PL invoice against your rate card line by line, keeps credits signed, and logs source-row evidence (Excel and Google Sheets). 19 USD on Gumroad.
+- [Hardened n8n Webhook Ingress Blueprints](https://kimbolt.gumroad.com/l/wsqmuh): Two self-hosted n8n workflows - HMAC-SHA256 verification, idempotency-key propagation, retry/backoff and DLQ routing. 29 USD on Gumroad.
 
 ## Guides
 
@@ -37,6 +44,14 @@ Every app has a free plan. One Sync Sanctuary Pro license key, 19 USD once via P
 - [Fix duplicate question IDs when merging Moodle XML banks](https://rhemahq.com/guides/moodle-duplicate-id-troubleshooting.html)
 - [Word to PDF + HTML + JATS for OJS 3.5: validation checklist](https://rhemahq.com/guides/ojs-35-galley-validation-checklist.html)
 - [Run the Ledger sample packet: two CSVs to a signed rollup](https://rhemahq.com/guides/ledger-sample-packet.html)
+- [Generate a Zod schema from a CSV file](https://rhemahq.com/guides/zod-schema-from-csv.html)
+- [Open .xlsx in VS Code with an Excel viewer extension](https://rhemahq.com/guides/vscode-excel-viewer-xlsx.html)
+- [Check a contract for red flags and trap clauses online](https://rhemahq.com/guides/contract-red-flag-trap-clauses.html)
+- [Pure white #FFFFFF background checker for product photos](https://rhemahq.com/guides/pure-white-background-photo-checker.html)
+- [AI prompt diff: compare two prompt versions](https://rhemahq.com/guides/ai-prompt-diff-compare-two-versions.html)
+- [nginx.conf formatter: indent by braces in VS Code](https://rhemahq.com/guides/nginx-conf-formatter-indent-braces.html)
+- [Jenkinsfile formatter for VS Code: Format Document](https://rhemahq.com/guides/jenkinsfile-formatter-vs-code.html)
+- [SaaS pricing page audit: 20 conversion checks](https://rhemahq.com/guides/saas-pricing-page-audit-checklist.html)
 - [All guides](https://rhemahq.com/guides/)
 
 ## Support and policies
