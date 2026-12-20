@@ -56,14 +56,6 @@ for (const [i, { rel, index }] of tupleStarts.entries()) {
   tupleProducts.set(rel, productsIn(text));
 }
 
-// EDITORIAL_GUIDES: tuples for vendor comparisons that serve no single product.
-const editorialBlock = blockBetween("\nEDITORIAL_GUIDES = [", "\n]\n");
-const editorialStarts = [...editorialBlock.matchAll(/^\s*\("([^"]+\.html)",/gm)]
-  .map((match) => ({ rel: match[1], index: match.index }));
-const editorial = new Map(editorialStarts.map(({ rel, index }, i) => [
-  rel, editorialBlock.slice(index, editorialStarts[i + 1]?.index ?? editorialBlock.length),
-]));
-
 // APP_GUIDES: app slug -> guide files linked from that app's product page.
 const appGuidesBlock = blockBetween("APP_GUIDES = {", "\n}\n");
 const slugStarts = [...appGuidesBlock.matchAll(/"([^"]+)":\s*\[/g)]
@@ -102,28 +94,16 @@ test("APP_GUIDES names real apps and real guides, including zod-schema-from-csv"
   }
 });
 
-test("editorial guide tuples name real pages and serve no single product", async () => {
-  assert.ok(editorial.size > 0);
-  for (const [rel, text] of editorial) {
-    assert.ok(!tupleProducts.has(rel), `${rel}: listed in both GUIDES and EDITORIAL_GUIDES`);
-    assert.equal(productsIn(text).size, 0, `${rel}: editorial guide links to a product page`);
-  }
-});
-
-test("every guides/ page except the hub is a GUIDES or EDITORIAL_GUIDES tuple", async () => {
+test("every guides/ page except the hub links to the product it serves", async () => {
   const onDisk = (await readdir(new URL("guides/", root)))
     .filter((name) => name.endsWith(".html") && name !== "index.html")
     .sort();
-  assert.deepEqual(onDisk, [...tupleProducts.keys(), ...editorial.keys()].sort(),
-    "guides/*.html on disk must match exactly the GUIDES and EDITORIAL_GUIDES tuples (index.html is the hub)");
+  assert.deepEqual(onDisk, [...tupleProducts.keys()].sort(),
+    "guides/*.html on disk must match exactly the GUIDES tuples (index.html is the hub)");
   for (const rel of onDisk) {
     const path = `guides/${rel}`;
-    const html = await read(path);
-    if (editorial.has(rel)) {
-      assert.ok(html.includes('href="https://'), `${path}: editorial guide has no external source link`);
-      continue;
-    }
     const expected = [...tupleProducts.get(rel)];
+    const html = await read(path);
     assert.ok(expected.length === 1 && linksTo(path, html, expected[0]),
       `${path} -> ${expected.join(", ")}: missing link to the product it serves`);
   }

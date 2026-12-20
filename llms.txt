@@ -52,7 +52,6 @@ Every app has a free plan. One Sync Sanctuary Pro license key, 19 USD once via P
 - [nginx.conf formatter: indent by braces in VS Code](https://rhemahq.com/guides/nginx-conf-formatter-indent-braces.html)
 - [Jenkinsfile formatter for VS Code: Format Document](https://rhemahq.com/guides/jenkinsfile-formatter-vs-code.html)
 - [SaaS pricing page audit: 20 conversion checks](https://rhemahq.com/guides/saas-pricing-page-audit-checklist.html)
-- [Cheapest AI coding plans for Chinese models (GLM, Kimi, Qwen, MiniMax, DeepSeek) compared by value, checked 2026-12-20](https://rhemahq.com/guides/cheap-ai-coding-plans-chinese-models.html): OpenCode Go $10/mo (23 Chinese-provider chat models, but only $15/mo allowance each for GLM-5.4, Kimi K3, Qwen4 Max, MiniMax M4 and DeepSeek V4 Pro), GLM Coding Plan Lite $18/mo, Kimi Plus $19/mo, MiniMax M Plan Go $22/mo, Alibaba Cloud Token Plan Lite $6/mo, DeepSeek API pay-as-you-go. Vendor prices and limits with source links.
 - [All guides](https://rhemahq.com/guides/)
 
 ## Support and policies
