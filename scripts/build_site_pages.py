@@ -1517,10 +1517,10 @@ for rel, title, desc, body in EDITORIAL_GUIDES:
          extra_head=head_extra, track=True, og_type="article")
 
 emit("guides/index.html", "Guides — Sync Sanctuary",
-     "Practical, source-cited guides for Moodle question-bank handoffs, OJS galley production and 3PL invoice reconciliation.", """
+     "Practical, source-cited guides for Moodle question-bank handoffs, OJS galley production, 3PL invoice reconciliation and AI coding plan pricing.", """
 <p class="kicker">Guides</p>
 <h1>Guides for the <em>handoff</em>.</h1>
-<p class="lede">Step-by-step guides to journal galleys, invoice reconciliation, and Moodle question-bank releases.</p>
+<p class="lede">Step-by-step guides to journal galleys, invoice reconciliation, Moodle question-bank releases and AI plan pricing.</p>
 <ul class="guide-list">
 <li><a href="./moodle-merge-multiple-xml.html">Import multiple XML files into a Moodle question bank</a><p>Categories, duplicate ids, embedded files, and the merged-file path with a receipt.</p></li>
 <li><a href="./moodle-import-verification.html">Verify a Moodle question import, line by line</a><p>Per-category counts, cloze subquestions, embedded-file hashes, permission checks.</p></li>
