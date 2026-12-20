@@ -1005,7 +1005,7 @@ export type Customers = z.infer&lt;typeof customersSchema&gt;;</code></pre>
 <p>No. Workbooks are read on your device and their contents never leave it. The only network request is the Pro license check, made only if you enter a key.</p>
 <div class="card">
 <h3>Open yours in VS Code</h3>
-<p>Workbook Inspector for XLSX renders .xlsx, .xlsm and .ods files read-only in VS Code, on your device, with the cell inspector free to use. It is distributed as a .vsix download, not from the Visual Studio Marketplace yet.</p>
+<p>Workbook Inspector for XLSX renders .xlsx, .xlsm and .ods files read-only in VS Code, on your device, with the cell inspector free to use. Install it from the <a href="https://marketplace.visualstudio.com/items?itemName=syncsanctuary.xlsx-inspector">Visual Studio Marketplace</a> (extension ID <code>syncsanctuary.xlsx-inspector</code>) or from the .vsix download.</p>
 <p class="page-actions"><a class="cta solid" href="../apps/xlsx-inspector/xlsx-inspector-0.1.0.vsix" download data-track="guide_product_click" data-product="xlsx-inspector">Download the .vsix</a><a class="cta" href="../apps/xlsx-inspector/" data-track="guide_product_click" data-product="xlsx-inspector">Explore Workbook Inspector</a></p>
 </div>
 """),
@@ -1478,6 +1478,12 @@ def app_plans(app):
 </div>"""
 
 
+PUBLIC_SOURCE = {
+    "jenkinsfile-pipeline-syntax": "https://github.com/kimbolt1109/jenkinsfile-pipeline-syntax",
+    "safe-format-nginx-conf": "https://github.com/kimbolt1109/safe-format-nginx-conf",
+}
+
+
 def app_setup(app):
     name, slug = escape(app["name"]), escape(app["slug"])
     if app["kind"] == "web-app":
@@ -1491,8 +1497,11 @@ def app_setup(app):
     vsix = escape(app["vsix"])
     steps = "\n".join(f"<li>{escape(step)}</li>" for step in app["install_steps"])
     marketplace = f"https://marketplace.visualstudio.com/items?itemName=syncsanctuary.{slug}"
+    source = PUBLIC_SOURCE.get(slug)
+    source_line = (f'\n<p>The source code is public on <a href="{source}">GitHub</a> under the MIT license.</p>'
+                   if source else "")
     return f"""<h2>How to install it</h2>
-<p>{name} is published on the <a href="{marketplace}">Visual Studio Marketplace</a> (extension ID <code>syncsanctuary.{slug}</code>); you can also install it from the .vsix file below.</p>
+<p>{name} is published on the <a href="{marketplace}">Visual Studio Marketplace</a> (extension ID <code>syncsanctuary.{slug}</code>); you can also install it from the .vsix file below.</p>{source_line}
 <div class="scroll app-file" tabindex="0" role="region" aria-label="Download details"><table>
 <tr><th scope="row">File</th><td><a href="./{vsix}" download>{vsix}</a></td></tr>
 <tr><th scope="row">Size</th><td class="num">{app["vsix_size"]:,} bytes ({round(app["vsix_size"] / 1024)} KB)</td></tr>
