@@ -700,27 +700,30 @@ GUIDES = [
 <p class="note">Sources: <a href="https://docs.pkp.sfu.ca/learning-ojs/en/production">PKP production guide</a>, <a href="https://public.nlm.nih.gov/projects/jats/publishing/1.2/">JATS Publishing 1.2 DTD</a>, <a href="https://pkp.sfu.ca/2026/05/26/ojs-3-6-bringing-manuscript-editing-and-production-under-one-roof/">PKP’s OJS 3.6 production plan</a>, and <a href="https://pkp.sfu.ca/software/ojs/download/">OJS download page</a>.</p>
 """),
     ("3pl-reconciliation-comparison.html", "3PL billing reconciliation options compared (2026)",
-     "An honest comparison of Cartwright Labs ShipBob Billing Reconciler, WareAudit, SKU.io and the Fulfillment Ledger workbook: price, inputs, hosting, evidence.",
-     "Compare 3PL invoice reconciliation tools in 2026: Cartwright Labs, WareAudit, SKU.io and an offline workbook — prices, inputs, hosting and source evidence.", """
+     "An honest comparison of Cartwright Labs ShipBob Billing Reconciler, WareAudit, SKU.io, WarehouseCalc 3PL Invoice Audit, Audit3PL and the Fulfillment Ledger workbook: price, inputs, hosting, evidence.",
+     "Compare 3PL invoice reconciliation and audit tools in 2026: Cartwright Labs, WareAudit, SKU.io, WarehouseCalc, Audit3PL and an offline workbook — prices, inputs, hosting and source evidence.", """
 <p class="kicker">Guide · 3PL finance ops</p>
-<h1>3PL billing reconciliation: four options, honestly compared</h1>
-<p class="lede">Prices and scopes below were read from vendor pages on 2026-11-22. They change; check before you buy. We sell one of these options, so read the "what it does not do" column first.</p>
+<h1>3PL billing reconciliation: six options, honestly compared</h1>
+<p class="lede">Prices and scopes below were read from vendor pages on 2026-11-22 (WarehouseCalc and Audit3PL on 2026-12-21). They change; check before you buy. We sell one of these options, so read the "what it does not do" column first.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="3PL tool comparison"><table>
 <tr><th>Option</th><th>Price (as read)</th><th>Inputs</th><th>Hosting</th><th>Evidence per finding</th></tr>
 <tr><td><strong>Cartwright Labs — ShipBob Billing Reconciler</strong></td><td class="num">$49/mo from run 3; first two runs free; private pilot arranged directly (not billed through Shopify, terms updated 2026-11-29)</td><td>Shopify orders/fulfillments/refunds ↔ ShipBob shipments/billing, via API install + token</td><td>Hosted app</td><td>Findings list, 8 checks over 7/14/30-day windows; sample PDF</td></tr>
 <tr><td><strong>WareAudit</strong></td><td class="num">$149/mo Starter (≤3,000 orders); $299 one-off (3 months of bills); ~10% annual discount</td><td>Any-3PL CSV upload</td><td>Hosted</td><td>Findings reports; evidence column labeled provider Line ID</td></tr>
 <tr><td><strong>SKU.io</strong></td><td class="num">from $1,000/mo</td><td>Synced ShipBob bills (account connection)</td><td>Hosted</td><td>Groups by original fee name, count, total; export omits original file/worksheet/row</td></tr>
+<tr><td><strong>WarehouseCalc — 3PL Invoice Audit</strong></td><td class="num">Free during beta (as read 2026-12-21)</td><td>Excel files: the 3PL invoice, your rate card and operations records</td><td>In your browser; no account</td><td>Checks the invoice against your rate card and operations records</td></tr>
+<tr><td><strong>Audit3PL</strong></td><td class="num">Scan free; full Excel report and dispute letter $29 once, no subscription (as read 2026-12-21)</td><td>PDF, CSV or Excel invoice upload (up to 25MB)</td><td>Hosted upload</td><td>Line checks against published rate cards, duplicate pick fees, DIM weight math and surcharges; dispute letter</td></tr>
 <tr><td><strong>Fulfillment Ledger (ours)</strong></td><td class="num">$49/mo</td><td>CSV or Excel with the tool's expected headers</td><td><strong>Local browser; nothing uploaded</strong></td><td>Per-row original file, worksheet/line, SHA-256 of source; rollup + source-reference sheets</td></tr>
 </table></div>
 <h2>How to choose</h2>
 <ul>
 <li><strong>You live in Shopify + ShipBob and want automated checks:</strong> Cartwright is built for exactly that, at the same $49 price. It connects accounts and runs eight discrepancy checks. If that is your whole stack, it is a strong fit.</li>
 <li><strong>You want a findings-based audit across providers and will pay for it:</strong> WareAudit's $149/mo or $299 one-off covers any-3PL CSV with dispute-oriented reports.</li>
+<li><strong>You want a rate-card check on one invoice without a subscription:</strong> WarehouseCalc's 3PL Invoice Audit is free during its beta and reads your files in the browser; Audit3PL scans free and charges $29 once for the full report and a dispute letter.</li>
 <li><strong>You are already paying for SKU.io sync:</strong> its bill grouping is included; you do not need another tool for rollups.</li>
 <li><strong>You have multiple 3PLs, are not on Shopify, cannot connect APIs, or need the original row address for credit disputes:</strong> the offline workbook is the only option here that needs no account connection and keeps file/worksheet/line + hash per row.</li>
 </ul>
 <h2>What our tool does not do</h2>
-<p>It does <strong>not</strong> detect overcharges automatically, connect to Shopify or ShipBob, or decide that a charge is wrong. It consolidates and preserves evidence so a human can dispute fast. If you want automated discrepancy detection, buy Cartwright or WareAudit — that is their job, and they do it.</p>
+<p>It does <strong>not</strong> detect overcharges automatically, connect to Shopify or ShipBob, or decide that a charge is wrong. It consolidates and preserves evidence so a human can dispute fast. If you want automated discrepancy detection or a rate-card audit, use Cartwright, WareAudit, WarehouseCalc or Audit3PL — that is their job, and they do it.</p>
 <h2>About those "3–15% leakage" numbers</h2>
 <p>Every error-rate statistic in this market is vendor-reported. WareAudit's own site states no independent study exists. We therefore sell <strong>hours saved at close and faster credit disputes</strong>, not a recovery percentage. Measure your own baseline before believing anyone's number, including ours.</p>
 <div class="card">
@@ -728,7 +731,7 @@ GUIDES = [
 <p>Free evaluation download and a live browser demo with a synthetic sample — run your own export through it, nothing uploaded.</p>
 <p class="page-actions"><a class="cta solid" href="../#demos" data-track="guide_product_click" data-product="n27">Run the free demo</a><a class="cta" href="../fulfillment-ledger/" data-track="guide_product_click" data-product="n27">Explore Fulfillment Ledger</a><a class="cta" href="../tools/ledger/index.html" data-track="guide_product_click" data-product="n27">Open the tool</a><a class="cta" href="./fulfyld-bdr-reconciliation.html" data-track="guide_product_click" data-product="n27">Fulfyld BDR guide</a><a class="cta" href="mailto:support@rhemahq.com?subject=Synthetic%20sample%20packet%20request%20%E2%80%94%20Fulfillment%20Ledger" data-track="sample_packet_request" data-product="n27">Request the synthetic sample packet</a></p>
 </div>
-<p class="note">Sources opened 2026-11-22: <a href="https://www.cartwrightlabs.com/shipbob-billing-audit/">cartwrightlabs.com</a>, <a href="https://wareaudit.com/">wareaudit.com</a>, <a href="https://www.sku.io/pricing/">sku.io/pricing</a>. Cartwright was in private pilot at reading time. Update 2026-12-09: Cartwright terms now state pilot continuation is arranged directly, not billed through Shopify; two newer Shopify apps (FeeCatch free, WarehouseAudit $75/mo, both 0 reviews at check) are not evaluated in this comparison. </p>
+<p class="note">Sources opened 2026-11-22: <a href="https://www.cartwrightlabs.com/shipbob-billing-audit/">cartwrightlabs.com</a>, <a href="https://wareaudit.com/">wareaudit.com</a>, <a href="https://www.sku.io/pricing/">sku.io/pricing</a>; opened 2026-12-21: <a href="https://warehousecalc.com/">warehousecalc.com</a>, <a href="https://audit3pl.com/">audit3pl.com</a>. Cartwright was in private pilot at reading time. Update 2026-12-09: Cartwright terms now state pilot continuation is arranged directly, not billed through Shopify; two newer Shopify apps (FeeCatch free, WarehouseAudit $75/mo, both 0 reviews at check) are not evaluated in this comparison. </p>
 """),
     ("moodle-duplicate-id-troubleshooting.html", "Fix duplicate question IDs when merging Moodle XML banks",
      "Troubleshooting checklist: find duplicate (category, id) pairs across exported Moodle XML banks by source line and SHA-256 receipt, resolve them before one import, and prove per-category counts.",
@@ -1328,7 +1331,7 @@ emit("guides/index.html", "Guides — Sync Sanctuary",
 <li><a href="./moodle-import-verification.html">Verify a Moodle question import, line by line</a><p>Per-category counts, cloze subquestions, embedded-file hashes, permission checks.</p></li>
 <li><a href="./fulfyld-bdr-reconciliation.html">Reconcile Fulfyld Billing Detail Reports</a><p>The BDR CSV field by field, and a tie-out that keeps every row's original address.</p></li>
 <li><a href="./ojs-35-galley-production.html">OJS 3.5 galley production: Word → PDF + HTML + JATS</a><p>The native add-galley workflow, DTD validation, and the 3.6 roadmap watch.</p></li>
-<li><a href="./3pl-reconciliation-comparison.html">3PL billing reconciliation: four options compared</a><p>Cartwright, WareAudit, SKU.io and the offline workbook — prices, inputs, evidence, limits.</p></li>
+<li><a href="./3pl-reconciliation-comparison.html">3PL billing reconciliation: six options compared</a><p>Cartwright, WareAudit, SKU.io, WarehouseCalc, Audit3PL and the offline workbook — prices, inputs, evidence, limits.</p></li>
 <li><a href="./moodle-duplicate-id-troubleshooting.html">Fix duplicate question IDs when merging Moodle XML banks</a><p>Find (category, id) collisions by source line, resolve them, and prove counts with a receipt.</p></li>
 <li><a href="./ojs-35-galley-validation-checklist.html">Word to PDF + HTML + JATS for OJS 3.5: validation checklist</a><p>Cross-format metadata checks, JATS DTD validation, and SHA-256 verification before registration.</p></li>
 <li><a href="./ledger-sample-packet.html">Run the Ledger sample packet: two CSVs to a signed rollup</a><p>Map four columns in the October and November CSVs, keep credits signed and currencies separate, and verify six source references.</p></li>
