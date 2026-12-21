@@ -45,7 +45,7 @@
     "@id": "https://rhemahq.com/#website"
   },
   "datePublished": "2026-12-13",
-  "dateModified": "2026-12-13"
+  "dateModified": "2026-12-21"
 }
 </script>
 <script type="application/ld+json">
@@ -136,7 +136,7 @@
 </table></div>
 <h2>The steps</h2>
 <ol>
-<li><strong>Install the extension.</strong> Download <code>safe-format-nginx-conf-0.1.0.vsix</code> from the <a href="../apps/safe-format-nginx-conf/">Safe Formatter and Linter for nginx conf page</a> (it needs VS Code 1.110 or newer), then in the Extensions view choose "Install from VSIX..." from the "..." menu - or run <code>code --install-extension safe-format-nginx-conf-0.1.0.vsix</code> in a terminal.</li>
+<li><strong>Install the extension.</strong> Install it from the <a href="https://marketplace.visualstudio.com/items?itemName=syncsanctuary.safe-format-nginx-conf">Visual Studio Marketplace</a> (extension ID <code>syncsanctuary.safe-format-nginx-conf</code>; it needs VS Code 1.110 or newer). Offline, download <code>safe-format-nginx-conf-0.1.0.vsix</code> from the <a href="../apps/safe-format-nginx-conf/">Safe Formatter and Linter for nginx conf page</a> and choose "Install from VSIX..." from the "..." menu in the Extensions view.</li>
 <li><strong>Open your nginx.conf.</strong> The file opens as an nginx document, and lint problems, if any, appear in the Problems panel as you type.</li>
 <li><strong>Run Format Document.</strong> The file is re-indented by brace depth. If the safety check disagrees with the result, nothing is written and a status-bar message names the reason.</li>
 <li><strong>Optional settings.</strong> <code>nginxSafeFormat.inlineSpacing</code> is <code>keep</code> by default, so aligned columns on a line stay aligned; set it to <code>single</code> to collapse them to one space. Format on save is off by default and applies only to manual saves.</li>
@@ -147,6 +147,16 @@
 <li><strong>It refuses rather than guesses.</strong> Unbalanced braces, an unterminated quoted string or Lua block, or a token difference in the safety check leave the file unchanged, with the reason in the status bar.</li>
 <li><strong>Formatting does not fix lint problems.</strong> It changes whitespace only; it does not add a missing semicolon or remove a duplicate directive. Those are reported separately in the Problems panel.</li>
 </ul>
+<h2>Measured: what another nginx formatter changed</h2>
+<p>On 2026-12-12 we ran the formatter in the <code>ahmadalli.vscode-nginx-conf</code> extension, version 0.3.5, in VS Code 1.148.0, on 11 files: four inputs taken from user complaints and the seven valid fixtures from this extension's tests. It changed the tokens of 4 of the 11, which changes what nginx reads:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Token changes by another formatter"><table>
+<tr><th>File</th><th>What changed</th></tr>
+<tr><td><code>complaint_log_format.conf</code></td><td>A JSON <code>log_format</code> string was replaced with placeholder text such as <code>#$#%#$#placeholder0...</code></td></tr>
+<tr><td><code>complaint_scheme_variable.conf</code></td><td><code>${scheme}://www.example.com${request_uri}</code> was split, starting with a lone <code>$</code></td></tr>
+<tr><td><code>valid_variables.conf</code></td><td><code>${scheme}://${host}${request_uri}</code> was split the same way</td></tr>
+<tr><td><code>valid_lua.conf</code></td><td>The body of a Lua block changed</td></tr>
+</table></div>
+<p>Safe Formatter and Linter for nginx conf keeps every token of the same 11 files: its unit tests format each one with four option sets and fail on any token difference, and formatting twice must change nothing. The inputs, the harness and the raw results are in the <a href="https://github.com/kimbolt1109/safe-format-nginx-conf/tree/main/test/wedge">public repository</a>, so you can run it yourself.</p>
 <h2>FAQ</h2>
 <h3>Does formatting an nginx.conf file change any of its tokens?</h3>
 <p>No. The formatter copies every token's text unchanged, re-tokenises its own output, and compares the token sequence with the original; if anything differs it changes nothing and reports the safety check instead.</p>
