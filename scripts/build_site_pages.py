@@ -580,6 +580,15 @@ GUIDES = [
   ...questions from bank B, unchanged...
 &lt;/quiz&gt;</code></pre>
 <p>Then import once, with "Get category from file" enabled. One import, one count to check, categories intact.</p>
+<h2>Your options, compared</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Ways to merge Moodle XML question banks"><table>
+<tr><th>Option</th><th>Cost</th><th>Where it runs</th><th>Merges several files into one</th><th>Duplicate ids</th><th>Receipt</th></tr>
+<tr><td>Moodle's Import screen</td><td>Free, built in</td><td>Moodle web interface</td><td>No: one file per import</td><td>Not checked across files</td><td>The count Moodle shows after each import</td></tr>
+<tr><td><a href="https://github.com/tmuras/moosh">Moosh</a> <code>questionbank-import</code> / <code>question-import</code></td><td>Free, open source</td><td>Command line on the Moodle server (shell access needed)</td><td>No: one file per run, so you script the loop; it calls Moodle's own XML importer</td><td>Same as the Import screen</td><td>None</td></tr>
+<tr><td>Your own script (for example Python)</td><td>Free</td><td>Your machine</td><td>Yes, if you write the category handling</td><td>Only if you code the check</td><td>Only if you code it</td></tr>
+<tr><td>{LEARNING_NAME} (ours)</td><td>Free evaluation; 499 USD a year</td><td>Your browser; nothing uploaded</td><td>Yes, re-emitting category markers</td><td>Stops on a duplicate id within a category</td><td>Source file, line, category, id, type and SHA-256 for every question</td></tr>
+</table></div>
+<p class="note">Moosh behaviour read from its command list and <code>QuestionImport.php</code> on 2026-12-21. We sell the last option.</p>
 <h2>Prove it with a receipt</h2>
 <p>Before importing, produce a row per question: <strong>source file, category, id, source line, SHA-256 of the question element</strong>. After importing, export the target bank and compare counts per category and a sample of checksums. If a row is missing or changed, you know exactly which source line to re-open — not "something went wrong with 300 questions".</p>
 <div class="card">
@@ -1286,7 +1295,7 @@ LASTMOD = {
     "fulfillment-ledger/": "2026-12-11",
     "moodle-release-pack/": "2026-12-11",
     "ojs-galley-studio/": "2026-12-21",
-    "guides/moodle-merge-multiple-xml.html": "2026-12-10",
+    "guides/moodle-merge-multiple-xml.html": "2026-12-21",
     "guides/moodle-import-verification.html": "2026-12-10",
     "guides/fulfyld-bdr-reconciliation.html": "2026-12-10",
     "guides/ojs-35-galley-production.html": "2026-12-11",
