@@ -25,7 +25,10 @@ const older = (version, than) => {
   return false;
 };
 // A store version older than pro_from_version cannot take a license key yet.
-const keyWorks = (app) => !(app.pro_from_version && app.live_version && older(app.live_version, app.pro_from_version));
+// A browser extension no store has published yet cannot sell Pro either.
+const liveStores = (app) => (app.stores ?? []).filter((store) => store.url);
+const keyWorks = (app) => !(app.kind === "browser-extension" && liveStores(app).length === 0)
+  && !(app.pro_from_version && app.live_version && older(app.live_version, app.pro_from_version));
 
 async function files(dir, skip = new Set()) {
   const found = [];
@@ -40,6 +43,10 @@ async function files(dir, skip = new Set()) {
 const primary = {
   "web-app": () => ({ href: "./app/", text: "Open the app" }),
   "chrome-extension": (app) => ({ href: app.store_url, text: "Add to Chrome" }),
+  "browser-extension": (app) => {
+    const [live] = liveStores(app);
+    return live ? { href: live.url, text: `Add to ${live.browser}` } : { href: "#stores", text: "Where to get it" };
+  },
   "vscode-extension": (app) => ({ href: `./${app.vsix}`, text: "Download the .vsix" }),
 };
 
@@ -81,6 +88,14 @@ test("each app page leads with the primary action for its kind", async () => {
     if (app.kind === "chrome-extension") {
       assert.ok(main.includes(`The Chrome Web Store has version ${app.live_version}.`), app.slug);
       if (app.note) assert.ok(decode(main).includes(app.note), app.slug);
+    }
+    if (app.kind === "browser-extension") {
+      assert.ok(main.includes('<h2 id="stores">Where to get it</h2>'), app.slug);
+      for (const store of app.stores) assert.ok(decode(main).includes(store.name), `${app.slug}: ${store.name}`);
+      for (const store of liveStores(app)) assert.ok(decode(main).includes(`href="${store.url}"`), app.slug);
+    }
+    if (app.kind === "chrome-extension" || app.kind === "browser-extension") {
+      assert.ok(main.includes(`href="../../extension-privacy/${app.slug}.html"`), `${app.slug} links its privacy policy`);
     }
   }
 });
@@ -193,7 +208,8 @@ test("the apps index and llms.txt carry each app's note beside its Pro offer", a
   for (const app of apps.filter((entry) => entry.note)) {
     assert.ok(proList.includes(app.note), app.slug);
     const line = llms.split("\n").find((entry) => entry.includes(`(https://rhemahq.com/apps/${app.slug}/)`));
-    assert.match(line, new RegExp(`the store has ${app.live_version.replaceAll(".", "\\.")}\\b`), app.slug);
+    if (app.live_version) assert.match(line, new RegExp(`the store has ${app.live_version.replaceAll(".", "\\.")}\\b`), app.slug);
+    else assert.match(line, /in review/, app.slug);
   }
 });
 

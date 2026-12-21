@@ -276,7 +276,7 @@ def faq_jsonld(pairs):
 SECTIONS = {"guides": "Guides", "apps": "Apps"}
 
 
-def emit(rel: str, title: str, desc: str, body: str, *, indexable: bool = True, extra_head: str = "", head_first: str = "", track: bool = False, og_type: str = "website", og_image: str = f"{BASE}/assets/archive-cover.webp"):
+def emit(rel: str, title: str, desc: str, body: str, *, indexable: bool = True, extra_head: str = "", head_first: str = "", track: bool = False, og_type: str = "website", og_image: str = f"{BASE}/assets/archive-cover.webp", crumb: str = ""):
     path = SITE / rel
     depth = rel.count("/")
     root_href = "../" * depth if depth else "./"
@@ -286,7 +286,7 @@ def emit(rel: str, title: str, desc: str, body: str, *, indexable: bool = True, 
     canonical_path = rel.removesuffix("index.html")
     breadcrumb = ""
     if depth and not section_index:
-        label = escape(title.split(" — ")[0])
+        label = escape(crumb or title.split(" — ")[0])
         breadcrumb = (f'<nav class="breadcrumb" aria-label="Breadcrumb">'
                       f'<a href="{root_href}">Home</a> / <a href="{"../" * (depth - 1) or "./"}">{SECTIONS[section]}</a> / '
                       f'<span aria-current="page">{label}</span></nav>\n')
@@ -1390,12 +1390,43 @@ PRO_KIT_PREFIX = "Sync Sanctuary Pro ($19 once, one key for every Sync Sanctuary
 KINDS = {
     "web-app": ("web app", "web apps", "They open in your browser from this site. There is nothing to install."),
     "chrome-extension": ("Chrome extension", "Chrome extensions", "Install them from the Chrome Web Store."),
+    "browser-extension": ("browser extension", "browser extensions",
+                          "They are in review at Microsoft Edge Add-ons; each page links a store listing as soon as it is published."),
     "vscode-extension": ("VS Code extension", "VS Code extensions",
                          "Install them from the Visual Studio Marketplace; each page also has the .vsix file and the install steps."),
 }
 APP_CATEGORIES = {"web-app": "BrowserApplication", "chrome-extension": "BrowserApplication",
-                  "vscode-extension": "DeveloperApplication"}
+                  "browser-extension": "BrowserApplication", "vscode-extension": "DeveloperApplication"}
 APP_PLATFORMS = {"web-app": "Web browser", "chrome-extension": "Google Chrome", "vscode-extension": "Visual Studio Code"}
+# Page titles that say what each app does; the brand suffix is added by emit().
+APP_TITLES = {
+    "algorithmshield": "AlgorithmShield: Marketplace Product Photo Checker",
+    "chaosmonkey-csv": "ChaosMonkey CSV: CSV Schema Auditor and Code Generator",
+    "talktrack-hud": "TalkTrack HUD: Voice-Synced Webcam Teleprompter",
+    "paywallarchitect": "PaywallArchitect: SaaS Pricing Simulator and Page Audit",
+    "contractredline": "ContractRedline: Find Trap Clauses in Freelance Contracts",
+    "demopolish": "DemoPolish: Browser Demo Recorder with Click Zoom",
+    "promptvault-git": "PromptVault Git: Version Control and Diffs for LLM Prompts",
+    "crossword-maker": "Crossword Maker: Printable Crossword from Your Own Words",
+    "scopecreep-radar": "ScopeCreep Radar: Spot Scope Creep in Client Messages",
+    "envshield": "EnvShield: Hide API Keys You Paste into ChatGPT or Claude",
+    "jenkinsfile-pipeline-syntax": "Pipeline Syntax for Jenkinsfile: VS Code Formatter and Linter",
+    "safe-format-nginx-conf": "Safe Formatter and Linter for nginx conf in VS Code",
+    "xlsx-inspector": "Workbook Inspector for XLSX: Open .xlsx Files in VS Code",
+    "formautopsy": "FormAutopsy: Checkout and Signup Form Audit Extension",
+    "ghostdiff": "GhostDiff: Design Overlay and CSS Drift Inspector",
+    "shadowledger": "ShadowLedger: Receipt Saver and Subscription Renewal Tracker",
+    "proofofwork": "ProofOfWork: Client Tab Workspaces and Time Receipts",
+    "blastradius": "BlastRadius: GitHub Pull Request Risk Scorecard",
+    "coldopen": "ColdOpen: Website Audit and Outreach Draft for Freelancers",
+    "domtimemachine": "DOMTimeMachine: Before and After Snapshots of Your Local Site",
+    "bugcapsule": "BugCapsule: Save the Last 30 Seconds Before a Bug",
+    "sponsoredradar": "SponsoredRadar: Find Sponsors in Videos and Newsletters",
+    "typestack-xray": "TypeStack X-Ray: Font Inspector with Free Font Matches",
+    "copythief-guard": "CopyThief Guard: Track Competitor Pricing Page Changes",
+    "decktodoc": "DeckToDoc: Lecture Video Slides to Study Notes",
+}
+EXTENSION_KINDS = ("chrome-extension", "browser-extension")
 NUMBERS = ("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve")
 # Alt text for shot-1 and shot-2 of each kit, written from the 2026-12-12 screenshots.
 # Rewrite a line when its kit screenshot is retaken.
@@ -1426,6 +1457,30 @@ SHOT_ALT = {
                        "Workbook Inspector with Show formulas on and a range of formula cells selected."),
     "crossword-maker": ("Crossword Maker with eleven words and clues loaded, showing the numbered grid and Across and Down clue lists.",
                         "Crossword Maker with Show answers ticked so the completed letters appear in the grid."),
+    "formautopsy": ("FormAutopsy side panel on a sample checkout form: score 54 out of 100, six problems by severity.",
+                    "FormAutopsy finding for a placeholder-only label, with the current HTML and the fixed HTML to copy."),
+    "ghostdiff": ("GhostDiff inspector card over a page, showing an element's font, spacing and color against design tokens.",
+                  "GhostDiff popup with the overlay, inspector, PII blur and capture controls."),
+    "shadowledger": ("ShadowLedger side panel with four saved receipts, the zombie renewal radar and the accountant CSV export.",
+                     "ShadowLedger PDF rename template and the Sync Sanctuary Pro panel."),
+    "proofofwork": ("ProofOfWork popup with an Acme Corp workspace, today's billable time and the client scratchpad.",
+                    "ProofOfWork dashboard with a work receipt and its SHA-256 hash."),
+    "blastradius": ("BlastRadius popup after analyzing a sample pull request: medium risk, 50 out of 100, and a gh pr checkout command.",
+                    "BlastRadius popup with the bring-your-own-key AI settings and the Pro license field."),
+    "coldopen": ("ColdOpen side panel audit of a sample site: score 40, grade F, scores per category and an outreach pitch.",
+                 "ColdOpen labels on a sample page marking a broken link, a broken image, low contrast and tiny tap targets."),
+    "domtimemachine": ("DOMTimeMachine before and after curtain dragged across a staging page.",
+                       "DOMTimeMachine timeline of snapshots for one page route."),
+    "bugcapsule": ("BugCapsule popup after a failed checkout request: clicks, errors and failed requests in the last 30 seconds.",
+                   "BugCapsule replay file with the page snapshot, the breadcrumbs and the timeline slider."),
+    "sponsoredradar": ("SponsoredRadar live scan of a sample video page listing disclosures, promo codes and tracking links.",
+                       "SponsoredRadar sponsor vault with two saved brands, sightings and estimated deal values."),
+    "typestack-xray": ("TypeStack X-Ray type scale and font matches for a scanned page.",
+                       "TypeStack X-Ray Live Font Swap switch and the CSS custom properties export."),
+    "copythief-guard": ("CopyThief Guard dashboard with word-level diffs of competitor pages graded by severity.",
+                        "CopyThief Guard popup with the Track Page button and the watched pages."),
+    "decktodoc": ("DeckToDoc side panel with a captured lecture slide and its timestamp.",
+                  "DeckToDoc notes under a slide and the Markdown and printable handout exports."),
 }
 
 
@@ -1447,8 +1502,15 @@ def version_key(text):
     return tuple(int(part) for part in text.split("."))
 
 
+def live_stores(app):
+    """Stores that have published a browser extension (the ones with a listing URL)."""
+    return [store for store in app.get("stores", []) if store.get("url")]
+
+
 def key_works(app):
-    """False while the store still has a version that cannot take a license key."""
+    """False while no store has a version that can take a license key."""
+    if app["kind"] == "browser-extension" and not live_stores(app):
+        return False
     since = app.get("pro_from_version")
     return not (since and "live_version" in app and version_key(app["live_version"]) < version_key(since))
 
@@ -1489,6 +1551,12 @@ def primary_action(app):
     if app["kind"] == "chrome-extension":
         return (f'<a class="cta solid" href="{escape(app["store_url"])}" data-track="store_click" '
                 f'data-product="{slug}">Add to Chrome</a>')
+    if app["kind"] == "browser-extension":
+        live = live_stores(app)
+        if live:
+            return (f'<a class="cta solid" href="{escape(live[0]["url"])}" data-track="store_click" '
+                    f'data-product="{slug}">Add to {escape(live[0]["browser"])}</a>')
+        return '<a class="cta solid" href="#stores">Where to get it</a>'
     return (f'<a class="cta solid" href="./{escape(app["vsix"])}" download data-track="vsix_download" '
             f'data-product="{slug}">Download the .vsix ({round(app["vsix_size"] / 1024)} KB)</a>')
 
@@ -1521,6 +1589,16 @@ def app_setup(app):
         return ("<h2>How to open it</h2>\n"
                 f'<p><a href="./app/">Open {name}</a> in your browser. It runs from this site at '
                 f"<code>rhemahq.com/apps/{slug}/app/</code>, so there is nothing to install.</p>")
+    if app["kind"] == "browser-extension":
+        rows = []
+        for store in app["stores"]:
+            if store.get("url"):
+                rows.append(f'<li><a href="{escape(store["url"])}">{escape(store["name"])}</a>: '
+                            f'version {escape(store["live_version"])}.</li>')
+            else:
+                rows.append(f'<li>{escape(store["name"])}: submitted on {long_date(store["submitted"])}, in review.</li>')
+        return (f'<h2 id="stores">Where to get it</h2>\n<ul>\n' + "\n".join(rows) + "\n</ul>\n"
+                "<p>This page links each store listing as soon as the store publishes it.</p>")
     if app["kind"] == "chrome-extension":
         return ("<h2>How to install it</h2>\n"
                 f'<p>Open its page in the <a href="{escape(app["store_url"])}">Chrome Web Store</a> '
@@ -1544,7 +1622,21 @@ def app_setup(app):
 </ol>"""
 
 
+def long_date(iso):
+    from datetime import date
+    day = date.fromisoformat(iso)
+    return f"{day.day} {day.strftime('%B %Y')}"
+
+
+def privacy_link(app):
+    if app["kind"] in EXTENSION_KINDS and (SITE / "extension-privacy" / f'{app["slug"]}.html').is_file():
+        return f'\n<p><a href="../../extension-privacy/{escape(app["slug"])}.html">Full privacy policy for {escape(app["name"])}</a></p>'
+    return ""
+
+
 def app_version(app):
+    if app["kind"] == "browser-extension":
+        return f'Version {escape(app["version"])}.'
     if app["kind"] == "chrome-extension":
         return f'The Chrome Web Store has version {escape(app["live_version"])}.'
     return f'Version {escape(app["version"])}.'
@@ -1617,7 +1709,7 @@ def app_page(app):
 {figures[1]}
 {app_plans(app)}
 <h2>Privacy</h2>
-<p>{escape(app["privacy"])}</p>
+<p>{escape(app["privacy"])}</p>{privacy_link(app)}
 {app_setup(app)}
 {app_guides(app)}<h2>Version</h2>
 <p>{app_version(app)}</p>
@@ -1639,7 +1731,8 @@ def app_jsonld(app, canonical):
         "url": canonical,
         "image": canonical + app["shots"][0]["file"],
         "applicationCategory": APP_CATEGORIES[app["kind"]],
-        "operatingSystem": APP_PLATFORMS[app["kind"]],
+        "operatingSystem": (", ".join(f'Microsoft Edge' if s["browser"] == "Edge" else s["browser"] for s in app["stores"])
+                            if app["kind"] == "browser-extension" else APP_PLATFORMS[app["kind"]]),
         "softwareVersion": app.get("live_version", app["version"]),
         "author": {"@id": f"{BASE}/#organization"},
         "publisher": {"@id": f"{BASE}/#organization"},
@@ -1692,7 +1785,8 @@ def apps_index():
     sections = "\n".join(groups)
     counts = [counted(sum(app["kind"] == kind for app in APPS), kind) for kind in KINDS]
     summary = capitalized(", ".join(counts[:-1]) + " and " + counts[-1])
-    pro_count = NUMBERS[sum(map(has_pro, APPS))]
+    pro_total = sum(map(has_pro, APPS))
+    pro_count = NUMBERS[pro_total] if pro_total < len(NUMBERS) else str(pro_total)
     adds = "\n".join(f'<div><dt><a href="./{escape(app["slug"])}/">{escape(app["name"])}</a></dt>'
                      f"<dd>{escape(pro_adds(app))}</dd>"
                      + (f'<dd class="note">{escape(app["note"])}</dd>' if app.get("note") else "")
@@ -1726,8 +1820,8 @@ emit("apps/index.html", "Apps — Sync Sanctuary",
          [("Home", f"{BASE}/"), ("Apps", f"{BASE}/apps/")]))
 for app in APPS:
     canonical = f'{BASE}/apps/{app["slug"]}/'
-    emit(f'apps/{app["slug"]}/index.html', f'{app["name"]} — Sync Sanctuary', app["one_line"], app_page(app),
-         track=True, og_image=canonical + app["shots"][0]["file"],
+    emit(f'apps/{app["slug"]}/index.html', f'{APP_TITLES.get(app["slug"], app["name"])} — Sync Sanctuary', app["one_line"], app_page(app),
+         track=True, og_image=canonical + app["shots"][0]["file"], crumb=app["name"],
          extra_head=APPS_STYLE.format(root="../../") + "\n" + app_jsonld(app, canonical) + "\n" + breadcrumb_jsonld(
              [("Home", f"{BASE}/"), ("Apps", f"{BASE}/apps/"), (app["name"], canonical)]))
 

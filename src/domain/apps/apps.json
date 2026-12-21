@@ -485,5 +485,512 @@
       "width": 640,
       "height": 400
     }
+  },
+  {
+    "folder": "23-formautopsy",
+    "name": "FormAutopsy",
+    "slug": "formautopsy",
+    "kind": "chrome-extension",
+    "one_line": "Audits the signup, lead and checkout forms on a page against 20 conversion rules and gives the fixed HTML for every problem.",
+    "bullets": [
+      "Open the side panel on any page to get a Form Friction Score from 0 to 100 and a count of critical, high, medium and low problems",
+      "Checks 20 rules: autocomplete tokens, mobile keyboards, placeholder-only labels, unlinked labels, password fields, positive tabindex, generic submit text and small touch targets",
+      "For each problem: what is wrong, why it costs sign-ups, the current HTML and a corrected snippet to copy",
+      "Locate field scrolls to the control and highlights it on the page without touching your site's CSS",
+      "Shows an estimated conversion lift, a heuristic based on published UX research rather than your own traffic"
+    ],
+    "free_tier": "Audit up to 3 forms per page, with every finding, the fixed HTML for each and field highlighting.",
+    "pro_unlocks": "Audits every form on the page and adds the autofill stress-test and Markdown, printable HTML and JSON exports. The same Sync Sanctuary Pro key (19 USD once) unlocks Pro in every Sync Sanctuary app.",
+    "privacy": "The scan runs on your device. FormAutopsy sends no form markup, field values, page addresses or telemetry anywhere; the only network request is the license check when you enter a Pro key.",
+    "version": "1.0.1",
+    "store_url": "https://chromewebstore.google.com/detail/aephhpfjnbmbbdmoookeeflbbbnmaidd",
+    "live_version": "1.0.1",
+    "shots": [
+      {
+        "file": "shot-1.webp",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "file": "shot-2.webp",
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "thumb": {
+      "file": "thumb.webp",
+      "width": 640,
+      "height": 400
+    }
+  },
+  {
+    "folder": "01-ghostdiff",
+    "kind": "browser-extension",
+    "stores": [
+      {
+        "name": "Microsoft Edge Add-ons",
+        "browser": "Edge",
+        "submitted": "2026-12-21"
+      },
+      {
+        "name": "Firefox Add-ons",
+        "browser": "Firefox",
+        "submitted": "2026-12-21"
+      }
+    ],
+    "name": "GhostDiff",
+    "slug": "ghostdiff",
+    "version": "1.0.3",
+    "one_line": "Overlays a design export on the live page and checks fonts, colors and spacing against your design tokens.",
+    "bullets": [
+      "Paste, drop or load a PNG or JPG design export over the page; change opacity, use a difference blend, scale, drag, nudge with the arrow keys and lock it",
+      "Hover any element to see its computed font, color, spacing, border radius and contrast, checked against editable design tokens and a baseline grid",
+      "Blurs email addresses, phone numbers, card-like numbers and API keys on the page before you take a screenshot",
+      "Captures the visible tab with an annotated CSS card and copies a Markdown bug report",
+      "Shortcuts: Alt+Shift+O overlay, Alt+Shift+I inspector, Alt+Shift+C capture"
+    ],
+    "free_tier": "The overlay and the inspector are unlimited. Captures are limited to 10 per rolling 7 days and carry a small watermark.",
+    "pro_unlocks": "Unlimited captures, no watermark and custom design token presets. The same Sync Sanctuary Pro key (19 USD once) unlocks Pro in every Sync Sanctuary app.",
+    "privacy": "Reference images, page styles and screenshots stay in your browser and are never uploaded. The only network request is the license check when you enter a Pro key.",
+    "note": "Pro goes on sale on this page once a store has published the extension.",
+    "shots": [
+      {
+        "file": "shot-1.webp",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "file": "shot-2.webp",
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "thumb": {
+      "file": "thumb.webp",
+      "width": 640,
+      "height": 400
+    }
+  },
+  {
+    "folder": "02-shadowledger",
+    "kind": "browser-extension",
+    "stores": [
+      {
+        "name": "Microsoft Edge Add-ons",
+        "browser": "Edge",
+        "submitted": "2026-12-21"
+      }
+    ],
+    "name": "ShadowLedger",
+    "slug": "shadowledger",
+    "version": "1.0.2",
+    "one_line": "Saves the invoice or receipt page you have open to a ledger in your browser, renames the PDF and flags subscriptions about to renew.",
+    "bullets": [
+      "Reads the vendor, total, currency, tax or VAT, date, invoice number and billing cycle from the page; you correct any field before saving",
+      "Keeps the ledger in your browser, and renames the next invoice PDF you download from a template such as {YYYY}-{MM}-{DD}_{Vendor}_{Amount}.pdf",
+      "Suggests one of 16 US Schedule C style expense categories; the suggestions are not tax advice",
+      "Zombie radar flags price hikes, possible duplicate charges, annual renewal traps and subscriptions about to renew",
+      "Exports the ledger as a CSV for your accountant"
+    ],
+    "free_tier": "15 receipt scans a month, the ledger, PDF renaming, category suggestions and a CSV of the current month. Zombie radar alerts are shown as locked.",
+    "pro_unlocks": "Unlimited scans, zombie alerts with renewal and cancel-by dates, and full tax-year CSV exports. The same Sync Sanctuary Pro key (19 USD once) unlocks Pro in every Sync Sanctuary app.",
+    "privacy": "Receipts, amounts, addresses and settings stay in your browser; no receipt data is sent anywhere. The only network request is the license check when you enter a Pro key.",
+    "note": "Pro goes on sale on this page once a store has published the extension.",
+    "shots": [
+      {
+        "file": "shot-1.webp",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "file": "shot-2.webp",
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "thumb": {
+      "file": "thumb.webp",
+      "width": 640,
+      "height": 400
+    }
+  },
+  {
+    "folder": "03-proofofwork",
+    "kind": "browser-extension",
+    "stores": [
+      {
+        "name": "Microsoft Edge Add-ons",
+        "browser": "Edge",
+        "submitted": "2026-12-21"
+      }
+    ],
+    "name": "ProofOfWork",
+    "slug": "proofofwork",
+    "version": "1.0.1",
+    "one_line": "Keeps each client's tabs in a workspace, counts the time you spend on them and turns it into a receipt you can send.",
+    "bullets": [
+      "Saves the tabs of the current window under a client name, with pinned state, tab groups and scroll position, and restores them with one click",
+      "While a workspace is active, counts active time once a minute and when you scroll, click or type; it stops after 2 minutes of no activity",
+      "The time log keeps only the website name and a count of actions: no keystrokes, no page text and no full addresses",
+      "Turns tracked time into a receipt with client, billing period, rate and totals, with a SHA-256 hash the client can use to check the receipt was not edited",
+      "A note per client, saved as you type"
+    ],
+    "free_tier": "Up to 2 client workspaces. Receipt exports carry a FREE PREVIEW line.",
+    "pro_unlocks": "Unlimited workspaces, custom hourly rates per client and clean receipt exports. The same Sync Sanctuary Pro key (19 USD once) unlocks Pro in every Sync Sanctuary app.",
+    "privacy": "Workspaces, time logs and receipts are stored on your device. The only data sent is your Pro license key, to Polar, when you enter one.",
+    "note": "Pro goes on sale on this page once a store has published the extension.",
+    "shots": [
+      {
+        "file": "shot-1.webp",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "file": "shot-2.webp",
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "thumb": {
+      "file": "thumb.webp",
+      "width": 640,
+      "height": 400
+    }
+  },
+  {
+    "folder": "06-blastradius",
+    "kind": "browser-extension",
+    "stores": [
+      {
+        "name": "Microsoft Edge Add-ons",
+        "browser": "Edge",
+        "submitted": "2026-12-21"
+      }
+    ],
+    "name": "BlastRadius",
+    "slug": "blastradius",
+    "version": "1.0.1",
+    "one_line": "Reads a GitHub pull request diff in your browser and scores its risk: changed contracts, infrastructure changes and missing tests.",
+    "bullets": [
+      "Gives a 0 to 100 risk score with exported contract changes and breaking symbol removals for JavaScript, TypeScript and Python",
+      "Flags migration, Prisma, Docker, environment and CI workflow changes, and source files changed without a test update",
+      "Adds a scorecard panel to the pull request page, with a QA checklist and a ready gh pr checkout command to copy",
+      "Optional AI summary with your own OpenAI, Anthropic or Gemini key; only then is part of the scorecard and diff sent to the provider you chose"
+    ],
+    "free_tier": "Unlimited local scans, plus 5 AI summaries a week with your own key.",
+    "pro_unlocks": "Unlimited AI summaries and custom team checklist lines. The same Sync Sanctuary Pro key (19 USD once) unlocks Pro in every Sync Sanctuary app.",
+    "privacy": "Scans run on your device and no copy of a diff is kept. Requests go only to the GitHub .diff of the pull request you are viewing, to Polar when you enter a Pro key, and to your AI provider when you press AI enhance.",
+    "note": "Pro goes on sale on this page once a store has published the extension.",
+    "shots": [
+      {
+        "file": "shot-1.webp",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "file": "shot-2.webp",
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "thumb": {
+      "file": "thumb.webp",
+      "width": 640,
+      "height": 400
+    }
+  },
+  {
+    "folder": "07-coldopen",
+    "kind": "browser-extension",
+    "stores": [
+      {
+        "name": "Microsoft Edge Add-ons",
+        "browser": "Edge",
+        "submitted": "2026-12-21"
+      }
+    ],
+    "name": "ColdOpen",
+    "slug": "coldopen",
+    "version": "1.0.1",
+    "one_line": "Audits a prospect's website from the side panel and turns the findings into an outreach draft you send yourself.",
+    "bullets": [
+      "Checks dead links and broken images, the heaviest assets, tap targets under 44 by 44 pixels, analytics pixels, SEO and social basics, and text contrast",
+      "Gives a 0 to 100 score with a letter grade, a score per category and the exact element and numbers behind each finding",
+      "Marks each problem on the page and saves a proof screenshot or a scorecard image",
+      "Writes an email or a short LinkedIn message in one of three pitch styles, filled with the real findings; ColdOpen sends nothing for you"
+    ],
+    "free_tier": "5 audits a day.",
+    "pro_unlocks": "Unlimited audits, your business name on the scorecard image and a saved list of up to 200 audited prospects with CSV export. The same Sync Sanctuary Pro key (19 USD once) unlocks Pro in every Sync Sanctuary app.",
+    "privacy": "Results, pitches and settings stay in your browser. To find dead links it sends HEAD requests to links on the page you audit, without cookies for other sites; a Pro key is checked with Polar.",
+    "note": "Pro goes on sale on this page once a store has published the extension.",
+    "shots": [
+      {
+        "file": "shot-1.webp",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "file": "shot-2.webp",
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "thumb": {
+      "file": "thumb.webp",
+      "width": 640,
+      "height": 400
+    }
+  },
+  {
+    "folder": "10-domtimemachine",
+    "kind": "browser-extension",
+    "stores": [
+      {
+        "name": "Microsoft Edge Add-ons",
+        "browser": "Edge",
+        "submitted": "2026-12-21"
+      }
+    ],
+    "name": "DOMTimeMachine",
+    "slug": "domtimemachine",
+    "version": "1.0.1",
+    "one_line": "Takes before and after snapshots of your local or staging site and shows which CSS changed, with a curtain slider over the live page.",
+    "bullets": [
+      "Saves a screenshot plus the computed styles of visible elements when the page settles after a change, or on Alt+Shift+S",
+      "Opens an in-page timeline, a draggable before/after curtain and a list of selectors whose styles or positions moved",
+      "Exports a before/after comparison as a PNG made on your device",
+      "Works on localhost, 127.0.0.1, *.vercel.app and *.netlify.app by default; other staging sites ask for access once"
+    ],
+    "free_tier": "The last 5 snapshots per page route; exported PNGs carry a watermark.",
+    "pro_unlocks": "50 snapshots per route, automatic snapshots after a reload and exports without the watermark. The same Sync Sanctuary Pro key (19 USD once) unlocks Pro in every Sync Sanctuary app.",
+    "privacy": "Snapshots, screenshots and style data are saved only in your browser. The only network request is the license check when you enter a Pro key.",
+    "note": "Pro goes on sale on this page once a store has published the extension.",
+    "shots": [
+      {
+        "file": "shot-1.webp",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "file": "shot-2.webp",
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "thumb": {
+      "file": "thumb.webp",
+      "width": 640,
+      "height": 400
+    }
+  },
+  {
+    "folder": "13-bugcapsule",
+    "kind": "browser-extension",
+    "stores": [
+      {
+        "name": "Microsoft Edge Add-ons",
+        "browser": "Edge",
+        "submitted": "2026-12-21"
+      }
+    ],
+    "name": "BugCapsule",
+    "slug": "bugcapsule",
+    "version": "1.0.1",
+    "one_line": "Keeps a rolling 30-second record of your tab and saves it as a standalone HTML replay after a bug happens.",
+    "bullets": [
+      "Press Alt+Shift+B or the toolbar button after something breaks to save the last 30 seconds to your Downloads folder",
+      "Records navigation, clicks, edits to non-password fields and periodic page-structure snapshots (not a screen video)",
+      "Includes console warnings and errors, uncaught errors, and failed or slow fetch and XMLHttpRequest calls with status and timing",
+      "Masks passwords, tokens, API-key-like secrets, card-like numbers and auth headers before they enter the buffer; ordinary page text is not masked"
+    ],
+    "free_tier": "A 30-second buffer, 5 exports a week and a small watermark on the replay.",
+    "pro_unlocks": "A 2-minute buffer, unlimited exports, no watermark, a Markdown bug ticket and a HAR network export. The same Sync Sanctuary Pro key (19 USD once) unlocks Pro in every Sync Sanctuary app.",
+    "privacy": "The buffer lives in the tab's memory and nothing you record is uploaded; a replay is a file only you decide to share. The only network request is the license check when you enter a Pro key.",
+    "note": "Pro goes on sale on this page once a store has published the extension.",
+    "shots": [
+      {
+        "file": "shot-1.webp",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "file": "shot-2.webp",
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "thumb": {
+      "file": "thumb.webp",
+      "width": 640,
+      "height": 400
+    }
+  },
+  {
+    "folder": "14-sponsoredradar",
+    "kind": "browser-extension",
+    "stores": [
+      {
+        "name": "Microsoft Edge Add-ons",
+        "browser": "Edge",
+        "submitted": "2026-12-21"
+      }
+    ],
+    "name": "SponsoredRadar",
+    "slug": "sponsoredradar",
+    "version": "1.0.1",
+    "one_line": "Scans videos, newsletters and articles for sponsorship disclosures, affiliate links and promo codes, and saves the brands to a sponsor list.",
+    "bullets": [
+      "Finds disclosure phrases, shortlinks, affiliate and UTM parameters, creator vanity paths, promo codes and offer hooks on the page you are reading",
+      "Matches brands against a registry bundled in the extension and estimates a rough deal-value range; the estimates are heuristics, not verified budgets",
+      "Sponsor Vault keeps the brands you save, how often and with which creators they appear",
+      "Pitch Studio drafts an outreach email in four tones from your own creator profile"
+    ],
+    "free_tier": "Scan any page, a vault of up to 10 sponsors and Pitch Studio.",
+    "pro_unlocks": "No limit on the vault and CSV export of your sponsors. The same Sync Sanctuary Pro key (19 USD once) unlocks Pro in every Sync Sanctuary app.",
+    "privacy": "Nothing runs on a page before you press Rescan. Page text, sponsors and settings stay in your browser; the only network request is the license check when you enter a Pro key.",
+    "note": "Pro goes on sale on this page once a store has published the extension.",
+    "shots": [
+      {
+        "file": "shot-1.webp",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "file": "shot-2.webp",
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "thumb": {
+      "file": "thumb.webp",
+      "width": 640,
+      "height": 400
+    }
+  },
+  {
+    "folder": "15-typestack-xray",
+    "kind": "browser-extension",
+    "stores": [
+      {
+        "name": "Microsoft Edge Add-ons",
+        "browser": "Edge",
+        "submitted": "2026-12-21"
+      }
+    ],
+    "name": "TypeStack X-Ray",
+    "slug": "typestack-xray",
+    "version": "1.0.1",
+    "one_line": "Shows how a web page is set in type, finds free Google Fonts and Fontshare twins for commercial fonts, and exports Tailwind or CSS variables.",
+    "bullets": [
+      "Builds the type scale of the page: family, size, weight, line height, letter spacing and color for display, headings, body and code",
+      "Sorts each font family into system, Google Fonts, Fontshare or commercial",
+      "Matches commercial fonts to free twins from a bundled catalog with a similarity score; matches are curated suggestions, not identical shapes",
+      "Copies a Tailwind theme snippet or CSS custom properties built from the scan"
+    ],
+    "free_tier": "Scan, type scale, font matching and the Tailwind and CSS exports.",
+    "pro_unlocks": "Live Font Swap, which previews a free twin on the page when the page or your computer has that font. The same Sync Sanctuary Pro key (19 USD once) unlocks Pro in every Sync Sanctuary app.",
+    "privacy": "No site permissions at install; scripts run only on the tab you inspect. Scans stay in your browser and the only network request is the license check when you enter a Pro key.",
+    "note": "Pro goes on sale on this page once a store has published the extension.",
+    "shots": [
+      {
+        "file": "shot-1.webp",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "file": "shot-2.webp",
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "thumb": {
+      "file": "thumb.webp",
+      "width": 640,
+      "height": 400
+    }
+  },
+  {
+    "folder": "20-copythief-guard",
+    "kind": "browser-extension",
+    "stores": [
+      {
+        "name": "Microsoft Edge Add-ons",
+        "browser": "Edge",
+        "submitted": "2026-12-21"
+      }
+    ],
+    "name": "CopyThief Guard",
+    "slug": "copythief-guard",
+    "version": "1.0.1",
+    "one_line": "Tracks competitor landing and pricing pages and shows word-level changes to headlines, calls to action and pricing tiers.",
+    "bullets": [
+      "Track a page from the toolbar or paste a competitor URL: it saves the hero headline, calls to action, pricing tiers, section headings and SEO meta",
+      "Compares every later check word by word and grades each change, with CRITICAL for price or tier changes",
+      "A dashboard with an activity feed, a page per competitor and a change timeline",
+      "Checks from every 15 minutes to every 24 hours, with desktop notifications for HIGH and CRITICAL changes"
+    ],
+    "free_tier": "Watch up to 3 competitor pages, run checks by hand, a 7-day archive and a report preview.",
+    "pro_unlocks": "Unlimited watched pages, automatic background checks, an unlimited archive and the full report export. The same Sync Sanctuary Pro key (19 USD once) unlocks Pro in every Sync Sanctuary app.",
+    "privacy": "Snapshots and diffs stay in your browser, with no account and no telemetry. It requests only the competitor pages you chose to watch, without cookies, and Polar when you enter a Pro key.",
+    "note": "Pro goes on sale on this page once a store has published the extension.",
+    "shots": [
+      {
+        "file": "shot-1.webp",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "file": "shot-2.webp",
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "thumb": {
+      "file": "thumb.webp",
+      "width": 640,
+      "height": 400
+    }
+  },
+  {
+    "folder": "22-decktodoc",
+    "kind": "browser-extension",
+    "stores": [
+      {
+        "name": "Microsoft Edge Add-ons",
+        "browser": "Edge",
+        "submitted": "2026-12-21"
+      }
+    ],
+    "name": "DeckToDoc",
+    "slug": "decktodoc",
+    "version": "1.0.1",
+    "one_line": "Turns a lecture video into a timestamped slide deck while you watch, with your notes under each slide.",
+    "bullets": [
+      "Works on YouTube, Coursera, Udemy, Zoom, Webex and Microsoft Teams videos in the side panel",
+      "Saves a slide when the picture really changes, ignoring a webcam in the bottom corners; Alt+K snaps any frame yourself",
+      "Click a slide to jump the video back to that moment, and type notes under every slide",
+      "Exports Markdown with the slide images for Obsidian, Notion or GitHub, or a printable two-column handout"
+    ],
+    "free_tier": "Automatic capture of up to 10 slides per video, unlimited manual snaps, notes and copying the first 10 slides as Markdown.",
+    "pro_unlocks": "Unlimited automatic capture, caption and chapter text next to each slide, and the Markdown and HTML exports. The same Sync Sanctuary Pro key (19 USD once) unlocks Pro in every Sync Sanctuary app.",
+    "privacy": "Frames, notes and exports stay in your browser; DeckToDoc uploads no video, frames, captions or notes. The only network request is the license check when you enter a Pro key.",
+    "note": "Pro goes on sale on this page once a store has published the extension.",
+    "shots": [
+      {
+        "file": "shot-1.webp",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "file": "shot-2.webp",
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "thumb": {
+      "file": "thumb.webp",
+      "width": 640,
+      "height": 400
+    }
   }
 ]

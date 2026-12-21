@@ -29,11 +29,16 @@ FOLDERS = (
     "08-scopecreep-radar", "24-envshield",
     "26-jenkinsfile-support", "27-nginx-conf-tools", "28-xlsx-inspector",
     "29-crossword-maker",
+    "23-formautopsy",
+    "01-ghostdiff", "02-shadowledger", "03-proofofwork", "06-blastradius", "07-coldopen",
+    "10-domtimemachine", "13-bugcapsule", "14-sponsoredradar", "15-typestack-xray",
+    "20-copythief-guard", "22-decktodoc",
 )
 REQUIRED = ("name", "slug", "one_line", "bullets", "free_tier", "pro_unlocks", "privacy", "version")
 REQUIRED_BY_KIND = {
     "web-app": (),
     "chrome-extension": ("store_url", "live_version"),
+    "browser-extension": ("stores",),
     "vscode-extension": ("vsix", "requires", "install_steps"),
 }
 SHOT_WIDTH = 1280
