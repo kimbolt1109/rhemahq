@@ -1113,6 +1113,15 @@ export type Customers = z.infer&lt;typeof customersSchema&gt;;</code></pre>
 <li><strong>Very large prompts fall back to a coarse diff.</strong> When the two token counts multiply beyond 6,000,000 cells, the alignment gives up and shows the whole Before text as removed and the whole After text as added instead of word-level alignment.</li>
 <li><strong>Stored in this browser only.</strong> Repos, commits and prompts live in browser local storage and are not synced or backed up by the app; clearing browser storage removes them.</li>
 </ul>
+<h2>Other ways to version prompts</h2>
+<p>Team platforms version prompts alongside tracing and evaluation of a running LLM app. PromptVault Git is the small, local option for one person comparing versions of a prompt.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Prompt versioning options"><table>
+<tr><th>Option</th><th>Price (as read 2026-12-21)</th><th>Where prompts live</th><th>Built for</th></tr>
+<tr><td><a href="https://langfuse.com/pricing">Langfuse</a></td><td>Free Hobby plan on Langfuse Cloud; paid cloud plans; or self-host</td><td>Langfuse Cloud or your own server</td><td>Prompt management and versioning next to tracing for apps in production</td></tr>
+<tr><td><a href="https://www.langchain.com/pricing">LangSmith</a></td><td>Developer plan free up to 5k base traces a month, 1 seat; Plus $39 per seat a month</td><td>LangChain's cloud</td><td>Teams tracing, evaluating and deploying LLM apps</td></tr>
+<tr><td>PromptVault Git (ours)</td><td>Free for 3 prompt repos and 5 test cases per prompt; Sync Sanctuary Pro $19 once removes the limits</td><td>This browser only (local storage); nothing uploaded</td><td>One person committing, diffing and testing prompt versions without an account</td></tr>
+</table></div>
+<p class="note">PromptLayer is often suggested too; its pricing page showed an offline notice when we checked on 2026-12-21, so it is not compared here. We sell the last option.</p>
 <h2>FAQ</h2>
 <h3>Does PromptVault Git upload my prompts to diff them?</h3>
 <p>No. Prompts and commits are stored only in this browser's local storage and the diff is computed on your device; the only request the app makes on its own is the Polar license check when you enter a key.</p>
@@ -1307,7 +1316,7 @@ LASTMOD = {
     "guides/vscode-excel-viewer-xlsx.html": "2026-12-21",
     "guides/contract-red-flag-trap-clauses.html": "2026-12-13",
     "guides/pure-white-background-photo-checker.html": "2026-12-13",
-    "guides/ai-prompt-diff-compare-two-versions.html": "2026-12-13",
+    "guides/ai-prompt-diff-compare-two-versions.html": "2026-12-21",
     "guides/nginx-conf-formatter-indent-braces.html": "2026-12-21",
     "guides/jenkinsfile-formatter-vs-code.html": "2026-12-13",
     "guides/saas-pricing-page-audit-checklist.html": "2026-12-16",
