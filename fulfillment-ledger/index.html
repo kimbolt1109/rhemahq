@@ -4,18 +4,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fulfillment Ledger — Sync Sanctuary</title>
+<title>Fulfillment Ledger: 3PL invoice reconciliation</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23214337'/><path d='M9,17l5,5l9,-11' stroke='%23DDE9CF' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <link rel="canonical" href="https://rhemahq.com/fulfillment-ledger/">
 <meta name="description" content="Reconcile 3PL CSV and Excel invoices into a local workbook with fee totals and line-by-line source evidence.">
 <meta name="theme-color" content="#101922">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Fulfillment Ledger — Sync Sanctuary">
+<meta property="og:title" content="Fulfillment Ledger: 3PL invoice reconciliation">
 <meta property="og:description" content="Reconcile 3PL CSV and Excel invoices into a local workbook with fee totals and line-by-line source evidence.">
 <meta property="og:url" content="https://rhemahq.com/fulfillment-ledger/">
 <meta property="og:image" content="https://rhemahq.com/src/features/fulfillment/night-shift.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Fulfillment Ledger — Sync Sanctuary">
+<meta name="twitter:title" content="Fulfillment Ledger: 3PL invoice reconciliation">
 <meta name="twitter:description" content="Reconcile 3PL CSV and Excel invoices into a local workbook with fee totals and line-by-line source evidence.">
 <meta name="twitter:image" content="https://rhemahq.com/src/features/fulfillment/night-shift.webp">
 <!-- Privacy-friendly analytics by Plausible -->
@@ -211,7 +211,7 @@
     </details>
     <div class="bench-body">
       <div class="bench-input">
-        <h4>Input files</h4>
+        <h3>Input files</h3>
         <div class="bench-actions">
           <button class="button" type="button" data-sample data-track="demo_start" data-product="n27">Load sample</button>
           <label class="button file-control">Add invoices<input data-files type="file" multiple accept=".csv,.xlsx,.xls" data-track="demo_upload" data-product="n27"></label>
@@ -222,7 +222,7 @@
       </div>
       <div class="bench-output">
         <div class="output-head">
-          <h4>Workbook preview</h4>
+          <h3>Workbook preview</h3>
           <button class="button small" type="button" data-download disabled data-track="demo_download" data-track-kind="output" data-product="n27">Download XLSX <span aria-hidden="true">↓</span></button>
         </div>
         <p class="bench-empty" data-empty>The fee rollup and source references will appear here.</p>

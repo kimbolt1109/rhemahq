@@ -314,7 +314,7 @@ def emit(rel: str, title: str, desc: str, body: str, *, indexable: bool = True, 
 def titled(name: str) -> str:
     """The brand goes in the title only when the whole title still fits in a search result."""
     full = f"{name} — Sync Sanctuary"
-    return full if len(full) <= 65 else name
+    return full if len(full) <= 60 else name
 
 
 def cta_row(root="./"):
@@ -326,7 +326,7 @@ def cta_row(root="./"):
 
 
 # ---------------------------------------------------------------- legal / trust
-emit("refund.html", "Refunds — Sync Sanctuary", "How to ask for a refund on Sync Sanctuary tool licenses and Pro bought through Polar, which handles payments, tax and refunds as merchant of record.", f"""
+emit("refund.html", "Refund policy — Sync Sanctuary", "How to ask for a refund on Sync Sanctuary tool licenses and Pro bought through Polar, which handles payments, tax and refunds as merchant of record.", f"""
 <p class="kicker">Policies</p>
 <h1>Refunds</h1>
 <p class="lede">For browser-tool licenses and Sync Sanctuary Pro purchased through <strong>Polar</strong>, Polar handles payments, tax and refunds as merchant of record. We handle the product and your license.</p>
@@ -348,7 +348,7 @@ emit("refund.html", "Refunds — Sync Sanctuary", "How to ask for a refund on Sy
 {cta_row()}
 """)
 
-emit("privacy.html", "Privacy — Sync Sanctuary", "What rhemahq.com and the Sync Sanctuary tools collect: local file processing, no uploads, and checkout data.", f"""
+emit("privacy.html", "Privacy policy — Sync Sanctuary", "What rhemahq.com and the Sync Sanctuary tools collect: local file processing, no uploads, and checkout data.", f"""
 <p class="kicker">Policies</p>
 <h1>Privacy</h1>
 <p class="lede">The browser tools process files on your device. This page covers how the site, Polar checkout and service engagements handle data.</p>
@@ -392,7 +392,7 @@ emit("privacy.html", "Privacy — Sync Sanctuary", "What rhemahq.com and the Syn
 <div class="note">Last updated {TODAY}. Questions: <a href="mailto:{SUPPORT}">{SUPPORT}</a>.</div>
 """)
 
-emit("terms.html", "Terms — Sync Sanctuary", "Browser-tool licenses, Galley Studio's GNU GPL release, and the terms for purchases through Polar.", f"""
+emit("terms.html", "Terms of service — Sync Sanctuary", "Browser-tool licenses, Galley Studio's GNU GPL release, and the terms for purchases through Polar.", f"""
 <p class="kicker">Policies</p>
 <h1>Terms</h1>
 <p class="lede">These terms cover use of rhemahq.com. Purchases made through Polar are governed by <strong>Polar's buyer terms</strong>.</p>
@@ -501,7 +501,7 @@ emit("procurement.html", f"Institutional procurement — {LEARNING_OFFER['name']
 <h1>{LEARNING_NAME}</h1>
 <p class="lede">A verified question-bank handoff for Moodle: merges previously exported Moodle XML banks into one import file plus a per-question receipt — category, stable id, source line and SHA-256 — so a reviewer can spot-check before importing.</p>
 <div class="card">
-<h3>At a glance</h3>
+<h2>At a glance</h2>
 <div class="scroll" tabindex="0" role="region" aria-label="License and compatibility details"><table>
 <tr><th>Item</th><th>Detail</th></tr>
 <tr><td>Price per commercial seat</td><td class="num">{escape(LEARNING_OFFER["price"])} / {escape(LEARNING_OFFER["period"])} (USD)</td></tr>
@@ -539,17 +539,21 @@ emit("services.html", "Production services — Sync Sanctuary", "Ask for an invo
 <p class="kicker">Services</p>
 <h1>Production services</h1>
 <p class="lede">Tell us about the handoff you need. We’ll confirm availability, deliverables, timing and payment arrangements before work begins.</p>
+<h2>What we can take on</h2>
 <div class="card">
 <h3>Fulfillment close pack</h3>
 <p>A fee rollup and source-reference workbook from compatible CSV or Excel invoice exports. Tell us the provider, export format and number of files.</p>
+<p>To run it on your own computer instead, <a href="fulfillment-ledger/">Fulfillment Ledger</a> reconciles 3PL CSV and Excel invoices into a local workbook with fee totals and line-by-line source evidence.</p>
 </div>
 <div class="card">
 <h3>Journal galley pack</h3>
 <p>A PDF, standalone HTML and JATS XML handoff for your editor, starting from an accepted Word manuscript. Tell us your publication date, house style and validation requirements.</p>
+<p>To do it yourself, <a href="ojs-galley-studio/">OJS Galley Studio</a> is a free GPLv3 download that prepares PDF, HTML and JATS Publishing 1.2 galleys from an accepted Word manuscript.</p>
 </div>
 <div class="card">
 <h3>Assessment bank release</h3>
 <p>One merged assessment XML import file, category counts and a per-question receipt. Tell us the number of exports and questions you need to release.</p>
+<p>To do it yourself, <a href="moodle-release-pack/">Assessment Release Pack</a> merges Moodle question-bank XML, checks categories and question IDs, and downloads an import file with a source receipt.</p>
 </div>
 <h2>Discuss your project</h2>
 <ol>
@@ -613,7 +617,7 @@ GUIDES = [
 <p>The merge preserves what you supplied; it does not author, regrade or approve questions. Import capability still depends on your role (editing teacher or above). The free WordTable plugin covers Word-table input but its published support stops at Moodle 5.0; native XML merge is a different job.</p>
 <p class="note">Sources: Moodle docs <a href="https://docs.moodle.org/en/Import_questions">Import questions</a> and <a href="https://docs.moodle.org/en/Moodle_XML_format">Moodle XML format</a>; version verification performed 2026-11-21 on disposable native installations. </p>
 """),
-    ("moodle-import-verification.html", "Verify a Moodle question import: counts, categories, checksums",
+    ("moodle-import-verification.html", "Verify a Moodle question import: counts and checksums",
      "A repeatable spot-check procedure for Moodle question-bank imports: per-category counts, duplicate ids, cloze subquestions, embedded files and a SHA-256 receipt.",
      "How to verify a Moodle question bank import actually preserved every question, category, cloze field and embedded file — with a checksum receipt.", f"""
 <p class="kicker">Guide · Moodle</p>
@@ -1449,7 +1453,7 @@ APP_TITLES = {
     "crossword-maker": "Crossword Maker: Printable Crossword from Your Own Words",
     "scopecreep-radar": "ScopeCreep Radar: Spot Scope Creep in Client Messages",
     "envshield": "EnvShield: Hide API Keys You Paste into ChatGPT or Claude",
-    "jenkinsfile-pipeline-syntax": "Pipeline Syntax for Jenkinsfile: VS Code Formatter and Linter",
+    "jenkinsfile-pipeline-syntax": "Pipeline Syntax for Jenkinsfile: VS Code Format and Lint",
     "safe-format-nginx-conf": "Safe Formatter and Linter for nginx conf in VS Code",
     "xlsx-inspector": "Workbook Inspector for XLSX: Open .xlsx Files in VS Code",
     "formautopsy": "FormAutopsy: Checkout and Signup Form Audit Extension",
@@ -1458,7 +1462,7 @@ APP_TITLES = {
     "proofofwork": "ProofOfWork: Client Tab Workspaces and Time Receipts",
     "blastradius": "BlastRadius: GitHub Pull Request Risk Scorecard",
     "coldopen": "ColdOpen: Website Audit and Outreach Draft for Freelancers",
-    "domtimemachine": "DOMTimeMachine: Before and After Snapshots of Your Local Site",
+    "domtimemachine": "DOMTimeMachine: Before and After Snapshots of Local Sites",
     "bugcapsule": "BugCapsule: Save the Last 30 Seconds Before a Bug",
     "sponsoredradar": "SponsoredRadar: Find Sponsors in Videos and Newsletters",
     "typestack-xray": "TypeStack X-Ray: Font Inspector with Free Font Matches",

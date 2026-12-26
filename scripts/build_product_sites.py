@@ -17,6 +17,8 @@ THEMES = {"fulfillment": "#101922", "learning": "#f2f1e9", "publishing": "#f3eee
 COVERS = {"fulfillment": "night-shift.webp", "learning": "question-index.webp", "publishing": "press-spread.webp"}
 DISPLAY_FONTS = {"fulfillment": "barlow-semi-condensed", "learning": "bricolage-grotesque", "publishing": "newsreader"}
 TOOLS = {"fulfillment": "ledger", "learning": "moodle"}
+# Search-result titles where the product name alone does not say what the page is for.
+PAGE_TITLES = {"fulfillment": "Fulfillment Ledger: 3PL invoice reconciliation"}
 DESCRIPTIONS = {
     "fulfillment": "Reconcile 3PL CSV and Excel invoices into a local workbook with fee totals and line-by-line source evidence.",
     "learning": "Merge Moodle question-bank XML, verify categories and question IDs, and download an import file with a source receipt.",
@@ -170,7 +172,7 @@ def product_page(context, product, products):
     feature = FEATURES / context
     path = f"../src/features/{context}"
     canonical = BASE + "/" + product["slug"] + "/"
-    title = escape(product["name"]) + " — Sync Sanctuary"
+    title = escape(PAGE_TITLES.get(context, product["name"] + " — Sync Sanctuary"))
     description = escape(DESCRIPTIONS[context])
     extras = ({"workbench": (feature / "workbench.html").read_text(encoding="utf-8").rstrip()}
               if context in TOOLS else proof_view())

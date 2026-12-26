@@ -5,7 +5,7 @@
     </header>
     <div class="bench-body">
       <div class="bench-input">
-        <h4>Input files</h4>
+        <h3>Input files</h3>
         <div class="bench-actions">
           <button class="button" type="button" data-sample data-track="demo_start" data-product="n31">Load sample</button>
           <label class="button file-control">Add XML banks<input data-files type="file" multiple accept=".xml,text/xml" data-track="demo_upload" data-product="n31"></label>
@@ -16,7 +16,7 @@
       </div>
       <div class="bench-output">
         <div class="output-head">
-          <h4>Release preview</h4>
+          <h3>Release preview</h3>
           <div class="bench-actions">
             <button class="button small" type="button" data-download disabled data-track="demo_download" data-track-kind="output" data-product="n31">Import XML <span aria-hidden="true">↓</span></button>
             <button class="button small" type="button" data-export-receipt disabled data-track="demo_download" data-track-kind="receipt" data-product="n31">Receipt CSV <span aria-hidden="true">↓</span></button>
@@ -41,7 +41,7 @@
     </header>
     <form class="bench-body">
       <div class="bench-input">
-        <h4>Review inputs</h4>
+        <h3>Review inputs</h3>
         <label class="button file-control">Expected release XML<input name="expected" type="file" accept=".xml,application/xml,text/xml" required aria-describedby="campus-expected-file"></label>
         <p class="bench-hint" id="campus-expected-file" data-campus-expected-file>No file selected.</p>
         <label class="button file-control" style="margin-top: .75rem">Destination re-export XML<input name="actual" type="file" accept=".xml,application/xml,text/xml" required aria-describedby="campus-actual-file"></label>
@@ -60,7 +60,7 @@
       </div>
       <div class="bench-output" data-campus-output>
         <div class="output-head">
-          <h4>Destination comparison</h4>
+          <h3>Destination comparison</h3>
           <button class="button" type="button" data-campus-download disabled data-track="demo_download" data-track-kind="receipt" data-product="n31">Review receipt JSON <span aria-hidden="true">↓</span></button>
         </div>
         <p class="bench-empty" data-campus-empty>Category counts, differences and rows requiring manual review will appear here.</p>
