@@ -157,15 +157,16 @@ test("every local file an apps page links to exists", async () => {
   }
 });
 
-test("images on the apps pages have a size, alt text and lazy loading", async () => {
+test("images on the apps pages have a size and alt text, and only the first loads eagerly", async () => {
   for (const path of pages) {
     const images = [...(await read(path)).matchAll(/<img\b[^>]*>/g)].map(([tag]) => tag);
     assert.ok(images.length >= 2, path);
-    for (const tag of images) {
+    for (const [index, tag] of images.entries()) {
       assert.match(tag, /\swidth="\d+"/, tag);
       assert.match(tag, /\sheight="\d+"/, tag);
       assert.match(tag, /\salt="[^"]+"/, tag);
-      assert.match(tag, /\sloading="lazy"/, tag);
+      if (index === 0) assert.doesNotMatch(tag, /\sloading="lazy"/, `${path}: ${tag}`);
+      else assert.match(tag, /\sloading="lazy"/, tag);
     }
   }
 });

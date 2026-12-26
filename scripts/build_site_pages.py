@@ -1599,9 +1599,10 @@ def shot_alt(app, index):
     return alts[index] if alts else f'{app["name"]} screenshot {index + 1}'
 
 
-def app_image(src, image, alt):
+def app_image(src, image, alt, first=False):
+    loading = 'fetchpriority="high"' if first else 'loading="lazy"'
     return (f'<img src="{escape(src)}" width="{image["width"]}" height="{image["height"]}" '
-            f'alt="{escape(alt)}" loading="lazy" decoding="async">')
+            f'alt="{escape(alt)}" {loading} decoding="async">')
 
 
 def primary_action(app):
@@ -1777,7 +1778,7 @@ def app_page(app):
     actions = primary_action(app) + (pro_button(app["slug"], app["slug"]) if sells_pro(app) else "")
     note = f'\n<p class="note">{escape(app["note"])}</p>' if app.get("note") else ""
     bullets = "\n".join(f"<li>{escape(bullet)}</li>" for bullet in app["bullets"])
-    figures = [f'<figure class="app-shot">{app_image("./" + shot["file"], shot, shot_alt(app, i))}</figure>'
+    figures = [f'<figure class="app-shot">{app_image("./" + shot["file"], shot, shot_alt(app, i), first=i == 0)}</figure>'
                for i, shot in enumerate(app["shots"])]
     question = quote(f'{app["name"]} question')
     return f"""
@@ -1840,9 +1841,9 @@ def apps_itemlist_jsonld():
     return '<script type="application/ld+json">\n' + json.dumps(data, indent=2, ensure_ascii=False) + "\n</script>"
 
 
-def app_card(app):
+def app_card(app, first=False):
     tags = "<span>Free</span>" + ("<span>Pro</span>" if has_pro(app) else "")
-    thumb = app_image("./" + app["slug"] + "/" + app["thumb"]["file"], app["thumb"], shot_alt(app, 0))
+    thumb = app_image("./" + app["slug"] + "/" + app["thumb"]["file"], app["thumb"], shot_alt(app, 0), first)
     return f"""<li>
 {thumb}
 <h3><a href="./{escape(app["slug"])}/">{escape(app["name"])}</a></h3>
@@ -1858,7 +1859,7 @@ def apps_index():
         if not members:
             continue
         anchor = plural.lower().replace(" ", "-")
-        cards = "\n".join(map(app_card, members))
+        cards = "\n".join(app_card(app, first=not groups and i == 0) for i, app in enumerate(members))
         groups.append(f"""<section aria-labelledby="{anchor}">
 <h2 id="{anchor}">{capitalized(plural)}</h2>
 <p>{blurb}</p>
