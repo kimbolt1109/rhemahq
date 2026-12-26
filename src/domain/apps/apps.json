@@ -298,9 +298,9 @@
     "free_tier": "Everything in the extension is free and needs no account or checkout. There is no Pro tier.",
     "pro_unlocks": "",
     "privacy": "EnvShield runs in your browser and makes no network requests; pasted and copied text is never uploaded or logged. Placeholder mappings are kept only in session storage, not written to disk.",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "store_url": "https://chromewebstore.google.com/detail/kgnckfhndknboocolcolhonlboobplhc",
-    "live_version": "1.0.1",
+    "live_version": "1.0.2",
     "shots": [
       {
         "file": "shot-1.webp",

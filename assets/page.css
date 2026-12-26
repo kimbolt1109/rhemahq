@@ -69,6 +69,19 @@
 .guide-list li a:hover, .guide-list li a:focus-visible { text-decoration-color: currentColor; }
 .guide-list li p { margin: .35rem 0 0; }
 
+/* Korean wraps between words, not inside them. */
+:lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
+.page-content h1:lang(ko) { text-wrap: balance; }
+.page-content p.kicker:lang(ko) { letter-spacing: 0; }
+.page-content .samples { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; margin-block: 1.45rem; }
+.samples figure { margin: 0; }
+.samples img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+/* Every column, the price included, stays on a phone screen. */
+@media (max-width: 36rem) {
+  .page-content table:lang(ko) { min-width: 0; font-size: .82rem; }
+  .page-content :is(th, td):lang(ko) { padding: .55rem .45rem; }
+}
+
 @media print {
   :root { --paper: #fff; --surface: #fff; --ink: #000; --muted: #222; --green: #000; --wash: #f4f4f4; }
   .site-header, .site-footer, .breadcrumb, .skip, .page-content .cta { display: none !important; }

@@ -10,6 +10,8 @@ from pathlib import Path
 from string import Template
 from urllib.parse import quote
 
+from ko_pages import emit_korean
+
 SITE = Path(__file__).resolve().parents[1]
 BASE = "https://rhemahq.com"
 TODAY = "2026-11-26"
@@ -18,7 +20,7 @@ LEARNING_OFFER = json.loads((SITE / "src/domain/learning/offer.json").read_text(
 LEARNING_NAME = escape(LEARNING_OFFER["name"])
 
 TPL = Template("""<!doctype html>
-<html lang="en">
+<html lang="$lang">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -209,10 +211,13 @@ GUIDE_PUBLISHED = {
     "nginx-conf-formatter-indent-braces.html": "2026-12-13",
     "jenkinsfile-formatter-vs-code.html": "2026-12-13",
     "saas-pricing-page-audit-checklist.html": "2026-12-16",
+    "services.html": "2026-12-26",
+    "ko/": "2026-12-26",
+    "ko/korean-manufacturer-websites-2026.html": "2026-12-26",
 }
 
 
-def article_jsonld(headline, desc, canonical, about, published=None, modified=None):
+def article_jsonld(headline, desc, canonical, about, published=None, modified=None, lang="en"):
     data = {
         "@context": "https://schema.org",
         "@type": "TechArticle",
@@ -220,7 +225,7 @@ def article_jsonld(headline, desc, canonical, about, published=None, modified=No
         "description": desc,
         "url": canonical,
         "mainEntityOfPage": canonical,
-        "inLanguage": "en",
+        "inLanguage": lang,
         "image": f"{BASE}/assets/archive-cover.webp",
         "about": about,
         "author": {"@id": f"{BASE}/#organization"},
@@ -273,10 +278,10 @@ def faq_jsonld(pairs):
     return '<script type="application/ld+json">\n' + json.dumps(data, indent=2) + "\n</script>"
 
 
-SECTIONS = {"guides": "Guides", "apps": "Apps"}
+SECTIONS = {"guides": "Guides", "apps": "Apps", "ko": "영문 홈페이지 제작"}
 
 
-def emit(rel: str, title: str, desc: str, body: str, *, indexable: bool = True, extra_head: str = "", head_first: str = "", track: bool = False, og_type: str = "website", og_image: str = f"{BASE}/assets/archive-cover.webp", crumb: str = ""):
+def emit(rel: str, title: str, desc: str, body: str, *, indexable: bool = True, extra_head: str = "", head_first: str = "", track: bool = False, og_type: str = "website", og_image: str = f"{BASE}/assets/archive-cover.webp", crumb: str = "", lang: str = "en"):
     path = SITE / rel
     depth = rel.count("/")
     root_href = "../" * depth if depth else "./"
@@ -292,7 +297,7 @@ def emit(rel: str, title: str, desc: str, body: str, *, indexable: bool = True, 
                       f'<span aria-current="page">{label}</span></nav>\n')
     html = TPL.substitute(
         title=escape(title), desc=escape(desc), canonical=BASE + "/" + canonical_path,
-        og_type=og_type, og_image=og_image,
+        lang=lang, og_type=og_type, og_image=og_image,
         root_href=root_href, guides_href=guides_href,
         track_script=(f'<script type="module" src="{root_href}src/track.js"></script>\n' if track else ""),
         guide_current=' aria-current="page"' if rel == "guides/index.html" else "",
@@ -304,6 +309,12 @@ def emit(rel: str, title: str, desc: str, body: str, *, indexable: bool = True, 
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(html, encoding="utf-8", newline="\n")
     EMITTED.append((rel, canonical_path, indexable))
+
+
+def titled(name: str) -> str:
+    """The brand goes in the title only when the whole title still fits in a search result."""
+    full = f"{name} — Sync Sanctuary"
+    return full if len(full) <= 65 else name
 
 
 def cta_row(root="./"):
@@ -546,6 +557,8 @@ emit("services.html", "Production services — Sync Sanctuary", "Discuss a scope
 <li>If we can take on the project, we’ll confirm price, payment, delivery, and file handling in writing.</li>
 </ol>
 <p>Your team reviews and approves the result.</p>
+<h2>Korean manufacturers</h2>
+<p><a href="ko/" lang="ko">해외 바이어용 영문 제품 홈페이지 제작 안내</a> (in Korean)</p>
 {cta_row()}
 """)
 
@@ -710,7 +723,7 @@ GUIDES = [
 """),
     ("3pl-reconciliation-comparison.html", "3PL billing reconciliation options compared (2026)",
      "An honest comparison of Cartwright Labs ShipBob Billing Reconciler, WareAudit, SKU.io, WarehouseCalc 3PL Invoice Audit, Audit3PL and the Fulfillment Ledger workbook: price, inputs, hosting, evidence.",
-     "Compare 3PL invoice reconciliation and audit tools in 2026: Cartwright Labs, WareAudit, SKU.io, WarehouseCalc, Audit3PL and an offline workbook — prices, inputs, hosting and source evidence.", """
+     "3PL invoice audit tools compared for 2026: Cartwright Labs, WareAudit, SKU.io, WarehouseCalc, Audit3PL and an offline workbook, with prices and inputs.", """
 <p class="kicker">Guide · 3PL finance ops</p>
 <h1>3PL billing reconciliation: six options, honestly compared</h1>
 <p class="lede">Prices and scopes below were read from vendor pages on 2026-11-22 (WarehouseCalc and Audit3PL on 2026-12-21). They change; check before you buy. We sell one of these options, so read the "what it does not do" column first.</p>
@@ -984,7 +997,7 @@ export type Customers = z.infer&lt;typeof customersSchema&gt;;</code></pre>
 """),
     ("vscode-excel-viewer-xlsx.html", "Open .xlsx in VS Code with an Excel viewer extension",
      "Open .xlsx, .xlsm and .ods files read-only in VS Code: install the viewer extension from its .vsix, inspect each cell's value, formula and number format, check hidden sheets and defined names, and copy a range as CSV or Markdown.",
-     "Open .xlsx, .xlsm and .ods files read-only in VS Code with the Workbook Inspector extension: inspect value, formula and number format per cell, and copy ranges as CSV or Markdown.", """
+     "Open .xlsx, .xlsm and .ods files read-only in VS Code: see each cell's value, formula and number format, and copy ranges as CSV or Markdown.", """
 <p class="kicker">Guide - VS Code spreadsheets</p>
 <h1>Open .xlsx in VS Code with an Excel viewer extension</h1>
 <p class="lede">VS Code cannot render a spreadsheet on its own. Workbook Inspector for XLSX registers as the viewer for <code>.xlsx</code>, <code>.xlsm</code> and <code>.ods</code> files, so opening one in VS Code shows a read-only grid instead of raw file bytes - and every cell can be inspected.</p>
@@ -1023,7 +1036,7 @@ export type Customers = z.infer&lt;typeof customersSchema&gt;;</code></pre>
 """),
     ("contract-red-flag-trap-clauses.html", "Check a contract for red flags and trap clauses online",
      "Check a contract online for red flags and trap clauses: paste text or upload a .txt or .md file, get Critical and Warning flags with the flagged sentence highlighted, a fairness score out of 100 with a letter grade, and a suggested balanced clause for each flag.",
-     "Check a contract online for red flags and trap clauses: paste text or upload a .txt or .md file, get Critical and Warning flags with the flagged sentence highlighted, a fairness score out of 100 with a letter grade, and a suggested balanced clause for each flag - scanned on your device, never uploaded.", """
+     "Check a contract for red flags and trap clauses: paste the text or open a file, get flagged sentences, a fairness score and fairer wording, on your device.", """
 <p class="kicker">Guide - Freelancer contracts</p>
 <h1>Check a contract for red flags and trap clauses online</h1>
 <p class="lede">Most freelancer contract traps are familiar patterns: IP assigned before payment, Net 90 terms, unlimited revisions, a non-compete wider than the job. ContractRedline checks pasted text or an uploaded .txt or .md contract against 15 trap-clause rules in your browser, highlights the flagged sentence, and grades every flag Critical, Warning or Friendly.</p>
@@ -1057,7 +1070,7 @@ export type Customers = z.infer&lt;typeof customersSchema&gt;;</code></pre>
 """),
     ("pure-white-background-photo-checker.html", "Pure white #FFFFFF background checker for product photos",
      "Check a product photo for a pure white #FFFFFF background online: the white perimeter score counts border pixels that are exactly RGB(255,255,255) against a 99% target, near-white pixels above 240 on every channel snap to pure white in one click, and the photo is audited again.",
-     "Check a product photo for a pure white #FFFFFF background online: white perimeter score against a 99% target, one-click snapping of near-white pixels above 240 to pure white, frame fill and mobile pop scores, audited on your device with nothing uploaded.", """
+     "Check a product photo for a pure white #FFFFFF background: a border score against a 99% target and one-click fixing of near-white pixels, on your device.", """
 <p class="kicker">Guide - Product photos</p>
 <h1>Check a pure white #FFFFFF background in a product photo</h1>
 <p class="lede">A background that looks white on screen can still fail a pure-white check: a pixel counts only when its red, green and blue channels are all exactly 255. AlgorithmShield audits each photo on your device and reports the share of border pixels that are strictly RGB(255,255,255), then snaps near-white pixels to pure #FFFFFF in one click and audits the result again.</p>
@@ -1093,7 +1106,7 @@ export type Customers = z.infer&lt;typeof customersSchema&gt;;</code></pre>
 """),
     ("ai-prompt-diff-compare-two-versions.html", "AI prompt diff: compare two prompt versions",
      "Compare two AI prompt versions with a word-level diff online: commit each version in PromptVault Git, pick Before and After in History & Diff, and see added and removed words inline with word counts and a similarity percentage.",
-     "Compare two AI prompt versions with a word-level diff online: commit each version, pick Before and After in History & Diff, and read added words highlighted and removed words struck through - computed on your device, nothing uploaded.", """
+     "Compare two AI prompt versions with a word-level diff: save each version, pick Before and After, and see added and removed words. Runs on your device.", """
 <p class="kicker">Guide - LLM prompts</p>
 <h1>AI prompt diff: compare two prompt versions</h1>
 <p class="lede">When you edit a system prompt, the useful question is exactly what changed between two versions. PromptVault Git saves each version as a numbered commit and diffs any two commits in the same repo word by word in History &amp; Diff: added words are highlighted, removed words are struck through, and the tab shows added, removed and unchanged word counts with a similarity percentage.</p>
@@ -1137,7 +1150,7 @@ export type Customers = z.infer&lt;typeof customersSchema&gt;;</code></pre>
 """),
     ("nginx-conf-formatter-indent-braces.html", "nginx.conf formatter: indent by braces in VS Code",
      "Format an nginx.conf file in VS Code by brace depth: Format Document re-indents each block, keeps line breaks and token text, checks braces first, and changes nothing if its token safety check disagrees.",
-     "Format an nginx.conf file in VS Code by brace depth: re-indent by braces, keep every token's text, and verify with a re-tokenised safety check before anything is written.", """
+     "Format an nginx.conf file in VS Code by brace depth: re-indent every block, keep each token's text, and write nothing unless the safety check passes.", """
 <p class="kicker">Guide - nginx configuration</p>
 <h1>Indent nginx.conf by braces, without changing a token</h1>
 <p class="lede">A messy nginx.conf is usually an indentation problem, not a content problem: server blocks drift, location blocks sit at the wrong depth, and closing braces land wherever the last edit left them. Safe Formatter and Linter for nginx conf re-indents by brace depth in VS Code - and proves, token by token, that it changed nothing else.</p>
@@ -1187,7 +1200,7 @@ export type Customers = z.infer&lt;typeof customersSchema&gt;;</code></pre>
 """),
     ("jenkinsfile-formatter-vs-code.html", "Jenkinsfile formatter for VS Code: Format Document",
      "Format a Jenkinsfile in VS Code with Format Document: re-indent every line from its bracket depth, trim trailing whitespace, give continuation lines an extra level, and change nothing while the file has a bracket or string problem.",
-     "Format a Jenkinsfile in VS Code: Format Document re-indents by bracket depth ({, ( and [), trims trailing whitespace, and returns no edits while the file has a bracket or string problem.", """
+     "Format a Jenkinsfile in VS Code: Format Document re-indents by bracket depth, trims trailing spaces, and changes nothing while a bracket or string is broken.", """
 <p class="kicker">Guide - Jenkins pipelines</p>
 <h1>Format a Jenkinsfile in VS Code with Format Document</h1>
 <p class="lede">VS Code has no built-in Jenkinsfile formatter, so a pasted pipeline keeps whatever indentation it arrived with: stages at column zero, steps blocks drifting, closing braces wherever they landed. Pipeline Syntax for Jenkinsfile registers a Format Document formatter for Jenkinsfiles that re-indents from bracket depth - and leaves the file alone entirely while it has a bracket or string problem.</p>
@@ -1227,7 +1240,7 @@ export type Customers = z.infer&lt;typeof customersSchema&gt;;</code></pre>
 """),
     ("saas-pricing-page-audit-checklist.html", "SaaS pricing page audit: 20 conversion checks",
      "Run a 20-point pricing psychology audit on your SaaS tiers: decoy ratio, anchoring, annual framing, feature load, CTA copy and pricing grammar.",
-     "A 20-point SaaS pricing page audit checklist: decoy and anchor ratios, annual framing, feature load, guarantees, CTA copy and charm pricing, with the thresholds to test.", """
+     "A 20-point SaaS pricing page audit: decoy and anchor ratios, annual framing, feature load, guarantees, button copy and charm pricing, with thresholds.", """
 <p class="kicker">Guide · SaaS pricing</p>
 <h1>SaaS pricing page audit: 20 conversion checks</h1>
 <p class="lede">Most pricing pages are edited by taste: one more bullet on Pro, a badge here, a discount there. This checklist turns the same review into 20 concrete checks across five groups — decoy and anchor, annual framing, cognitive load, risk reversal and CTA, pricing grammar — with the thresholds to test each one against.</p>
@@ -1346,10 +1359,10 @@ for rel, title, desc, meta, body in GUIDES:
         ("Home", f"{BASE}/"), ("Guides", f"{BASE}/guides/"), (title, canonical)])
     if rel in GUIDE_FAQ:
         head_extra += "\n" + faq_jsonld(GUIDE_FAQ[rel])
-    emit("guides/" + rel, title + " — Sync Sanctuary", meta, body,
+    emit("guides/" + rel, titled(title), meta, body,
          extra_head=head_extra, track=True, og_type="article")
 
-emit("guides/index.html", "Guides — Sync Sanctuary",
+emit("guides/index.html", titled("Guides for Moodle, OJS, 3PL billing and VS Code"),
      "Practical, source-cited guides for Moodle question-bank handoffs, OJS galley production and 3PL invoice reconciliation.", """
 <p class="kicker">Guides</p>
 <h1>Guides for the <em>handoff</em>.</h1>
@@ -1400,8 +1413,8 @@ APP_CATEGORIES = {"web-app": "BrowserApplication", "chrome-extension": "BrowserA
 APP_PLATFORMS = {"web-app": "Web browser", "chrome-extension": "Google Chrome", "vscode-extension": "Visual Studio Code"}
 # Page titles that say what each app does; the brand suffix is added by emit().
 APP_TITLES = {
-    "algorithmshield": "AlgorithmShield: Marketplace Product Photo Checker",
-    "chaosmonkey-csv": "ChaosMonkey CSV: CSV Schema Auditor and Code Generator",
+    "algorithmshield": "AlgorithmShield: Amazon and Etsy Product Photo Checker",
+    "chaosmonkey-csv": "ChaosMonkey CSV: CSV to Zod Schema Generator and Auditor",
     "talktrack-hud": "TalkTrack HUD: Voice-Synced Webcam Teleprompter",
     "paywallarchitect": "PaywallArchitect: SaaS Pricing Simulator and Page Audit",
     "contractredline": "ContractRedline: Find Trap Clauses in Freelance Contracts",
@@ -1814,16 +1827,19 @@ def apps_index():
 
 APPS_STYLE = '<link rel="stylesheet" href="{root}assets/apps.css">'
 apps_summary, apps_body = apps_index()
-emit("apps/index.html", "Apps — Sync Sanctuary",
-     f"{apps_summary} from Sync Sanctuary. {PRO_SUMMARY}", apps_body, track=True,
+emit("apps/index.html", titled("Web apps and browser extensions"),
+     f"{apps_summary} from Sync Sanctuary, each with a free tier.", apps_body, track=True,
      extra_head=APPS_STYLE.format(root="../") + "\n" + apps_itemlist_jsonld() + "\n" + breadcrumb_jsonld(
          [("Home", f"{BASE}/"), ("Apps", f"{BASE}/apps/")]))
 for app in APPS:
     canonical = f'{BASE}/apps/{app["slug"]}/'
-    emit(f'apps/{app["slug"]}/index.html', f'{APP_TITLES.get(app["slug"], app["name"])} — Sync Sanctuary', app["one_line"], app_page(app),
+    emit(f'apps/{app["slug"]}/index.html', titled(APP_TITLES.get(app["slug"], app["name"])), app["one_line"], app_page(app),
          track=True, og_image=canonical + app["shots"][0]["file"], crumb=app["name"],
          extra_head=APPS_STYLE.format(root="../../") + "\n" + app_jsonld(app, canonical) + "\n" + breadcrumb_jsonld(
              [("Home", f"{BASE}/"), ("Apps", f"{BASE}/apps/"), (app["name"], canonical)]))
+
+# ---------------------------------------------------------------- Korean service pages
+emit_korean(emit, base=BASE, support=SUPPORT, article_jsonld=article_jsonld, faq_jsonld=faq_jsonld, breadcrumb_jsonld=breadcrumb_jsonld)
 
 # ---------------------------------------------------------------- sitemap / robots
 # LASTMOD is defined above the guide-emission loop so guide article

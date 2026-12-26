@@ -1,0 +1,117 @@
+{
+ "date": "2026-12-23",
+ "groups": {
+  "machine-tools": {
+   "tried": 474,
+   "read": 451,
+   "checks": {
+    "english": {
+     "yes": 203,
+     "n": 377,
+     "unknown": 74
+    },
+    "moq": {
+     "yes": 1,
+     "n": 203,
+     "unknown": 248
+    },
+    "price": {
+     "yes": 0,
+     "n": 203,
+     "unknown": 248
+    },
+    "lead_time": {
+     "yes": 1,
+     "n": 203,
+     "unknown": 248
+    },
+    "samples": {
+     "yes": 2,
+     "n": 203,
+     "unknown": 248
+    },
+    "form": {
+     "yes": 232,
+     "n": 388,
+     "unknown": 63
+    },
+    "reply_time": {
+     "yes": 12,
+     "n": 451,
+     "unknown": 0
+    },
+    "mail_auth": {
+     "yes": 50,
+     "n": 252,
+     "unknown": 199
+    },
+    "crawlable": {
+     "yes": 435,
+     "n": 451,
+     "unknown": 0
+    },
+    "secure": {
+     "yes": 307,
+     "n": 451,
+     "unknown": 0
+    }
+   }
+  },
+  "cosmetics": {
+   "tried": 197,
+   "read": 170,
+   "checks": {
+    "english": {
+     "yes": 120,
+     "n": 149,
+     "unknown": 21
+    },
+    "moq": {
+     "yes": 3,
+     "n": 120,
+     "unknown": 50
+    },
+    "price": {
+     "yes": 7,
+     "n": 120,
+     "unknown": 50
+    },
+    "lead_time": {
+     "yes": 3,
+     "n": 120,
+     "unknown": 50
+    },
+    "samples": {
+     "yes": 7,
+     "n": 120,
+     "unknown": 50
+    },
+    "form": {
+     "yes": 77,
+     "n": 155,
+     "unknown": 15
+    },
+    "reply_time": {
+     "yes": 4,
+     "n": 170,
+     "unknown": 0
+    },
+    "mail_auth": {
+     "yes": 31,
+     "n": 105,
+     "unknown": 65
+    },
+    "crawlable": {
+     "yes": 167,
+     "n": 170,
+     "unknown": 0
+    },
+    "secure": {
+     "yes": 140,
+     "n": 170,
+     "unknown": 0
+    }
+   }
+  }
+ }
+}

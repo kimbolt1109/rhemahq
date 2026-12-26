@@ -127,7 +127,7 @@
   }
   .cover-copy { align-self: end; padding-block: clamp(13rem, 39svh, 22rem) 1.85rem; }
   .cover-label { margin-bottom: .77rem; }
-  .hero h1 { font-size: clamp(2.6rem, 11.8vw, 5rem); }
+  .hero h1 { font-size: clamp(2.6rem, 11.8vw, 5rem); text-wrap: balance; }
   .cover-lede { font-size: 1rem; margin-block: .96rem 1.13rem; }
   .hero .text-link { display: block; width: fit-content; margin: 1rem 0 0; }
   .cover-foot { min-height: 3.75rem; font-size: .72rem; }
