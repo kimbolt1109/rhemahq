@@ -326,7 +326,7 @@ def cta_row(root="./"):
 
 
 # ---------------------------------------------------------------- legal / trust
-emit("refund.html", "Refunds — Sync Sanctuary", "How refunds work for Sync Sanctuary tools purchased through Polar as merchant of record.", f"""
+emit("refund.html", "Refunds — Sync Sanctuary", "How to ask for a refund on Sync Sanctuary tool licenses and Pro bought through Polar, which handles payments, tax and refunds as merchant of record.", f"""
 <p class="kicker">Policies</p>
 <h1>Refunds</h1>
 <p class="lede">For browser-tool licenses and Sync Sanctuary Pro purchased through <strong>Polar</strong>, Polar handles payments, tax and refunds as merchant of record. We handle the product and your license.</p>
@@ -535,7 +535,7 @@ emit("procurement.html", f"Institutional procurement — {LEARNING_OFFER['name']
 """, track=True)
 
 # ---------------------------------------------------------------- services
-emit("services.html", "Production services — Sync Sanctuary", "Discuss a scoped invoice handoff, journal galley pack or assessment bank release.", f"""
+emit("services.html", "Production services — Sync Sanctuary", "Ask for an invoice handoff, journal galley pack or assessment bank release. We confirm deliverables, timing and price in writing before work starts.", f"""
 <p class="kicker">Services</p>
 <h1>Production services</h1>
 <p class="lede">Tell us about the handoff you need. We’ll confirm availability, deliverables, timing and payment arrangements before work begins.</p>
@@ -1348,6 +1348,32 @@ LASTMOD = {
     "apps/xlsx-inspector/": "2026-12-12",
 }
 
+# Each guide links up to three others on the same subject, so none rests on one or two links.
+GUIDE_GROUPS = [
+    ["moodle-merge-multiple-xml.html", "moodle-import-verification.html",
+     "moodle-duplicate-id-troubleshooting.html"],
+    ["ojs-35-galley-production.html", "ojs-35-galley-validation-checklist.html"],
+    ["fulfyld-bdr-reconciliation.html", "3pl-reconciliation-comparison.html", "ledger-sample-packet.html"],
+    ["zod-schema-from-csv.html", "vscode-excel-viewer-xlsx.html", "nginx-conf-formatter-indent-braces.html",
+     "jenkinsfile-formatter-vs-code.html", "ai-prompt-diff-compare-two-versions.html"],
+    ["contract-red-flag-trap-clauses.html", "pure-white-background-photo-checker.html",
+     "saas-pricing-page-audit-checklist.html"],
+]
+
+
+def related_guides(rel):
+    group = next((g for g in GUIDE_GROUPS if rel in g), None)
+    if not group:
+        return ""
+    by_rel = {guide[0]: guide for guide in GUIDES}
+    start = group.index(rel)
+    picks = [by_rel[group[(start + step) % len(group)]] for step in range(1, min(4, len(group)))]
+    items = "\n".join(
+        f'<li><a href="./{escape(other[0])}">{escape(other[1])}</a><p>{escape(other[2])}</p></li>'
+        for other in picks)
+    return f'<h2>Related guides</h2>\n<ul class="guide-list">\n{items}\n</ul>\n'
+
+
 for rel, title, desc, meta, body in GUIDES:
     modified = LASTMOD.get("guides/" + rel)
     published = GUIDE_PUBLISHED.get(rel, modified)
@@ -1359,7 +1385,7 @@ for rel, title, desc, meta, body in GUIDES:
         ("Home", f"{BASE}/"), ("Guides", f"{BASE}/guides/"), (title, canonical)])
     if rel in GUIDE_FAQ:
         head_extra += "\n" + faq_jsonld(GUIDE_FAQ[rel])
-    emit("guides/" + rel, titled(title), meta, body,
+    emit("guides/" + rel, titled(title), meta, body.rstrip() + "\n" + related_guides(rel),
          extra_head=head_extra, track=True, og_type="article")
 
 emit("guides/index.html", titled("Guides for Moodle, OJS, 3PL billing and VS Code"),
@@ -1438,6 +1464,23 @@ APP_TITLES = {
     "typestack-xray": "TypeStack X-Ray: Font Inspector with Free Font Matches",
     "copythief-guard": "CopyThief Guard: Track Competitor Pricing Page Changes",
     "decktodoc": "DeckToDoc: Lecture Video Slides to Study Notes",
+}
+# Search-result descriptions for apps whose one-line summary is too short to fill a snippet.
+APP_META = {
+    "algorithmshield": "Score product photos on white border, frame fill and thumbnail pop, snap near-white "
+                       "backgrounds to #FFFFFF and export a ZIP. Photos stay on your device.",
+    "chaosmonkey-csv": "Audit messy CSV, JSON and NDJSON files, repair cells, and generate TypeScript, Zod, "
+                       "Pydantic or PostgreSQL code. Files are parsed on your device.",
+    "talktrack-hud": "A teleprompter window to park under your webcam, with optional voice-synced scrolling "
+                     "and battlecards that answer objections when you press a key.",
+    "paywallarchitect": "Edit pricing tiers, run a 20-point pricing page audit with a score out of 100, "
+                        "simulate MRR and preview monthly, annual and lifetime pricing cards.",
+    "contractredline": "Check a freelance contract against 15 trap-clause rules in your browser, with graded "
+                       "flags, plain-English explanations and suggested balanced clauses.",
+    "promptvault-git": "Commit versions of your LLM prompts, read word-level diffs, compare token costs across "
+                       "12 models and run prompt tests. Prompts stay in your browser.",
+    "crossword-maker": "Turn your own word list and clues into a numbered crossword in your browser, then print "
+                       "the puzzle or save it as a PDF. Nothing is uploaded.",
 }
 EXTENSION_KINDS = ("chrome-extension", "browser-extension")
 NUMBERS = ("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve")
@@ -1857,7 +1900,8 @@ emit("apps/index.html", titled("Web apps and browser extensions"),
          [("Home", f"{BASE}/"), ("Apps", f"{BASE}/apps/")]))
 for app in APPS:
     canonical = f'{BASE}/apps/{app["slug"]}/'
-    emit(f'apps/{app["slug"]}/index.html', titled(APP_TITLES.get(app["slug"], app["name"])), app["one_line"], app_page(app),
+    emit(f'apps/{app["slug"]}/index.html', titled(APP_TITLES.get(app["slug"], app["name"])),
+         APP_META.get(app["slug"], app["one_line"]), app_page(app),
          track=True, og_image=canonical + app["shots"][0]["file"], crumb=app["name"],
          extra_head=APPS_STYLE.format(root="../../") + "\n" + app_jsonld(app, canonical) + "\n" + breadcrumb_jsonld(
              [("Home", f"{BASE}/"), ("Apps", f"{BASE}/apps/"), (app["name"], canonical)]))
