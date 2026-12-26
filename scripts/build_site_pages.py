@@ -1702,6 +1702,30 @@ def app_guides(app):
     return f"<h2>Guides</h2>\n<ul>\n{items}\n</ul>\n"
 
 
+# Each app page links the next three apps in its group, so every app gets three links in.
+RELATED_GROUPS = [
+    ["scopecreep-radar", "contractredline", "shadowledger", "proofofwork", "coldopen"],
+    ["envshield", "promptvault-git", "chaosmonkey-csv", "xlsx-inspector", "safe-format-nginx-conf",
+     "jenkinsfile-pipeline-syntax"],
+    ["formautopsy", "ghostdiff", "domtimemachine", "blastradius", "bugcapsule", "typestack-xray"],
+    ["paywallarchitect", "copythief-guard", "sponsoredradar", "algorithmshield"],
+    ["demopolish", "talktrack-hud", "decktodoc", "crossword-maker"],
+]
+
+
+def related_apps(app):
+    group = next((g for g in RELATED_GROUPS if app["slug"] in g), None)
+    if not group:
+        return ""
+    by_slug = {other["slug"]: other for other in APPS}
+    start = group.index(app["slug"])
+    picks = [by_slug[group[(start + step) % len(group)]] for step in (1, 2, 3)]
+    items = "\n".join(
+        f'<li><a href="../{escape(other["slug"])}/">{escape(other["name"])}</a><p>{escape(other["one_line"])}</p></li>'
+        for other in picks)
+    return f"<h2>Related apps</h2>\n<ul>\n{items}\n</ul>\n"
+
+
 def app_page(app):
     actions = primary_action(app) + (pro_button(app["slug"], app["slug"]) if sells_pro(app) else "")
     note = f'\n<p class="note">{escape(app["note"])}</p>' if app.get("note") else ""
@@ -1724,7 +1748,7 @@ def app_page(app):
 <h2>Privacy</h2>
 <p>{escape(app["privacy"])}</p>{privacy_link(app)}
 {app_setup(app)}
-{app_guides(app)}<h2>Version</h2>
+{app_guides(app)}{related_apps(app)}<h2>Version</h2>
 <p>{app_version(app)}</p>
 <p class="page-actions"><a class="cta" href="../">All apps</a><a class="cta" href="mailto:{SUPPORT}?subject={question}">Ask a question</a></p>
 """
