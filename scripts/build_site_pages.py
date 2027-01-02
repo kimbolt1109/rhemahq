@@ -1318,6 +1318,7 @@ export type Customers = z.infer&lt;typeof customersSchema&gt;;</code></pre>
 # values come from the same source as sitemap <lastmod>.
 LASTMOD = {
     "": "2026-12-12",
+    "ko/": "2027-01-02",
     "fulfillment-ledger/": "2026-12-11",
     "moodle-release-pack/": "2026-12-11",
     "ojs-galley-studio/": "2026-12-21",
