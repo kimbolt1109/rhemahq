@@ -251,6 +251,7 @@ APP_SAMPLE_HINT = {
     "talktrack-hud": "?playbook=1",
     "promptvault-git": "?sample=1",
     "demopolish": "?sample=1",
+    "pdf-split-namer": "?sample=1",
 }
 
 

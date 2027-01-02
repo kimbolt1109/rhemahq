@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Split &amp; Name PDF — split one PDF into files named from its pages</title>
+    <meta
+      name="description"
+      content="Split a long PDF of payslips, invoices or statements into separate PDFs, named from the text on each page. Runs entirely in your browser; files never leave your device. Free for the first 10 files."
+    />
+    <!-- prettier-ignore -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231d3b2e'/><path d='M10 7h8l4 4v14H10z' fill='none' stroke='%23f1f4ec' stroke-width='2' stroke-linejoin='round'/><path d='M12 17h8M12 21h5' stroke='%23f1f4ec' stroke-width='2' stroke-linecap='round'/></svg>" />
+    <link rel="stylesheet" href="./assets/app.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="../../../../apps/"><span class="brand-mark" aria-hidden="true"></span>Split &amp; Name PDF</a>
+        <span class="topbar-note">Runs in your browser. Your PDF never leaves this device.</span>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">Local PDF tool</p>
+        <h1 id="page-title">Split one PDF into files named from its pages.</h1>
+        <p class="lede">
+          Drop in a payroll run, a stack of invoices or a month of statements. Pick the text that
+          names each page, check the file names and page ranges, then download a ZIP with one PDF
+          per file and a CSV list of what was made. No upload, no account, no OCR.
+        </p>
+      </section>
+
+      <noscript
+        ><p class="notice">
+          This tool needs JavaScript. Everything runs on this device; nothing is sent anywhere.
+        </p></noscript
+      >
+
+      <section id="workbench" class="workbench" aria-label="Split and name a PDF" hidden>
+        <div id="app-status" class="status-line" role="status" aria-live="polite"></div>
+
+        <div class="card" id="step-1">
+          <div class="card-head">
+            <h2><span class="step">1</span> Choose a PDF</h2>
+            <button id="start-over" class="btn ghost small" type="button" hidden>Start over</button>
+          </div>
+          <div id="dropzone" class="dropzone">
+            <input
+              id="file-input"
+              class="visually-hidden"
+              type="file"
+              accept="application/pdf,.pdf"
+              aria-describedby="file-hint"
+            />
+            <label for="file-input" class="dropzone-label">
+              <strong>Drop a PDF here</strong> or <span class="link-look">choose a file</span>
+            </label>
+            <p id="file-hint" class="hint">
+              PDF files only. Files are opened in this tab, on this device.
+            </p>
+            <div class="row gap">
+              <button id="load-sample" class="btn" type="button">Load sample PDF</button>
+              <span class="hint">A generated 11-page payslip batch to try the tool.</span>
+            </div>
+          </div>
+          <div id="file-info" class="file-info" hidden></div>
+          <form id="password-form" class="password-form" hidden>
+            <label for="password-input" id="password-label"
+              >This PDF is password-protected. Enter its password.</label
+            >
+            <div class="row gap">
+              <input
+                id="password-input"
+                name="password"
+                type="password"
+                autocomplete="off"
+                aria-describedby="password-hint"
+              />
+              <button class="btn primary" type="submit">Open PDF</button>
+              <button class="btn ghost" type="button" id="password-cancel">Cancel</button>
+            </div>
+            <p id="password-hint" class="hint">
+              The password is used in this tab only and is never stored or sent.
+            </p>
+          </form>
+          <div id="scan-warning" class="notice warn" role="status" hidden></div>
+        </div>
+
+        <div class="card" id="step-2" hidden>
+          <div class="card-head">
+            <h2><span class="step">2</span> Choose the naming text</h2>
+          </div>
+          <div class="tabs" role="tablist" aria-label="How to find the naming text">
+            <button
+              class="tab"
+              role="tab"
+              id="tab-label"
+              aria-controls="panel-label"
+              aria-selected="true"
+              type="button"
+            >
+              After a label
+            </button>
+            <button
+              class="tab"
+              role="tab"
+              id="tab-box"
+              aria-controls="panel-box"
+              aria-selected="false"
+              tabindex="-1"
+              type="button"
+            >
+              Drag a box
+            </button>
+            <button
+              class="tab"
+              role="tab"
+              id="tab-regex"
+              aria-controls="panel-regex"
+              aria-selected="false"
+              tabindex="-1"
+              type="button"
+            >
+              Regular expression
+            </button>
+          </div>
+
+          <div id="panel-label" class="tab-panel" role="tabpanel" aria-labelledby="tab-label">
+            <label for="label-input" class="field-label">Label printed before the value</label>
+            <div class="row gap">
+              <input
+                id="label-input"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="e.g. Employee:"
+                aria-describedby="label-help"
+              />
+              <label class="inline-field"
+                >Take
+                <select id="label-mode" aria-label="How much text to take after the label">
+                  <option value="rest">the rest of the line</option>
+                  <option value="words">the first words</option>
+                </select>
+              </label>
+              <label class="inline-field" id="words-field" hidden
+                ><span class="visually-hidden">Number of words</span>
+                <input
+                  id="label-words"
+                  type="number"
+                  min="1"
+                  max="12"
+                  value="2"
+                  inputmode="numeric"
+                />
+                word(s)
+              </label>
+            </div>
+            <p id="label-help" class="hint">
+              The label is matched without regard to capital letters. A colon after it is optional.
+              A new file starts whenever the value changes from page to page; pages without the
+              label stay with the file before them.
+            </p>
+            <div class="row gap">
+              <button id="suggest-label" class="btn small" type="button">
+                Suggest a label from the text
+              </button>
+              <button id="pick-from-page" class="btn small" type="button">
+                Or tap the value on the page
+              </button>
+            </div>
+          </div>
+
+          <div id="panel-box" class="tab-panel" role="tabpanel" aria-labelledby="tab-box" hidden>
+            <p class="hint" id="box-help">
+              Drag a rectangle around the naming text on the page below. The same rectangle is read
+              on every page, so use it on documents that share one layout.
+            </p>
+            <div id="box-result" class="box-result" aria-live="polite"></div>
+          </div>
+
+          <div
+            id="panel-regex"
+            class="tab-panel"
+            role="tabpanel"
+            aria-labelledby="tab-regex"
+            hidden
+          >
+            <label for="regex-input" class="field-label">Regular expression</label>
+            <div class="row gap">
+              <input
+                id="regex-input"
+                class="mono"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="e.g. INV-\d+-\d+"
+                aria-describedby="regex-help"
+              />
+              <label class="inline-field"
+                >Use group
+                <input
+                  id="regex-group"
+                  type="number"
+                  min="0"
+                  max="9"
+                  value="1"
+                  inputmode="numeric"
+                  aria-describedby="regex-group-help"
+                />
+              </label>
+              <label class="check"><input id="regex-case" type="checkbox" /> Case-sensitive</label>
+            </div>
+            <p id="regex-help" class="hint">
+              The first match on each page wins. Group 1 is the text inside the first parentheses;
+              use 0 to keep the whole match.
+            </p>
+            <p id="regex-group-help" class="hint">0 = whole match, 1 = first (...) group.</p>
+          </div>
+
+          <p id="rule-error" class="field-error" role="alert" hidden></p>
+
+          <div class="rule-summary">
+            <p class="hint" id="rule-summary-text"></p>
+          </div>
+
+          <details class="preview-box" id="page-preview" open>
+            <summary>Page preview <span class="hint" id="preview-page-label">Page 1</span></summary>
+            <div class="pager" role="group" aria-label="Choose a page to preview">
+              <button id="prev-page" class="btn small" type="button">Previous page</button>
+              <label class="inline-field"
+                ><span class="visually-hidden">Page number</span>
+                <input
+                  id="page-number"
+                  type="number"
+                  min="1"
+                  value="1"
+                  inputmode="numeric"
+                  aria-label="Page number to preview"
+                />
+              </label>
+              <span class="hint" id="page-count-label"></span>
+              <button id="next-page" class="btn small" type="button">Next page</button>
+            </div>
+            <div
+              id="page-stage"
+              class="stage"
+              tabindex="0"
+              role="group"
+              aria-label="Rendered PDF page. Tap a value, or use the arrow keys and Enter to pick one."
+            >
+              <canvas id="page-canvas" aria-hidden="true"></canvas>
+              <div id="box-layer" class="box-layer" hidden></div>
+            </div>
+            <p id="page-description" class="hint" aria-live="polite"></p>
+            <div id="picked-text" class="picked" aria-live="polite"></div>
+            <p class="hint">
+              Labels printed on the page (text ending with a colon, such as “Employee:”) light up
+              when you point at the page. Tap or click one, then choose “Use as label” to read the
+              text after it. On a keyboard: focus the page, move with the arrow keys, press Enter,
+              then activate “Use as label”.
+            </p>
+          </details>
+        </div>
+
+        <div class="card" id="step-3" hidden>
+          <div class="card-head">
+            <h2><span class="step">3</span> Check names and page ranges</h2>
+          </div>
+
+          <div class="template-row">
+            <label for="template-input" class="field-label">File name template</label>
+            <div class="row gap">
+              <input
+                id="template-input"
+                class="mono"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                value="{name}_{text}.pdf"
+                aria-describedby="template-help template-error"
+              />
+              <button id="template-reset" class="btn small" type="button">Reset</button>
+            </div>
+            <p id="template-help" class="hint">
+              Parts: <code>{name}</code> PDF name · <code>{text}</code> naming text ·
+              <code>{page}</code> first page · <code>{pages}</code> page range ·
+              <code>{index}</code> file number (01, 02…). Characters Windows, macOS and Linux do not
+              allow in file names (<code>\ / : * ? " &lt; &gt; |</code>) are removed and reported on
+              the row.
+            </p>
+            <p id="template-error" class="field-error" role="alert" hidden></p>
+          </div>
+
+          <div id="summary" class="summary" aria-live="polite"></div>
+          <div id="issues" class="issues" aria-live="polite"></div>
+
+          <div class="table-wrap" role="region" aria-labelledby="table-caption" tabindex="0">
+            <table class="plan">
+              <caption id="table-caption">
+                Output files. Edit a name in place; the table updates as you type.
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">Pages</th>
+                  <th scope="col">Naming text found</th>
+                  <th scope="col">File name (template result, editable)</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody id="plan-body"></tbody>
+            </table>
+          </div>
+          <div id="plan-more" class="hint" hidden></div>
+          <p class="hint">
+            Consecutive pages with the same value are joined into one file. Use <em>Join</em> to add
+            a page to the previous file by hand, or <em>Split</em> to undo the join. Clear a typed
+            name to go back to the detected one.
+          </p>
+        </div>
+
+        <div class="card" id="step-4" hidden>
+          <div class="card-head">
+            <h2><span class="step">4</span> Save</h2>
+          </div>
+          <div id="limit-box" class="notice" hidden></div>
+          <div class="row gap save-row">
+            <button id="download-zip" class="btn primary" type="button">Download ZIP</button>
+            <button id="download-csv" class="btn" type="button">Download CSV list</button>
+            <span id="download-progress" class="hint" role="status" aria-live="polite"></span>
+          </div>
+          <p class="hint" id="save-summary"></p>
+          <p id="save-error" class="field-error" role="alert" hidden></p>
+        </div>
+
+        <div class="card license" id="license">
+          <div class="card-head">
+            <h2>Free and Pro</h2>
+            <span id="license-badge" class="badge">Free</span>
+          </div>
+          <p>
+            <strong>Free:</strong> the full preview and the first <strong>10 output files</strong>.
+            <strong>Pro</strong> (<strong id="price-label">$19 once</strong>): all files, however
+            many. One Sync Sanctuary Pro key, $19 once, unlocks all files here and Pro in the other
+            Sync Sanctuary apps that have Pro.
+          </p>
+          <div id="buy-area" class="buy-area"></div>
+          <form id="license-form" class="license-form" novalidate>
+            <label for="license-key" class="field-label">License key</label>
+            <div class="row gap">
+              <input
+                id="license-key"
+                class="mono"
+                name="licenseKey"
+                type="text"
+                autocomplete="off"
+                autocapitalize="characters"
+                spellcheck="false"
+                aria-describedby="license-hint license-status"
+              />
+              <button class="btn" type="submit" id="license-apply">Apply key</button>
+              <button class="btn ghost" type="button" id="license-remove" hidden>Remove key</button>
+            </div>
+            <p id="license-hint" class="hint">
+              Paste the key from your Polar receipt. It is checked with Polar (api.polar.sh) only
+              when you apply it, then at most once a day; the key never includes your PDF.
+            </p>
+          </form>
+          <p id="license-status" class="hint" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="info" aria-labelledby="how-title">
+        <h2 id="how-title">How it works, and what it does not do</h2>
+        <ul>
+          <li>
+            <strong>Nothing is uploaded.</strong> The PDF is read, split and zipped inside this
+            browser tab. There is no server, no account and no analytics.
+          </li>
+          <li>
+            <strong>The only network request</strong> is the Polar license check when you apply a
+            Pro key. Pages and file names are never part of it.
+          </li>
+          <li>
+            <strong>Text PDFs only.</strong> A scanned PDF has no text layer, so there is nothing to
+            name files from; the tool says so plainly. OCR is not included.
+          </li>
+          <li>
+            <strong>What is copied:</strong> each output PDF holds the selected pages unchanged,
+            including digital signatures as they look (a signature is no longer valid after
+            splitting).
+          </li>
+          <li>
+            <strong>Password-protected PDFs</strong> open once you enter the password; it is kept in
+            memory for this tab only.
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <span>Split &amp; Name PDF · local-first · <a href="../../../../privacy.html">Privacy</a></span>
+        <span><a href="#main">Back to top</a></span>
+      </div>
+    </footer>
+
+    <script src="./assets/app.js" defer></script>
+  </body>
+</html>

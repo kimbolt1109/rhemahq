@@ -15,6 +15,7 @@ Small tools for specific jobs, from [rhemahq.com](https://rhemahq.com/).
 | Check a freelance contract for red flags and trap clauses | [ContractRedline](https://rhemahq.com/apps/contractredline/) | Unlimited scans with all 15 rules |
 | Generate a Zod, TypeScript or Pydantic schema from a CSV or JSON file | [ChaosMonkey CSV](https://rhemahq.com/apps/chaosmonkey-csv/) | First 500 rows of a file |
 | Make a crossword from your own word list and clues, then print it | [Crossword Maker](https://rhemahq.com/apps/crossword-maker/) | Up to 10 entries; a separate answer-key page is paid |
+| Split one PDF into separate PDFs named from the text on its pages | [Split & Name PDF](https://rhemahq.com/apps/pdf-split-namer/) | First 10 output files |
 | Simulate SaaS pricing tiers and audit a pricing page | [PaywallArchitect](https://rhemahq.com/apps/paywallarchitect/) | Editor, 20-point audit and MRR simulator |
 | Check product photos for a non-white background and other suppression triggers | [AlgorithmShield](https://rhemahq.com/apps/algorithmshield/) | Scores, near-white snapping; batch ZIP up to 5 images |
 | Use a teleprompter under your webcam, with optional voice-synced scrolling | [TalkTrack HUD](https://rhemahq.com/apps/talktrack-hud/) | 1 playbook, sessions up to 10 minutes |

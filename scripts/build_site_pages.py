@@ -1353,6 +1353,7 @@ LASTMOD = {
     "apps/jenkinsfile-pipeline-syntax/": "2026-12-21",
     "apps/safe-format-nginx-conf/": "2026-12-21",
     "apps/xlsx-inspector/": "2026-12-12",
+    "apps/pdf-split-namer/": "2027-01-03",
 }
 
 # Each guide links up to three others on the same subject, so none rests on one or two links.
@@ -1454,6 +1455,7 @@ APP_TITLES = {
     "demopolish": "DemoPolish: Browser Demo Recorder with Click Zoom",
     "promptvault-git": "PromptVault Git: Version Control and Diffs for LLM Prompts",
     "crossword-maker": "Crossword Maker: Printable Crossword from Your Own Words",
+    "pdf-split-namer": "Split & Name PDF: Split One PDF into Named Files",
     "scopecreep-radar": "ScopeCreep Radar: Spot Scope Creep in Client Messages",
     "envshield": "EnvShield: Hide API Keys You Paste into ChatGPT or Claude",
     "jenkinsfile-pipeline-syntax": "Pipeline Syntax for Jenkinsfile: VS Code Format and Lint",
@@ -1488,6 +1490,8 @@ APP_META = {
                        "12 models and run prompt tests. Prompts stay in your browser.",
     "crossword-maker": "Turn your own word list and clues into a numbered crossword in your browser, then print "
                        "the puzzle or save it as a PDF. Nothing is uploaded.",
+    "pdf-split-namer": "Split one PDF into separate PDFs named from the text on its pages, then download a ZIP "
+                       "with one PDF per file and a CSV list. Free for the first 10 output files; PDFs stay on your device.",
 }
 EXTENSION_KINDS = ("chrome-extension", "browser-extension")
 NUMBERS = ("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve")
@@ -1520,6 +1524,8 @@ SHOT_ALT = {
                        "Workbook Inspector with Show formulas on and a range of formula cells selected."),
     "crossword-maker": ("Crossword Maker with eleven words and clues loaded, showing the numbered grid and Across and Down clue lists.",
                         "Crossword Maker with Show answers ticked so the completed letters appear in the grid."),
+    "pdf-split-namer": ("Split & Name PDF with the sample loaded: the Employee: label rule chosen and the page preview showing Jane Doe's payslip on page 1 of 11.",
+                        "Split & Name PDF output table ending at Northwind Trading Ltd with the removed characters : / noted, the Save step offering a ZIP of 9 files plus CSV, and the Sync Sanctuary Pro card at $19 once."),
     "formautopsy": ("FormAutopsy side panel on a sample checkout form: score 54 out of 100, six problems by severity.",
                     "FormAutopsy finding for a placeholder-only label, with the current HTML and the fixed HTML to copy."),
     "ghostdiff": ("GhostDiff inspector card over a page, showing an element's font, spacing and color against design tokens.",
@@ -1618,6 +1624,7 @@ SAMPLE_HINT = {
     "talktrack-hud": "?playbook=1",
     "promptvault-git": "?sample=1",
     "demopolish": "?sample=1",
+    "pdf-split-namer": "?sample=1",
 }
 
 
@@ -1781,7 +1788,7 @@ RELATED_GROUPS = [
      "jenkinsfile-pipeline-syntax"],
     ["formautopsy", "ghostdiff", "domtimemachine", "blastradius", "bugcapsule", "typestack-xray"],
     ["paywallarchitect", "copythief-guard", "sponsoredradar", "algorithmshield"],
-    ["demopolish", "talktrack-hud", "decktodoc", "crossword-maker"],
+    ["demopolish", "talktrack-hud", "decktodoc", "crossword-maker", "pdf-split-namer"],
 ]
 
 
@@ -1806,6 +1813,7 @@ def sample_hint_note(app):
         "talktrack-hud": "Opens on the SaaS Demo Pitch playbook, ready to launch in the webcam HUD.",
         "promptvault-git": "Opens the support-triage prompt with sample test values filled in and a live preview.",
         "demopolish": "Opens the built-in sandbox and records a sample clip with zoom keyframes.",
+        "pdf-split-namer": "Opens with the generated 11-page sample payslip batch already planned into 9 files named after the Employee: label (2 of them two pages long), ready to check or download as a ZIP with a CSV list.",
     }
     text = notes.get(app["slug"])
     if not text:

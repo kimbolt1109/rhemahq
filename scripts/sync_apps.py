@@ -28,7 +28,7 @@ FOLDERS = (
     "16-contractredline", "17-demopolish", "18-promptvault-git",
     "08-scopecreep-radar", "24-envshield",
     "26-jenkinsfile-support", "27-nginx-conf-tools", "28-xlsx-inspector",
-    "29-crossword-maker",
+    "29-crossword-maker", "30-pdf-split-namer",
     "23-formautopsy",
     "01-ghostdiff", "02-shadowledger", "03-proofofwork", "06-blastradius", "07-coldopen",
     "10-domtimemachine", "13-bugcapsule", "14-sponsoredradar", "15-typestack-xray",

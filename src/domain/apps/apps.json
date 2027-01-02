@@ -487,6 +487,43 @@
     }
   },
   {
+    "folder": "30-pdf-split-namer",
+    "name": "Split & Name PDF",
+    "slug": "pdf-split-namer",
+    "kind": "web-app",
+    "one_line": "Split one PDF into separate PDFs named from the text on its pages, in your browser.",
+    "bullets": [
+      "Drop in a PDF, or load the generated 11-page sample payslip batch",
+      "Name each file from the text on the page: after a printed label (such as Employee:), inside a box you drag on the page, or with a regular expression",
+      "Consecutive pages with the same value join into one file; Join with previous and Split again override the grouping, and the naming text and file name can be edited in the table",
+      "Download a ZIP with one PDF per file and a CSV list (Filename, Pages, Naming text, Status), or download the CSV list on its own",
+      "File name template parts: {name}, {text}, {page}, {pages} and {index}; characters not allowed in file names are removed and reported on the row",
+      "Scanned PDFs with no text layer are reported plainly and can still be split by typing names for the pages; OCR is not included",
+      "Password-protected PDFs open once you enter the password, which is kept in memory for the tab only"
+    ],
+    "free_tier": "The full preview and the first 10 output files: the ZIP holds those 10 PDFs and a CSV of them, and the CSV button saves the same list. The preview lists every file.",
+    "pro_unlocks": "All output files, however many, instead of the first 10. The same Sync Sanctuary Pro key (19 USD once) unlocks Pro in every Sync Sanctuary app.",
+    "privacy": "The PDF is read, split and zipped in this browser tab and never uploaded; the only network request the app makes is the Polar license check when you apply a key.",
+    "version": "0.1.0",
+    "shots": [
+      {
+        "file": "shot-1.webp",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "file": "shot-2.webp",
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "thumb": {
+      "file": "thumb.webp",
+      "width": 640,
+      "height": 400
+    }
+  },
+  {
     "folder": "23-formautopsy",
     "name": "FormAutopsy",
     "slug": "formautopsy",
