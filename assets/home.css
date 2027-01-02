@@ -489,3 +489,30 @@
 @media (prefers-reduced-motion: reduce) {
   .artifact-visual { cursor: default; }
 }
+
+/* Home catalogue: runnable browser apps, one click into a working sample. */
+.hub-apps .section-heading { margin-bottom: clamp(1.25rem, 2.6vw, 2rem); }
+.hub-app-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
+  gap: 1.1rem;
+}
+.hub-app {
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+  padding: 1.15rem 1.2rem 1.2rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.hub-app h3 { font-size: clamp(1.45rem, 2.1vw, 1.8rem); line-height: 1.02; }
+.hub-app h3 a { color: var(--ink); text-decoration-color: #96ad97; text-decoration-thickness: 1px; text-underline-offset: .14em; }
+.hub-app h3 a:hover, .hub-app h3 a:focus-visible { text-decoration-color: currentColor; }
+.hub-app p { margin: 0; color: var(--muted); font-size: .93rem; line-height: 1.5; }
+.hub-app-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .9rem; margin-top: auto; padding-top: .35rem; }
+.hub-app-actions .button.small { min-height: 2.65rem; padding: .5rem .85rem; font-size: .84rem; }
+.hub-apps-note { margin-top: 1.1rem; color: var(--muted); font-size: .9rem; }
+.hub-apps-more { margin-top: 1.2rem; }
+@media (max-width: 42rem) {
+  .hub-app-actions .button.small { min-height: 2.75rem; }
+}

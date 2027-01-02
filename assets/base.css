@@ -167,7 +167,7 @@ button { color: inherit; }
   font-size: .9rem;
   font-weight: 650;
   text-decoration: underline;
-  text-decoration-color: #9dae9e;
+  text-decoration-color: #6f8a74;
   text-underline-offset: .28em;
 }
 .text-link::after { content: ""; position: absolute; inset: -.7rem -.3rem; }

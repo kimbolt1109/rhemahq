@@ -32,3 +32,19 @@
 @media print {
   .app-list img { display: none; }
 }
+
+/* Catalogue cards: show the action on every card and keep targets finger-sized. */
+.page-content .app-list .app-card { display: flex; flex-direction: column; gap: .45rem; padding: 0 0 1rem; border-bottom: 1px solid var(--line); }
+.page-content .app-go { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; margin-top: auto; padding-top: .35rem; }
+.page-content .app-open { font-weight: 650; font-size: .9rem; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.app-list .app-open::after { content: ""; position: absolute; inset: 0; }
+.page-content .app-sample { position: relative; z-index: 1; display: inline-flex; align-items: center; min-height: 2.25rem; padding: .2rem .7rem; border: 1px solid var(--line); border-radius: .14rem; background: var(--surface); font-size: .82rem; font-weight: 650; text-decoration: none; }
+.page-content .app-sample:hover, .page-content .app-sample:focus-visible { background: var(--wash); border-color: #91a894; }
+.page-content .sample-note { max-width: 62ch; margin: .2rem 0 0; color: var(--muted); font-size: .95rem; }
+@media (max-width: 42rem) {
+  .page-content .app-list h3 { font-size: 1.5rem; }
+  .page-content .app-open { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .page-content .app-sample { min-height: 2.75rem; }
+}
+.page-content .install-hint { margin: .15rem 0 .2rem; color: var(--muted); font-size: .92rem; }
+.page-content .install-hint code { font-size: .86em; }

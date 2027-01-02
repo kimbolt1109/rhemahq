@@ -498,6 +498,7 @@
   function wireWorkbench(root, config) {
     const find = (selector) => root.querySelector(selector);
     const sample = find("[data-sample]");
+    const autoSample = root.hasAttribute("data-sample-build");
     const files = find("[data-files]");
     const build = find("[data-build]");
     const download = find("[data-download]");
@@ -516,6 +517,7 @@
     let input = [];
     let output;
     let revision = 0;
+    let pendingSample = false;
     function showStatus(message = "", kind = "") {
       status.textContent = message;
       status.dataset.kind = kind;
@@ -547,12 +549,17 @@
         if (current !== revision) return;
         input = append ? input.concat(loaded) : loaded;
         showStatus(input.length + " " + config.inputName + " ready" + source + ".", "success");
+        pendingSample = autoSample && loaded.length > 0;
       } catch (error) {
         if (current !== revision) return;
         const retained = input.length ? " The previous inputs are still available." : "";
         showStatus(error.message + retained, "error");
       } finally {
         if (current === revision) busy(false);
+        if (current === revision && pendingSample) {
+          pendingSample = false;
+          build.click();
+        }
       }
     }
     sample.addEventListener("click", () => loadInput(config.sample, false, "Loading the sample…", " from the sample"));

@@ -69,6 +69,8 @@
 .ledger-intro h1 span { display: block; }
 .ledger-intro h1 span:last-child { color: #f1bb86; }
 .ledger-intro .product-lede { color: #d5dce1; margin-block: 1.56rem 1.54rem; max-width: 36ch; }
+.ledger-intro .actions { gap: .55rem .65rem; }
+.ledger-intro .actions .button { padding-inline: .8rem; }
 .ledger-hero-foot {
   display: flex;
   justify-content: space-between;

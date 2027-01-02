@@ -21,6 +21,7 @@ function renderTable(element, { title, columns, rows }) {
 export function wireWorkbench(root, config) {
   const find = (selector) => root.querySelector(selector);
   const sample = find("[data-sample]");
+  const autoSample = root.hasAttribute("data-sample-build");
   const files = find("[data-files]");
   const build = find("[data-build]");
   const download = find("[data-download]");
@@ -39,6 +40,7 @@ export function wireWorkbench(root, config) {
   let input = [];
   let output;
   let revision = 0;
+  let pendingSample = false;
 
   function showStatus(message = "", kind = "") {
     status.textContent = message;
@@ -74,12 +76,17 @@ export function wireWorkbench(root, config) {
       if (current !== revision) return;
       input = append ? input.concat(loaded) : loaded;
       showStatus(input.length + " " + config.inputName + " ready" + source + ".", "success");
+      pendingSample = autoSample && loaded.length > 0;
     } catch (error) {
       if (current !== revision) return;
       const retained = input.length ? " The previous inputs are still available." : "";
       showStatus(error.message + retained, "error");
     } finally {
       if (current === revision) busy(false);
+      if (current === revision && pendingSample) {
+        pendingSample = false;
+        build.click();
+      }
     }
   }
 

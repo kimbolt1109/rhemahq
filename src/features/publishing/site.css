@@ -31,7 +31,8 @@
 }
 .galley-cover-intro { padding-bottom: .28rem; }
 .galley-cover-deck { max-width: 18ch; font: 480 clamp(1.45rem, 2.75vw, 2.7rem)/1.04 var(--serif); letter-spacing: -.025em; }
-.galley-cover-intro .text-link { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.65rem; margin-top: .4rem; }
+.galley-cover-intro .actions { align-items: center; margin-top: .9rem; }
+.galley-cover-intro .text-link { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; }
 .galley-cover-image {
   position: relative;
   isolation: isolate;
@@ -149,7 +150,7 @@
   color: #fae9d6;
   font: 550 .75rem/1.35 var(--mono);
 }
-.galley-press-controls a { justify-self: end; white-space: nowrap; color: #fae9d6; }
+.galley-press-controls a { justify-self: end; white-space: nowrap; color: #fae9d6; display: inline-flex; align-items: center; min-height: 2.75rem; }
 .galley-press-controls a i { font-style: normal; }
 .galley-press-paging { display: flex; align-items: center; gap: .65rem; }
 .galley-press-paging button {

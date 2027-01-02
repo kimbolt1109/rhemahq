@@ -112,7 +112,7 @@
         <p class="product-kicker">3PL invoice reconciliation</p>
         <h1 id="ledger-title"><span>Every charge,</span> <span>accounted for.</span></h1>
         <p class="product-lede">Turn CSV and Excel invoices into a reconciliation workbook. Keep the file, worksheet, and row behind every fee.</p>
-        <a class="button primary" href="#workbook">Build a workbook <span aria-hidden="true">↓</span></a> <a class="button" href="#workbook">Try the free sample <span aria-hidden="true">↓</span></a>
+        <a class="button primary" href="#workbook">Build a workbook <span aria-hidden="true">↓</span></a> <a class="button" href="#workbook" data-run-sample="ledger">Try the free sample <span aria-hidden="true">↓</span></a>
       </div>
       <aside class="fee-stage" aria-label="Sample fee trace" data-fee-stage>
         <div class="fee-stage-body">
@@ -189,7 +189,7 @@
       <h2 id="workbook-title">Build the workbook.</h2>
       <p>Use the sample to see how multiple bills come together, or add your own exports. The workbook keeps credits signed and includes a SHA-256 checksum for each source file.</p>
     </div>
-  <article class="workbench" data-workbench="ledger" data-append data-product="n27">
+  <article class="workbench" data-workbench="ledger" data-append data-product="n27" data-sample-build>
     <header class="bench-head">
       <div><h2>Reconciliation workbook</h2><p>CSV or Excel inputs · files stay on this device</p></div>
       <button class="button small" type="button" data-clear>Clear</button>
@@ -295,6 +295,7 @@
 <script defer src="../assets/workbenches/fulfillment.js"></script>
 <script type="module" src="../src/features/fulfillment/fee-stage.js"></script>
 <script type="module" src="../src/features/product-motion.js"></script>
+<script type="module" src="../src/features/sample-cta.js"></script>
 <script type="module" src="../src/track.js"></script>
 </body>
 </html>

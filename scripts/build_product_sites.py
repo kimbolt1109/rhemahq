@@ -190,9 +190,9 @@ def product_page(context, product, products):
         # ("49 USD/month"). Asserted single replacements; templates untouched.
         hero = {
             "fulfillment": ('<a class="button primary" href="#workbook">Build a workbook <span aria-hidden="true">↓</span></a>',
-                            '<a class="button" href="#workbook">Try the free sample <span aria-hidden="true">↓</span></a>'),
+                            '<a class="button" href="#workbook" data-run-sample="ledger">Try the free sample <span aria-hidden="true">↓</span></a>'),
             "learning": ('<a class="button primary" href="#release">Build a release <span aria-hidden="true">↓</span></a>',
-                         '<a class="button" href="#release">Try the free sample <span aria-hidden="true">↓</span></a>'),
+                         '<a class="button" href="#release" data-run-sample="moodle">Try the free sample <span aria-hidden="true">↓</span></a>'),
         }[context]
         assert body.count(hero[0]) == 1, context
         replacement = hero[0] + " " + hero[1]
@@ -236,10 +236,49 @@ def product_page(context, product, products):
 <a class="skip" href="#main">Skip to content</a>
 {body}
 <script type="module" src="../src/features/product-motion.js"></script>
+<script type="module" src="../src/features/sample-cta.js"></script>
 <script type="module" src="../src/track.js"></script>
 </body>
 </html>
 """)
+
+
+# Browser apps open with a sample already loaded (one click from the catalogue).
+APP_SAMPLE_HINT = {
+    "contractredline": "?sample=1",
+    "chaosmonkey-csv": "?demo=csv",
+    "crossword-maker": "?answers=1",
+    "talktrack-hud": "?playbook=1",
+    "promptvault-git": "?sample=1",
+    "demopolish": "?sample=1",
+}
+
+
+def apps_catalogue():
+    apps = json.loads((DOMAINS / "apps/apps.json").read_text(encoding="utf-8"))
+    cards = []
+    for app in apps:
+        if app["kind"] != "web-app":
+            continue
+        slug = escape(app["slug"])
+        hint = APP_SAMPLE_HINT.get(app["slug"])
+        if hint:
+            action = (f'<a class="button primary small" href="./apps/{slug}/app/{hint}">Open with a sample</a>'
+                      f'<a class="text-link" href="./apps/{slug}/app/">Open the app</a>')
+        else:
+            action = f'<a class="button primary small" href="./apps/{slug}/app/">Open the app</a>'
+        cards.append(
+            '      <article class="hub-app">\n'
+            f'        <h3><a href="./apps/{slug}/">{escape(app["name"])}</a></h3>\n'
+            f'        <p>{escape(app["one_line"])}</p>\n'
+            f'        <div class="hub-app-actions">{action}</div>\n'
+            '      </article>'
+        )
+    return (
+        '    <div class="hub-app-grid">\n' + "\n".join(cards) + "\n    </div>\n"
+        '    <p class="hub-apps-note">Chrome extensions and VS Code extensions are listed in the '
+        '<a class="text-link" href="./apps/">apps catalogue</a>.</p>'
+    )
 
 
 def hub_offer(product):
@@ -293,5 +332,6 @@ if __name__ == "__main__":
                         favicon=FAVICON) + "\n")
     rows = "\n".join(map(hub_offer, products.values()))
     emit("index.html", render(FEATURES / "hub/site.html", product_offers=rows, favicon=FAVICON,
-                              learning_name=escape(products["learning"]["name"])) + "\n")
+                              learning_name=escape(products["learning"]["name"]),
+                              apps_catalogue=apps_catalogue()) + "\n")
     print(f"Emitted the Rhema HQ hub, {len(products)} product sites and {len(TOOLS)} standalone tools.")

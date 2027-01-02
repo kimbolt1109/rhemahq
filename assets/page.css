@@ -30,8 +30,10 @@
 .page-content :not(pre) > code { padding: .055rem .25rem; border-radius: .22rem; background: var(--wash); }
 .page-content pre { overflow-x: auto; padding: .9rem; border: 1px solid var(--line); background: var(--surface); }
 .breadcrumb { margin-bottom: 1.3rem; font-size: .86rem; font-weight: 650; }
+.breadcrumb a { display: inline-flex; align-items: center; min-height: 1.75rem; }
 .page-content .card { margin-block: 1.45rem; padding: clamp(1.05rem, 3vw, 1.6rem); border: 1px solid var(--line); background: var(--surface); }
 .page-content .card > :first-child { margin-top: 0; }
+.page-content :is(.breadcrumb a, .guide-list a, .app-list h3 a):focus-visible { outline-offset: 2px; }
 .page-content .card > :last-child { margin-bottom: 0; }
 .page-content .cta {
   display: inline-flex;

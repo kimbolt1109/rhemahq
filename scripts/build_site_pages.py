@@ -1608,6 +1608,27 @@ def app_image(src, image, alt, first=False):
             f'alt="{escape(alt)}" {loading} decoding="async">')
 
 
+# Web apps that accept a query hint to open with a sample already loaded.
+# The flag only changes client state on the same page; apps still run offline
+# and make no new requests.
+SAMPLE_HINT = {
+    "contractredline": "?sample=1",
+    "chaosmonkey-csv": "?demo=csv",
+    "crossword-maker": "?answers=1",
+    "talktrack-hud": "?playbook=1",
+    "promptvault-git": "?sample=1",
+    "demopolish": "?sample=1",
+}
+
+
+def sample_action(app):
+    hint = SAMPLE_HINT.get(app["slug"])
+    if not hint or app["kind"] != "web-app":
+        return ""
+    return (f'<a class="cta" href="./app/{hint}" data-track="app_sample" data-product="{escape(app["slug"])}">'
+            "Open with a sample</a>")
+
+
 def primary_action(app):
     slug = escape(app["slug"])
     if app["kind"] == "web-app":
@@ -1777,18 +1798,44 @@ def related_apps(app):
     return f"<h2>Related apps</h2>\n<ul>\n{items}\n</ul>\n"
 
 
+def sample_hint_note(app):
+    notes = {
+        "contractredline": "Opens with the sample contract already scanned: 4 critical traps, 8 warnings, 2 friendly clauses, and suggested balanced wording for each trap and warning.",
+        "chaosmonkey-csv": "Opens on a messy 15-row CSV: inferred column types, anomalies, one-click repairs and TypeScript, Zod, Pydantic or PostgreSQL code.",
+        "crossword-maker": "Opens with the sample letters filled in so you can check the grid, then print or save the puzzle.",
+        "talktrack-hud": "Opens on the SaaS Demo Pitch playbook, ready to launch in the webcam HUD.",
+        "promptvault-git": "Opens the support-triage prompt with sample test values filled in and a live preview.",
+        "demopolish": "Opens the built-in sandbox and records a sample clip with zoom keyframes.",
+    }
+    text = notes.get(app["slug"])
+    if not text:
+        return ""
+    return f'<p class="sample-note">{escape(text)}</p>\n'
+
+
+def install_hint(app):
+    if app["kind"] != "vscode-extension":
+        return ""
+    vsix = escape(app["vsix"])
+    return (f'<p class="install-hint">After downloading, run '
+            f'<code>code --install-extension {vsix}</code> in a terminal, or in VS Code open Extensions, '
+            f'choose “…” and pick Install from VSIX.</p>')
+
+
 def app_page(app):
-    actions = primary_action(app) + (pro_button(app["slug"], app["slug"]) if sells_pro(app) else "")
+    actions = primary_action(app) + sample_action(app) + (pro_button(app["slug"], app["slug"]) if sells_pro(app) else "")
     note = f'\n<p class="note">{escape(app["note"])}</p>' if app.get("note") else ""
     bullets = "\n".join(f"<li>{escape(bullet)}</li>" for bullet in app["bullets"])
     figures = [f'<figure class="app-shot">{app_image("./" + shot["file"], shot, shot_alt(app, i), first=i == 0)}</figure>'
                for i, shot in enumerate(app["shots"])]
     question = quote(f'{app["name"]} question')
+    sample_hint = sample_hint_note(app)
+    install_hint_html = install_hint(app)
     return f"""
 <p class="kicker">{capitalized(KINDS[app["kind"]][0])}</p>
 <h1 class="app-title">{escape(app["name"])}</h1>
 <p class="lede">{escape(app["one_line"])}</p>
-<p class="page-actions">{actions}</p>{note}
+<p class="page-actions">{actions}</p>{install_hint_html}{sample_hint}{note}
 {figures[0]}
 <h2>What it does</h2>
 <ul>
@@ -1847,11 +1894,17 @@ def apps_itemlist_jsonld():
 def app_card(app, first=False):
     tags = "<span>Free</span>" + ("<span>Pro</span>" if has_pro(app) else "")
     thumb = app_image("./" + app["slug"] + "/" + app["thumb"]["file"], app["thumb"], shot_alt(app, 0), first)
-    return f"""<li>
+    action = "Open the app" if app["kind"] == "web-app" else (
+        "Add to Chrome" if app["kind"] == "chrome-extension" else (
+            "Get the extension" if app["kind"] == "browser-extension" else "Get the extension"))
+    hint = SAMPLE_HINT.get(app["slug"])
+    sample = (f' <a class="app-sample" href="./{escape(app["slug"])}/app/{hint}">Try a sample</a>') if hint else ""
+    return f"""<li class="app-card">
 {thumb}
 <h3><a href="./{escape(app["slug"])}/">{escape(app["name"])}</a></h3>
 <p>{escape(app["one_line"])}</p>
 <p class="app-tags">{tags}</p>
+<p class="app-go"><a class="app-open" href="./{escape(app["slug"])}/">{action} <span aria-hidden="true">→</span></a>{sample}</p>
 </li>"""
 
 

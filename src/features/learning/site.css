@@ -43,6 +43,8 @@
 .release-title h1 span { display: block; color: #2942a0; }
 .release-actions { padding-bottom: .2rem; }
 .release-actions .product-lede { color: var(--muted); margin-bottom: 1rem; max-width: 34ch; }
+.release-actions .actions { gap: .55rem .7rem; }
+.release-actions p { margin-top: .7rem; color: var(--muted); font-size: .85rem; }
 .release-index {
   --ink: #f4f0e2;
   --muted: #dce4fc;
@@ -195,6 +197,7 @@
   .release-deck { width: min(100%, 34rem); }
 }
 @media (max-width: 28rem) {
+  .release-actions .actions .button { padding-inline: .75rem; font-size: .84rem; }
   .release-header nav { gap: .14rem .64rem; }
   .release-header nav a { font-size: .75rem; }
   .release-header .product-nav-license { padding-inline: .4rem; }
