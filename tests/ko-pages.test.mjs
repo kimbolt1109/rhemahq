@@ -4,7 +4,9 @@ import { existsSync, readFileSync } from "node:fs";
 
 const root = new URL("../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
-const PAGES = { "ko/index.html": "https://rhemahq.com/ko/", "ko/korean-manufacturer-websites-2026.html": "https://rhemahq.com/ko/korean-manufacturer-websites-2026.html" };
+const PAGES = Object.fromEntries(
+  ["", "korean-manufacturer-websites-2026.html", "english-website-cost.html", "manufacturer-english-site-checklist.html"]
+    .map((name) => [`ko/${name || "index.html"}`, `https://rhemahq.com/ko/${name}`]));
 
 test("the Korean pages say they are Korean, name their own address and are in the sitemap", () => {
   const sitemap = read("sitemap.xml");

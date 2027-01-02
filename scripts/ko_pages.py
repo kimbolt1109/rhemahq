@@ -10,6 +10,142 @@ SITE = Path(__file__).resolve().parents[1]
 SURVEY = json.loads((SITE / "src/domain/ko-survey/survey.json").read_text(encoding="utf-8"))
 SURVEY_PAGE = "korean-manufacturer-websites-2026.html"
 KMONG_GIG = "https://kmong.com/gig/997726"
+COST_PAGE = "english-website-cost.html"
+CHECK_PAGE = "manufacturer-english-site-checklist.html"
+PUBLISHED_2027 = "2027-01-02"
+
+PRICE_TABLE = """<div class="scroll"><table>
+<thead><tr><th>구성</th><th>들어가는 것</th><th>금액</th></tr></thead>
+<tbody>
+<tr><td>기본</td><td>제품 페이지 3개까지, 첫 화면, 문의 양식, 접수 메일, 문의 목록. 작업일 7일.</td><td class="num">590,000원</td></tr>
+<tr><td>표준</td><td>제품 10개까지, 구글·빙 검색 등록, 회사 메일 인증 설정 점검. 작업일 14일.</td><td class="num">890,000원</td></tr>
+<tr><td>확장</td><td>제품 30개까지, 바이어가 자주 묻는 질문 10개와 답. 작업일 28일.</td><td class="num">1,650,000원</td></tr>
+<tr><td>월 관리</td><td>문의 답장 초안(보내기 전에 확인하십니다), 견적 후속 연락, 가격과 제품 수정, 월간 요약.</td><td class="num">월 290,000원</td></tr>
+</tbody>
+</table></div>"""
+
+COST_FAQ = [
+    ("영문 홈페이지 제작 비용은 얼마인가요?",
+     "업체마다 포함하는 범위가 달라 평균을 말할 근거는 없습니다. 저희는 제품 3개까지 590,000원, 10개까지 890,000원, 30개까지 1,650,000원입니다."),
+    ("수출바우처 없이도 만들 수 있나요?",
+     "네. 지금 홈페이지는 두고 영문 페이지만 추가하고, 대표 제품 몇 개부터 시작하면 범위와 비용을 줄일 수 있습니다."),
+    ("제작비 말고 계속 드는 돈이 있나요?",
+     "도메인은 해마다 갱신료가 듭니다. 정적 페이지는 무료 요금제가 있는 호스팅으로 운영할 수 있고, 관리를 맡기면 그 비용이 따로 듭니다."),
+]
+
+CHECK_FAQ = [
+    ("기계 부품 제조사의 영문 사이트에는 무엇이 있어야 하나요?",
+     "가공 가능한 소재와 공정, 크기와 공차, 월 생산 능력, 검사 장비와 성적서, 최소 주문 수량, 납기, 도면을 보내는 방법을 적습니다."),
+    ("화장품 제조업체의 영문 홈페이지에는 무엇이 있어야 하나요?",
+     "OEM·ODM 여부, 만들 수 있는 제형, 최소 주문 수량, 샘플 조건, GMP 같은 인증, 수출 시장의 등록을 어디까지 지원하는지를 적습니다."),
+    ("가격을 꼭 적어야 하나요?",
+     "아니요. 가격 조건(예: FOB 부산, 수량별 견적)만 적어도 바이어는 무엇을 물어야 할지 압니다."),
+]
+
+
+def faq_html(faq) -> str:
+    return "\n".join(f"<h3>{question}</h3>\n<p>{answer}</p>" for question, answer in faq)
+
+
+def cost_body(support: str) -> str:
+    return f"""
+<p class="kicker">국내 제조업체용 안내</p>
+<h1>중소 제조업체 영문 홈페이지 제작 비용</h1>
+<p class="lede">비용은 제품 페이지 수, 영문 문장과 사진을 누가 준비하는지, 문의를 어떻게 받는지에 따라 달라집니다. 저희 가격과 견적을 비교하는 질문, 수출바우처 없이 비용을 줄이는 방법을 정리했습니다.</p>
+
+<h2>저희 가격</h2>
+{PRICE_TABLE}
+<p>처음 맡기시는 세 곳은 표준을 590,000원에 해 드립니다. 다른 업체의 평균 가격은 확인하지 않았으므로 적지 않습니다.</p>
+
+<h2>비용을 좌우하는 것</h2>
+<ul>
+<li><strong>제품 페이지 수.</strong> 3개와 30개는 사진, 규격표, 번역 작업량이 다릅니다.</li>
+<li><strong>원고와 사진.</strong> 규격, 최소 주문 수량, 납기, 인증서를 정리해 주시면 작업이 줄어듭니다.</li>
+<li><strong>문의 처리.</strong> 메일 주소만 적는지, 문의 양식과 자동 접수 메일, 문의 목록까지 만드는지에 따라 다릅니다.</li>
+<li><strong>도메인과 호스팅.</strong> 도메인은 해마다 갱신료가 듭니다. 정적 페이지는 무료 요금제가 있는 호스팅으로 운영할 수 있습니다.</li>
+<li><strong>이후 관리.</strong> 가격과 제품이 자주 바뀌면 수정 비용이나 월 관리비를 미리 물어보십시오.</li>
+</ul>
+
+<h2>견적을 비교할 때 물어볼 것</h2>
+<ol>
+<li>제품 페이지는 몇 개까지 포함됩니까?</li>
+<li>영문 문장은 누가 쓰고 누가 확인합니까?</li>
+<li>문의 양식과 접수 메일이 포함됩니까?</li>
+<li>도메인과 계정은 누구 명의입니까?</li>
+<li>완성 후 소스 파일을 줍니까?</li>
+<li>수정은 몇 번까지이고, 그 뒤에는 얼마입니까?</li>
+<li>검색 엔진 등록이 포함됩니까?</li>
+<li>검색 순위나 문의 건수를 확답합니까? 검색 결과는 제작 업체가 정할 수 없습니다.</li>
+</ol>
+
+<h2>수출바우처 없이 비용을 줄이는 방법</h2>
+<ol>
+<li>지금의 한국어 홈페이지는 그대로 두고 영문 페이지만 붙입니다.</li>
+<li>전 제품 대신 수출하려는 대표 제품 3개부터 시작합니다.</li>
+<li>한국어 제품 자료(규격표, 사진, 인증서)를 먼저 모아서 전달합니다.</li>
+<li>직접 만드신다면 <a href="{CHECK_PAGE}">영문 사이트 체크리스트</a>에 있는 항목부터 채웁니다.</li>
+<li>KOTRA의 buyKOREA 같은 B2B 플랫폼에 제품을 올리는 방법도 있습니다. 조건과 비용은 해당 사이트에서 확인하십시오.</li>
+</ol>
+<p>저희는 수출바우처 수행기관이 아니므로 바우처로는 진행할 수 없습니다. 바우처를 쓰시려면 수출바우처 사이트에 등록된 수행기관을 찾으십시오.</p>
+
+<h2>자주 묻는 질문</h2>
+{faq_html(COST_FAQ)}
+<p class="page-actions">{mail_link(support, '영문 홈페이지 견적 문의', '메일로 견적 문의')}<a class="cta" href="{KMONG_GIG}">크몽 서비스 보기</a><a class="cta" href="./">영문 제품 페이지 제작 안내</a></p>
+"""
+
+
+def checklist_body(support: str) -> str:
+    machine, cosmetics = SURVEY["groups"]["machine-tools"], SURVEY["groups"]["cosmetics"]
+    return f"""
+<p class="kicker">체크리스트</p>
+<h1>해외 바이어용 영문 사이트에 넣을 내용: 기계 부품·화장품 제조사</h1>
+<p class="lede">바이어가 연락하기 전에 확인하는 항목을 업종별로 정리했습니다. 직접 만드셔도, 맡기셔도 이 목록으로 점검할 수 있습니다.</p>
+
+<h2>모든 제조업체 공통</h2>
+<ul>
+<li>무엇을 만드는 회사인지, 위치, 설립 연도, 주요 설비</li>
+<li>제품별 최소 주문 수량, 납기(언제부터 세는지), 가격 조건(Incoterms), 샘플 조건</li>
+<li>보유 인증서와 발급 범위</li>
+<li>영문 문의 양식 또는 회사 도메인 메일, 답변하는 기한</li>
+<li>HTTPS 적용, 메일의 SPF와 DMARC 설정</li>
+</ul>
+
+<h2>기계 부품 제조사</h2>
+<ul>
+<li>가공 가능한 소재와 공정, 최대·최소 크기</li>
+<li>지킬 수 있는 공차와 표면 처리</li>
+<li>월 생산 능력과 소량 시제품 가능 여부</li>
+<li>검사 장비와 제공하는 성적서(치수 검사 성적서, 소재 성적서)</li>
+<li>도면을 보내는 방법: 받는 파일 형식, 비밀유지계약(NDA) 가능 여부</li>
+<li>품질 인증: ISO 9001, 자동차 부품이면 IATF 16949</li>
+</ul>
+
+<h2>화장품 제조사</h2>
+<ul>
+<li>OEM, ODM, 자체 브랜드 중 무엇을 하는지</li>
+<li>만들 수 있는 제형과 품목</li>
+<li>제형과 용기별 최소 주문 수량, 샘플 비용과 기간</li>
+<li>GMP 인증(ISO 22716 등)</li>
+<li>수출 시장의 등록과 규제 대응 범위(예: EU의 CPNP, 미국의 MoCRA 관련 등록)</li>
+<li>용기와 패키지 디자인 지원 여부</li>
+</ul>
+
+<h2>국내 홈페이지에서 실제로 빠져 있던 것</h2>
+<p>{korean_date(SURVEY['date'])}에 공작기계 회사 {machine['read']}곳과 화장품 회사 {cosmetics['read']}곳의 홈페이지를 확인했습니다. 읽을 수 있는 영문 페이지를 찾지 못한 곳은 공작기계 {share('machine-tools', 'english', missing=True)}%, 화장품 {share('cosmetics', 'english', missing=True)}%였습니다. 항목별 수치와 확인 방법은 <a href="{SURVEY_PAGE}">점검 결과</a>에 있습니다.</p>
+
+<h2>어디에 맡길지 고를 때</h2>
+<ul>
+<li>위 항목을 먼저 물어보는 업체인지 봅니다.</li>
+<li>영문 문장을 누가 확인하는지 묻습니다.</li>
+<li>도메인과 계정을 의뢰인 명의로 두는지 확인합니다.</li>
+<li>견본 화면을 보고, 실제 고객 사례인지 가상 견본인지 묻습니다.</li>
+<li>견적 비교 질문은 <a href="{COST_PAGE}">제작 비용 안내</a>에 정리했습니다.</li>
+</ul>
+
+<h2>자주 묻는 질문</h2>
+{faq_html(CHECK_FAQ)}
+<p class="page-actions">{mail_link(support, '영문 제품 페이지 문의', '메일로 문의하기')}<a class="cta" href="{KMONG_GIG}">크몽 서비스 보기</a><a class="cta" href="./">영문 제품 페이지 제작 안내</a></p>
+"""
 GROUPS = ("machine-tools", "cosmetics")
 
 
@@ -140,15 +276,8 @@ def service_body(support: str) -> str:
 <p class="note">화면을 누르면 크게 보입니다.</p>
 
 <h2>금액</h2>
-<div class="scroll"><table>
-<thead><tr><th>구성</th><th>들어가는 것</th><th>금액</th></tr></thead>
-<tbody>
-<tr><td>기본</td><td>제품 페이지 3개까지, 첫 화면, 문의 양식, 접수 메일, 문의 목록. 작업일 7일.</td><td class="num">590,000원</td></tr>
-<tr><td>표준</td><td>제품 10개까지, 구글·빙 검색 등록, 회사 메일 인증 설정 점검. 작업일 14일.</td><td class="num">890,000원</td></tr>
-<tr><td>확장</td><td>제품 30개까지, 바이어가 자주 묻는 질문 10개와 답. 작업일 28일.</td><td class="num">1,650,000원</td></tr>
-<tr><td>월 관리</td><td>문의 답장 초안(보내기 전에 확인하십니다), 견적 후속 연락, 가격과 제품 수정, 월간 요약.</td><td class="num">월 290,000원</td></tr>
-</tbody>
-</table></div>
+{PRICE_TABLE}
+<p>가격이 정해지는 기준과 견적 비교 질문은 <a href="{COST_PAGE}">제작 비용 안내</a>에, 사이트에 넣을 항목은 <a href="{CHECK_PAGE}">업종별 체크리스트</a>에 있습니다.</p>
 <p>처음 맡기시는 세 곳은 표준을 590,000원에 해 드립니다. 대신 완성된 화면을 사례로 소개할 수 있게 해 주십시오.</p>
 <p>작업일은 질문지의 답과 사진을 모두 받은 다음 날부터 셉니다. 시작할 때 절반, 화면을 보시고 시험 문의까지 확인하신 뒤 절반을 주시면 됩니다. 마음에 들지 않으시면 잔금은 내지 않으셔도 되고, 그때는 페이지를 올리지 않고 파일도 드리지 않습니다. 세금 처리는 견적서에 함께 적어 드립니다.</p>
 <p>크몽에서 결제하고 싶으시면 <a href="{KMONG_GIG}">크몽 서비스 페이지</a>에서 같은 세 가지 구성(기본, 표준, 확장)을 주문하실 수 있습니다. 이때 결제와 환불은 위의 절반씩 방식이 아니라 크몽의 규정을 따릅니다. 처음 세 곳 할인을 원하시면 결제 전에 크몽 메시지로 먼저 말씀해 주세요.</p>
@@ -171,6 +300,21 @@ def emit_korean(emit, *, base: str, support: str, article_jsonld, faq_jsonld, br
     emit("ko/index.html", "해외 바이어용 영문 제품 홈페이지 제작 — Sync Sanctuary",
          "제조업체의 영문 제품 페이지, 문의 양식, 자동 접수 메일을 만듭니다. 제품 10개까지 890,000원. 검색 순위나 문의 건수는 약속하지 않습니다.",
          service_body(support), lang="ko", extra_head=breadcrumb_jsonld([home, section]))
+    for path, crumb, title, desc, body, faq in (
+        (COST_PAGE, "제작 비용", "중소 제조업체 영문 홈페이지 제작 비용과 절약 방법",
+         "중소 제조업체 영문 제품 홈페이지 제작 비용. 구성별 가격 590,000원부터, 견적 비교 질문 8가지, 수출바우처 없이 비용을 줄이는 방법.",
+         cost_body(support), COST_FAQ),
+        (CHECK_PAGE, "체크리스트", "해외 바이어용 영문 홈페이지 체크리스트: 기계 부품·화장품",
+         "기계 부품과 화장품 제조사의 영문 사이트에서 바이어가 확인하는 항목. 국내 제조업체 621곳 점검 수치와 업체를 고를 때 볼 점.",
+         checklist_body(support), CHECK_FAQ),
+    ):
+        url = f"{base}/ko/{path}"
+        emit(f"ko/{path}", f"{title} — Sync Sanctuary", desc, body, lang="ko", crumb=crumb, og_type="article",
+             extra_head="\n".join([
+                 article_jsonld(title, desc, url, "Korean manufacturers' English websites", published=PUBLISHED_2027, modified=PUBLISHED_2027, lang="ko"),
+                 faq_jsonld(faq),
+                 breadcrumb_jsonld([home, section, (crumb, url)]),
+             ]))
     title = "국내 제조업체 홈페이지 621곳 점검 결과 (2026년 12월)"
     desc = "공작기계 회사 451곳과 화장품 회사 170곳의 홈페이지에서 영문 페이지, 문의 양식, 최소 주문 수량, 납기, 메일 인증 설정을 확인한 결과입니다."
     canonical = f"{base}/ko/{SURVEY_PAGE}"

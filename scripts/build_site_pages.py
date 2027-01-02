@@ -1319,6 +1319,8 @@ export type Customers = z.infer&lt;typeof customersSchema&gt;;</code></pre>
 LASTMOD = {
     "": "2026-12-12",
     "ko/": "2027-01-02",
+    "ko/english-website-cost.html": "2027-01-02",
+    "ko/manufacturer-english-site-checklist.html": "2027-01-02",
     "fulfillment-ledger/": "2026-12-11",
     "moodle-release-pack/": "2026-12-11",
     "ojs-galley-studio/": "2026-12-21",
