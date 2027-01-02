@@ -1,4 +1,43 @@
-# Sync Sanctuary
+# Sync Sanctuary: browser tools, Chrome extensions and VS Code extensions
+
+Small tools for specific jobs, from [rhemahq.com](https://rhemahq.com/).
+
+## Moodle, OJS and 3PL invoices
+
+- **Merge multiple Moodle XML question bank files into one import file:** [Assessment Release Pack](https://rhemahq.com/moodle-release-pack/) merges the XML, checks categories and question IDs, and writes the import file with a source receipt.
+- **Turn an accepted Word manuscript into PDF, HTML and JATS XML galleys for OJS 3.5:** [OJS Galley Studio](https://rhemahq.com/ojs-galley-studio/) ([source](https://github.com/kimbolt1109/ojs-galley-studio)).
+- **Reconcile 3PL warehouse invoices (CSV or Excel) and total the fees:** [Fulfillment Ledger](https://rhemahq.com/fulfillment-ledger/) keeps fee totals with line-by-line source evidence.
+
+## Browser apps, nothing to install
+
+| What you want to do | Tool | Free version |
+|---|---|---|
+| Check a freelance contract for red flags and trap clauses | [ContractRedline](https://rhemahq.com/apps/contractredline/) | Unlimited scans with all 15 rules |
+| Generate a Zod, TypeScript or Pydantic schema from a CSV or JSON file | [ChaosMonkey CSV](https://rhemahq.com/apps/chaosmonkey-csv/) | First 500 rows of a file |
+| Make a crossword from your own word list and clues, then print it | [Crossword Maker](https://rhemahq.com/apps/crossword-maker/) | Up to 10 entries; a separate answer-key page is paid |
+| Simulate SaaS pricing tiers and audit a pricing page | [PaywallArchitect](https://rhemahq.com/apps/paywallarchitect/) | Editor, 20-point audit and MRR simulator |
+| Check product photos for a non-white background and other suppression triggers | [AlgorithmShield](https://rhemahq.com/apps/algorithmshield/) | Scores, near-white snapping; batch ZIP up to 5 images |
+| Use a teleprompter under your webcam, with optional voice-synced scrolling | [TalkTrack HUD](https://rhemahq.com/apps/talktrack-hud/) | 1 playbook, sessions up to 10 minutes |
+| Record a product demo in the browser and place zoom keyframes with a click | [DemoPolish](https://rhemahq.com/apps/demopolish/) | Recordings up to 45 seconds, 720p |
+| Version and diff your LLM prompts like git | [PromptVault Git](https://rhemahq.com/apps/promptvault-git/) | 3 prompt repos, unlimited commits and diffs |
+
+## Chrome extensions
+
+| What you want to do | Extension | Free version |
+|---|---|---|
+| Hide API keys and secrets when you paste into ChatGPT or Claude | [EnvShield](https://chromewebstore.google.com/detail/kgnckfhndknboocolcolhonlboobplhc) | Free |
+| Check a client message for scope creep and price the extra work | [ScopeCreep Radar](https://chromewebstore.google.com/detail/ghahhbfebljgdijphnpdakogdgdngmlf) | One active project |
+| Audit a signup, lead or checkout form and get fixed HTML | [FormAutopsy](https://chromewebstore.google.com/detail/aephhpfjnbmbbdmoookeeflbbbnmaidd) | 3 forms per page |
+
+## VS Code extensions
+
+| What you want to do | Extension | Free version |
+|---|---|---|
+| Format nginx.conf without changing a token, and flag missing semicolons | [Safe Formatter and Linter for nginx conf](https://marketplace.visualstudio.com/items?itemName=syncsanctuary.safe-format-nginx-conf) ([source](https://github.com/kimbolt1109/safe-format-nginx-conf)) | Free, MIT |
+| Format and check a Jenkinsfile | [Pipeline Syntax for Jenkinsfile](https://marketplace.visualstudio.com/items?itemName=syncsanctuary.jenkinsfile-pipeline-syntax) ([source](https://github.com/kimbolt1109/jenkinsfile-pipeline-syntax)) | Free, MIT |
+| Open .xlsx, .xlsm and .ods files read-only and see formulas | [Workbook Inspector for XLSX](https://marketplace.visualstudio.com/items?itemName=syncsanctuary.xlsx-inspector) | Viewing is free |
+
+## Working on this repository
 
 Static product network for Rhema HQ. The hub connects Fulfillment Ledger, Assessment Release Pack, and OJS Galley Studio. Each product has its own site, workflow, and release assets.
 
